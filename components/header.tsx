@@ -22,7 +22,7 @@ export function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
             <span className="text-gold-gradient font-serif text-2xl font-bold tracking-tight">
-              PrimeClean
+              Succes Cleaning
             </span>
           </Link>
 

@@ -28,7 +28,7 @@ export function Footer() {
           <div className="lg:col-span-1">
             <Link href="/" className="inline-block">
               <span className="text-gold-gradient font-serif text-2xl font-bold tracking-tight">
-                PrimeClean
+                Succes Cleaning
               </span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
@@ -84,18 +84,18 @@ export function Footer() {
             </h3>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li>
-                <a href="tel:+4570123456" className="hover:text-primary transition-colors">
-                  +45 70 12 34 56
+                <a href="tel:+4521127055" className="hover:text-primary transition-colors">
+                  +45 21 12 70 55
                 </a>
               </li>
               <li>
-                <a href="mailto:info@primeclean.dk" className="hover:text-primary transition-colors">
-                  info@primeclean.dk
+                <a href="mailto:info@succescleaning.dk" className="hover:text-primary transition-colors">
+                  info@succescleaning.dk
                 </a>
               </li>
               <li>
-                Rengøringsvej 123<br />
-                2100 København Ø
+                Tingvejen 14<br />
+                8600 Silkeborg
               </li>
             </ul>
           </div>
@@ -104,7 +104,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} PrimeClean. Alle rettigheder forbeholdes.
+            &copy; {new Date().getFullYear()} Succes Cleaning. Alle rettigheder forbeholdes.
           </p>
           <div className="flex items-center gap-6">
             {footerLinks.legal.map((link) => (

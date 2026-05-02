@@ -55,8 +55,8 @@ export function Contact() {
                   </div>
                   <div>
                     <div className="font-medium text-foreground">Telefon</div>
-                    <a href="tel:+4570123456" className="text-muted-foreground hover:text-primary transition-colors">
-                      +45 70 12 34 56
+                    <a href="tel:+4521127055" className="text-muted-foreground hover:text-primary transition-colors">
+                      +45 21 12 70 55
                     </a>
                   </div>
                 </div>
@@ -67,8 +67,8 @@ export function Contact() {
                   </div>
                   <div>
                     <div className="font-medium text-foreground">Email</div>
-                    <a href="mailto:info@primeclean.dk" className="text-muted-foreground hover:text-primary transition-colors">
-                      info@primeclean.dk
+                    <a href="mailto:info@succescleaning.dk" className="text-muted-foreground hover:text-primary transition-colors">
+                      info@succescleaning.dk
                     </a>
                   </div>
                 </div>
@@ -80,8 +80,8 @@ export function Contact() {
                   <div>
                     <div className="font-medium text-foreground">Adresse</div>
                     <div className="text-muted-foreground">
-                      Rengøringsvej 123<br />
-                      2100 København Ø
+                      Tingvejen 14<br />
+                      8600 Silkeborg
                     </div>
                   </div>
                 </div>

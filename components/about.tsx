@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { CheckCircle2 } from "lucide-react"
 
 const highlights = [
@@ -14,31 +15,32 @@ export function About() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Column - Image/Visual */}
           <div className="relative">
-            <div className="aspect-square rounded-lg bg-gradient-to-br from-card to-secondary overflow-hidden border border-border">
-              {/* Decorative elements */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center p-8">
-                  <div className="text-8xl sm:text-9xl font-serif font-bold text-gold-gradient opacity-20">
-                    15+
-                  </div>
-                  <div className="mt-4 text-xl text-muted-foreground">
-                    Års Erfaring
-                  </div>
+            <div className="aspect-square rounded-lg overflow-hidden border border-border">
+              <Image
+                src="/images/about-team.jpg"
+                alt="Succes Cleaning team i uniform"
+                fill
+                className="object-cover"
+              />
+              {/* Overlay with experience badge */}
+              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+              <div className="absolute bottom-6 left-6 right-6">
+                <div className="bg-card/90 backdrop-blur-sm rounded-lg p-4 border border-border">
+                  <div className="text-3xl font-serif font-bold text-gold-gradient">15+</div>
+                  <div className="text-sm text-muted-foreground">Års Erfaring</div>
                 </div>
               </div>
               
               {/* Gold accent lines */}
-              <div className="absolute top-8 left-8 w-20 h-1 bg-primary/50 rounded-full" />
-              <div className="absolute top-8 left-8 w-1 h-20 bg-primary/50 rounded-full" />
-              <div className="absolute bottom-8 right-8 w-20 h-1 bg-primary/50 rounded-full" />
-              <div className="absolute bottom-8 right-8 w-1 h-20 bg-primary/50 rounded-full" />
+              <div className="absolute top-4 left-4 w-16 h-1 bg-primary/50 rounded-full" />
+              <div className="absolute top-4 left-4 w-1 h-16 bg-primary/50 rounded-full" />
             </div>
           </div>
 
           {/* Right Column - Content */}
           <div>
             <span className="text-sm font-medium text-primary uppercase tracking-wider">
-              Om PrimeClean
+              Om Succes Cleaning
             </span>
             <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-foreground leading-tight">
               En historie om{" "}
@@ -48,7 +50,7 @@ export function About() {
             
             <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                PrimeClean blev grundlagt i 2009 med en simpel mission: at levere professionel erhvervsrengøring af højeste kvalitet til danske virksomheder.
+                Succes Cleaning blev grundlagt med en simpel mission: at levere professionel erhvervsrengøring af højeste kvalitet til danske virksomheder i Silkeborg og omegn.
               </p>
               <p>
                 I dag betjener vi over 500 virksomheder på tværs af Danmark – fra små kontorer til store industrikomplekser. Vores dedikerede team af erfarne rengøringsspecialister sikrer, at hver eneste opgave udføres med omhu og præcision.

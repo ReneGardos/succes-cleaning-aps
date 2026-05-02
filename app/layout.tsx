@@ -14,9 +14,9 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'PrimeClean | Professionel Erhvervsrengøring i Danmark',
-  description: 'Pålidelig og professionel rengøring til virksomheder i hele Danmark. Kontorrengøring, industri rengøring, trapperengøring og skræddersyede løsninger.',
-  keywords: ['erhvervsrengøring', 'kontorrengøring', 'rengøring danmark', 'professionel rengøring', 'industri rengøring'],
+  title: 'Succes Cleaning | Professionel Erhvervsrengøring i Silkeborg',
+  description: 'Pålidelig og professionel rengøring til virksomheder i Silkeborg og omegn. Kontorrengøring, industri rengøring, trapperengøring og skræddersyede løsninger. Ring +45 21 12 70 55.',
+  keywords: ['erhvervsrengøring', 'kontorrengøring', 'rengøring silkeborg', 'professionel rengøring', 'industri rengøring', 'succes cleaning'],
   generator: 'v0.app',
   icons: {
     icon: [
