@@ -1,4 +1,4 @@
-import { Building2, Factory, Stairs, Settings } from "lucide-react"
+import { Building2, Factory, Home, Settings } from "lucide-react"
 
 const services = [
   {
@@ -12,7 +12,7 @@ const services = [
     description: "Specialiseret rengøring af industrilokaler, produktionshaller og lagerfaciliteter med fokus på sikkerhed og hygiejne.",
   },
   {
-    icon: Stairs,
+    icon: Home,
     title: "Trapperengøring",
     description: "Grundig rengøring af trappeopgange og fællesarealer. Vi holder jeres ejendom præsentabel og indbydende.",
   },
