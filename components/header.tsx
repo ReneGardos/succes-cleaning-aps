@@ -6,7 +6,9 @@ import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const navLinks = [
+  { href: "/", label: "Forside" },
   { href: "/services", label: "Services" },
+  { href: "/priser", label: "Priser" },
   { href: "/om-os", label: "Om Os" },
   { href: "/kontakt", label: "Kontakt" },
 ]
@@ -41,7 +43,7 @@ export function Header() {
           {/* CTA Button */}
           <div className="hidden md:block">
             <Button asChild className="bg-primary text-primary-foreground hover:bg-gold-dark">
-              <Link href="#kontakt">Få et tilbud</Link>
+              <Link href="/kontakt">Få et tilbud</Link>
             </Button>
           </div>
 
