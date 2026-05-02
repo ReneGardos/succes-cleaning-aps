@@ -1,0 +1,195 @@
+"use client"
+
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { Phone, Mail, MapPin, Send } from "lucide-react"
+
+export function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  })
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    // Handle form submission
+    console.log("Form submitted:", formData)
+    // Reset form
+    setFormData({ name: "", email: "", phone: "", message: "" })
+    alert("Tak for din henvendelse! Vi kontakter dig hurtigst muligt.")
+  }
+
+  return (
+    <section id="kontakt" className="py-20 sm:py-28 bg-secondary/30">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center mb-16">
+          <span className="text-sm font-medium text-primary uppercase tracking-wider">
+            Kontakt Os
+          </span>
+          <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-foreground">
+            Få et{" "}
+            <span className="text-gold-gradient">Gratis Tilbud</span>
+          </h2>
+          <p className="mt-4 mx-auto max-w-2xl text-muted-foreground text-lg">
+            Udfyld formularen nedenfor, og vi vender tilbage inden for 24 timer med et skræddersyet tilbud.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-5 gap-12">
+          {/* Contact Info */}
+          <div className="lg:col-span-2 space-y-8">
+            <div>
+              <h3 className="text-xl font-semibold text-foreground mb-6">
+                Kontaktinformation
+              </h3>
+              
+              <div className="space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-primary/10 flex-shrink-0">
+                    <Phone className="h-5 w-5 text-primary" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-foreground">Telefon</div>
+                    <a href="tel:+4570123456" className="text-muted-foreground hover:text-primary transition-colors">
+                      +45 70 12 34 56
+                    </a>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-4">
+                  <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-primary/10 flex-shrink-0">
+                    <Mail className="h-5 w-5 text-primary" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-foreground">Email</div>
+                    <a href="mailto:info@primeclean.dk" className="text-muted-foreground hover:text-primary transition-colors">
+                      info@primeclean.dk
+                    </a>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-4">
+                  <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-primary/10 flex-shrink-0">
+                    <MapPin className="h-5 w-5 text-primary" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-foreground">Adresse</div>
+                    <div className="text-muted-foreground">
+                      Rengøringsvej 123<br />
+                      2100 København Ø
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Business hours */}
+            <div className="p-6 rounded-lg bg-card border border-border">
+              <h4 className="font-medium text-foreground mb-4">Åbningstider</h4>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Mandag - Fredag</span>
+                  <span className="text-foreground">07:00 - 17:00</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Lørdag</span>
+                  <span className="text-foreground">08:00 - 14:00</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Søndag</span>
+                  <span className="text-foreground">Lukket</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div className="lg:col-span-3">
+            <form onSubmit={handleSubmit} className="p-8 rounded-lg bg-card border border-border">
+              <div className="space-y-6">
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label htmlFor="name" className="text-sm font-medium text-foreground">
+                      Navn *
+                    </label>
+                    <Input
+                      id="name"
+                      type="text"
+                      placeholder="Dit fulde navn"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="min-h-[48px] bg-input border-border text-foreground placeholder:text-muted-foreground"
+                    />
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <label htmlFor="email" className="text-sm font-medium text-foreground">
+                      Email *
+                    </label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="din@email.dk"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="min-h-[48px] bg-input border-border text-foreground placeholder:text-muted-foreground"
+                    />
+                  </div>
+                </div>
+                
+                <div className="space-y-2">
+                  <label htmlFor="phone" className="text-sm font-medium text-foreground">
+                    Telefon
+                  </label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    placeholder="+45 12 34 56 78"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="min-h-[48px] bg-input border-border text-foreground placeholder:text-muted-foreground"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <label htmlFor="message" className="text-sm font-medium text-foreground">
+                    Besked *
+                  </label>
+                  <Textarea
+                    id="message"
+                    placeholder="Fortæl os om jeres rengøringsbehov..."
+                    required
+                    rows={5}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="bg-input border-border text-foreground placeholder:text-muted-foreground resize-none"
+                  />
+                </div>
+                
+                <Button 
+                  type="submit" 
+                  size="lg" 
+                  className="w-full bg-primary text-primary-foreground hover:bg-gold-dark min-h-[48px]"
+                >
+                  Få et gratis tilbud
+                  <Send className="ml-2 h-5 w-5" />
+                </Button>
+                
+                <p className="text-xs text-muted-foreground text-center">
+                  Ved at indsende denne formular accepterer du vores privatlivspolitik.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

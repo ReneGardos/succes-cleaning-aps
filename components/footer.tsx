@@ -1,0 +1,124 @@
+import Link from "next/link"
+
+const footerLinks = {
+  services: [
+    { label: "Kontorrengøring", href: "#services" },
+    { label: "Industri Rengøring", href: "#services" },
+    { label: "Trapperengøring", href: "#services" },
+    { label: "Skræddersyede Løsninger", href: "#services" },
+  ],
+  company: [
+    { label: "Om Os", href: "#om-os" },
+    { label: "Hvorfor Os", href: "#hvorfor-os" },
+    { label: "Kontakt", href: "#kontakt" },
+  ],
+  legal: [
+    { label: "Privatlivspolitik", href: "#" },
+    { label: "Handelsbetingelser", href: "#" },
+    { label: "Cookie Politik", href: "#" },
+  ],
+}
+
+export function Footer() {
+  return (
+    <footer className="bg-card border-t border-border">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Brand Column */}
+          <div className="lg:col-span-1">
+            <Link href="/" className="inline-block">
+              <span className="text-gold-gradient font-serif text-2xl font-bold tracking-tight">
+                PrimeClean
+              </span>
+            </Link>
+            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+              Professionel erhvervsrengøring i hele Danmark. Vi leverer kvalitet, pålidelighed og fleksibilitet.
+            </p>
+            <div className="mt-6 text-sm text-muted-foreground">
+              <p>CVR: 12 34 56 78</p>
+            </div>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4">
+              Services
+            </h3>
+            <ul className="space-y-3">
+              {footerLinks.services.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4">
+              Virksomhed
+            </h3>
+            <ul className="space-y-3">
+              {footerLinks.company.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4">
+              Kontakt
+            </h3>
+            <ul className="space-y-3 text-sm text-muted-foreground">
+              <li>
+                <a href="tel:+4570123456" className="hover:text-primary transition-colors">
+                  +45 70 12 34 56
+                </a>
+              </li>
+              <li>
+                <a href="mailto:info@primeclean.dk" className="hover:text-primary transition-colors">
+                  info@primeclean.dk
+                </a>
+              </li>
+              <li>
+                Rengøringsvej 123<br />
+                2100 København Ø
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-muted-foreground">
+            &copy; {new Date().getFullYear()} PrimeClean. Alle rettigheder forbeholdes.
+          </p>
+          <div className="flex items-center gap-6">
+            {footerLinks.legal.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="text-sm text-muted-foreground hover:text-primary transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
