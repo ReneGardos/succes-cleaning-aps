@@ -6,10 +6,9 @@ import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#hvorfor-os", label: "Hvorfor Os" },
-  { href: "#om-os", label: "Om Os" },
-  { href: "#kontakt", label: "Kontakt" },
+  { href: "/services", label: "Services" },
+  { href: "/om-os", label: "Om Os" },
+  { href: "/kontakt", label: "Kontakt" },
 ]
 
 export function Header() {

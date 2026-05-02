@@ -12,10 +12,10 @@ export function Hero() {
           src="/images/hero-cleaning.jpg"
           alt="Succes Cleaning team"
           fill
-          className="object-cover opacity-20"
+          className="object-cover object-center"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/90 to-secondary/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/60" />
       </div>
       
       {/* Subtle gold glow effect */}

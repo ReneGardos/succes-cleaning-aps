@@ -2,15 +2,14 @@ import Link from "next/link"
 
 const footerLinks = {
   services: [
-    { label: "Kontorrengøring", href: "#services" },
-    { label: "Industri Rengøring", href: "#services" },
-    { label: "Trapperengøring", href: "#services" },
-    { label: "Skræddersyede Løsninger", href: "#services" },
+    { label: "Kontorrengøring", href: "/services" },
+    { label: "Industri Rengøring", href: "/services" },
+    { label: "Trapperengøring", href: "/services" },
+    { label: "Skræddersyede Løsninger", href: "/services" },
   ],
   company: [
-    { label: "Om Os", href: "#om-os" },
-    { label: "Hvorfor Os", href: "#hvorfor-os" },
-    { label: "Kontakt", href: "#kontakt" },
+    { label: "Om Os", href: "/om-os" },
+    { label: "Kontakt", href: "/kontakt" },
   ],
   legal: [
     { label: "Privatlivspolitik", href: "#" },
@@ -32,7 +31,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Professionel erhvervsrengøring i hele Danmark. Vi leverer kvalitet, pålidelighed og fleksibilitet.
+              Professionel erhvervsrengøring i Silkeborg og omegn. Vi leverer kvalitet, pålidelighed og fleksibilitet.
             </p>
             <div className="mt-6 text-sm text-muted-foreground">
               <p>CVR: 12 34 56 78</p>

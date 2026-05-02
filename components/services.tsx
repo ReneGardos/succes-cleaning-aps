@@ -18,13 +18,13 @@ const services = [
     icon: Home,
     title: "Trapperengøring",
     description: "Grundig rengøring af trappeopgange og fællesarealer. Vi holder jeres ejendom præsentabel og indbydende.",
-    image: null,
+    image: "/images/staircase-cleaning.jpg",
   },
   {
     icon: Settings,
     title: "Skræddersyede Løsninger",
     description: "Vi tilpasser vores services til jeres specifikke behov. Ingen opgave er for stor eller for lille.",
-    image: null,
+    image: "/images/custom-cleaning.jpg",
   },
 ]
 
