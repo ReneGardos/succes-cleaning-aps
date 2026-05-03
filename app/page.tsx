@@ -17,7 +17,7 @@ export default function Home() {
       <Testimonials />
       <About />
       <Contact />
-      <Footer />
+      
     </main>
   )
 }
