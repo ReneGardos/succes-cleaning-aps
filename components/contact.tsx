@@ -11,16 +11,40 @@ export function Contact() {
     name: "",
     email: "",
     phone: "",
+    company: "",
+    service: "",
     message: "",
+    website: "",
   })
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
+  const [feedback, setFeedback] = useState("")
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
-    console.log("Form submitted:", formData)
-    // Reset form
-    setFormData({ name: "", email: "", phone: "", message: "" })
-    alert("Tak for din henvendelse! Vi kontakter dig hurtigst muligt.")
+    setStatus("submitting")
+    setFeedback("")
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      })
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.message ?? "Beskeden kunne ikke sendes.")
+      }
+
+      setFormData({ name: "", email: "", phone: "", company: "", service: "", message: "", website: "" })
+      setStatus("success")
+      setFeedback(result.message ?? "Tak for din henvendelse! Vi kontakter dig hurtigst muligt.")
+    } catch (error) {
+      setStatus("error")
+      setFeedback(error instanceof Error ? error.message : "Beskeden kunne ikke sendes.")
+    }
   }
 
   return (
@@ -112,6 +136,16 @@ export function Contact() {
           <div className="lg:col-span-3">
             <form onSubmit={handleSubmit} className="p-8 rounded-lg bg-card border border-border">
               <div className="space-y-6">
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  className="hidden"
+                  aria-hidden="true"
+                />
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label htmlFor="name" className="text-sm font-medium text-foreground">
@@ -176,11 +210,22 @@ export function Contact() {
                 <Button 
                   type="submit" 
                   size="lg" 
+                  disabled={status === "submitting"}
                   className="w-full bg-primary text-primary-foreground hover:bg-gold-dark min-h-[48px]"
                 >
-                  Få et gratis tilbud
-                  <Send className="ml-2 h-5 w-5" />
+                  {status === "submitting" ? "Sender..." : "Få et gratis tilbud"}
+                  {status !== "submitting" && <Send className="ml-2 h-5 w-5" />}
                 </Button>
+
+                {feedback && (
+                  <p
+                    className={`text-sm text-center ${status === "error" ? "text-destructive" : "text-primary"}`}
+                    role="status"
+                    aria-live="polite"
+                  >
+                    {feedback}
+                  </p>
+                )}
                 
                 <p className="text-xs text-muted-foreground text-center">
                   Ved at indsende denne formular accepterer du vores privatlivspolitik.

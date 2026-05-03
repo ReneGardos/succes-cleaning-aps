@@ -13,17 +13,49 @@ export default function ContactPage() {
     company: "",
     service: "",
     message: "",
+    website: "",
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [feedback, setFeedback] = useState("")
+  const [error, setError] = useState("")
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000))
-    setIsSubmitting(false)
-    setIsSubmitted(true)
+    setFeedback("")
+    setError("")
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(formState),
+      })
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.message ?? "Beskeden kunne ikke sendes.")
+      }
+
+      setFormState({
+        name: "",
+        email: "",
+        phone: "",
+        company: "",
+        service: "",
+        message: "",
+        website: "",
+      })
+      setFeedback(result.message ?? "Tak for din henvendelse. Vi vender tilbage hurtigst muligt.")
+      setIsSubmitted(true)
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Beskeden kunne ikke sendes.")
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -141,14 +173,30 @@ export default function ContactPage() {
                       Tak for din henvendelse!
                     </h3>
                     <p className="text-muted-foreground mb-6">
-                      Vi vender tilbage til dig hurtigst muligt.
+                      {feedback || "Vi vender tilbage til dig hurtigst muligt."}
                     </p>
-                    <Button onClick={() => setIsSubmitted(false)} variant="outline">
+                    <Button
+                      onClick={() => {
+                        setIsSubmitted(false)
+                        setFeedback("")
+                      }}
+                      variant="outline"
+                    >
                       Send en ny besked
                     </Button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formState.website}
+                      onChange={handleChange}
+                      className="hidden"
+                      aria-hidden="true"
+                    />
                     <div className="grid sm:grid-cols-2 gap-6">
                       <div>
                         <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
@@ -262,6 +310,12 @@ export default function ContactPage() {
                         </>
                       )}
                     </Button>
+
+                    {error && (
+                      <p className="text-sm text-destructive text-center" role="alert">
+                        {error}
+                      </p>
+                    )}
                   </form>
                 )}
               </div>
