@@ -52,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="da" className={`${inter.variable} ${playfair.variable} bg-background`}>
+    <html lang="da" data-scroll-behavior="smooth" className={`${inter.variable} ${playfair.variable} bg-background`}>
       <body className="font-sans antialiased">
         <Header />
         {children}
