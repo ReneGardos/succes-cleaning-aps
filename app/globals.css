@@ -33,7 +33,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .text-gold-gradient { background: linear-gradient(115deg,#8B6914,#D4AF37 35%,#F7E7A8 50%,#B88A1C 72%,#6F5010); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .gold-line { height: 1px; background: linear-gradient(90deg, transparent, #D4AF37, #F7E7A8, #6F5010, transparent); }
 .gold-button { position:relative; overflow:hidden; color:#090806; background:linear-gradient(115deg,#6F5010,#D4AF37 35%,#F7E7A8 47%,#B88A1C 78%,#6F5010); box-shadow:0 0 30px rgba(212,175,55,.1); transition:box-shadow .3s, transform .3s; }
-.gold-button:after { content:''; position:absolute; inset:0; transform:translateX(-120%); background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55),transparent 65%); transition:transform 1.35s ease; }
+.gold-button:after { content: ""; position:absolute; inset:0; transform:translateX(-120%); background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55),transparent 65%); transition:transform 1.35s ease; }
 .gold-button:hover { box-shadow:0 0 40px rgba(212,175,55,.2); transform:translateY(-1px); }
 .gold-button:hover:after { transform:translateX(120%); }
 .editorial-card { background:#101010; border:1px solid rgba(247,231,168,.15); transition:border-color .3s, transform .3s; }
