@@ -6,10 +6,10 @@ import { ChevronDown, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const serviceLinks = [
-  ["ERHVERV", [["Erhvervsrengøring", "/services/erhvervsrengoering"], ["Kontorrengøring", "/services/kontorrengoering"], ["Daglig erhvervsrengøring", "/services/daglig-erhvervsrengoering"], ["Hovedrengøring", "/services/hovedrengoring"]]],
-  ["INDUSTRI", [["Industrirengøring", "/services/industrirengoering"], ["Produktionsrengøring", "/services/produktionsrengoering"], ["Lager & logistik", "/brancher/lager-logistik"]]],
-  ["EJENDOM", [["Ejendomsservice", "/services/ejendomsservice"], ["Trappevask", "/services/trappevask"], ["Forbrugsvarer", "/services/forbrugsvarer"]]],
-  ["SPECIAL", [["Vinduespolering", "/services/vinduespolering"], ["Byggerengøring", "/services/byggerengoering"], ["Gulvpleje", "/services/gulvpleje"], ["Flytterengøring", "/services/flytterengoring"]]],
+  ["ERHVERV", [["Erhvervsrengøring", "/services/erhvervsrengoering"], ["Kontorrengøring", "/services/kontorrengoering"], ["Daglig erhvervsrengøring", "/services/daglig-erhvervsrengoering"], ["Periodisk rengøring", "/services/periodisk-rengoring"], ["Hovedrengøring", "/services/hovedrengoring"], ["Specialrengøring", "/services/specialrengoring"]]],
+  ["INDUSTRI", [["Industrirengøring", "/services/industrirengoering"], ["Produktionsrengøring", "/services/produktionsrengoring"], ["Lager & logistik", "/brancher/lager-logistik"], ["Maskin- og produktionsområder", "/services/industrirengoering"]]],
+  ["EJENDOM", [["Ejendomsservice", "/services/ejendomsservice"], ["Trappevask", "/services/trappevask"], ["Fællesarealer", "/services/faellesarealer"], ["Affaldshåndtering", "/services/affaldshaandtering"], ["Forbrugsvarer", "/services/forbrugsvarer"]]],
+  ["SPECIAL", [["Vinduespolering", "/services/vinduespolering"], ["Byggerengøring", "/services/byggerengoering"], ["Gulvpleje", "/services/gulvpleje"], ["Flytterengøring", "/services/flytterengoring"], ["Hygiejneservice", "/services/hygiejneservice"], ["Facility services", "/services/facility-services"]]],
 ] as const
 
 const aboutLinks = [["Om Success Cleaning", "/om-os"], ["Medarbejdere", "/om-os/medarbejdere"], ["Vores vision", "/om-os/vores-vision"], ["Vores værdier", "/om-os/vores-vaerdier"], ["Kvalitet", "/om-os/kvalitet"]] as const
