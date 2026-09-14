@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Check, ChevronRight } from "lucide-react"
+import GoldButton from "@/components/gold-button"
 
 const services = [
   ["01", "Erhvervsrengøring", "/images/office-cleaning.jpg", "Rene, rolige rammer for mennesker og fokus.", "/services/erhvervsrengoering"],
@@ -22,7 +23,7 @@ export default function Home() {
     <section className="home-hero">
       <div className="home-hero-image"><Image src="/images/hero-cleaning.jpg" alt="Professionel rengøring i et moderne dansk erhvervsmiljø" fill priority className="object-cover" /><div className="hero-image-wash" /></div>
       <div className="relative z-10 mx-auto flex min-h-[720px] max-w-7xl items-end px-6 pb-14 pt-32 lg:px-8 lg:pb-20">
-        <div className="hero-copy max-w-2xl"><div className="eyebrow mb-7 text-[#f1d98a]"><span className="gold-line w-12" /> Success Cleaning ApS</div><h1 className="max-w-3xl text-5xl leading-[.98] tracking-[-.045em] text-white sm:text-7xl lg:text-[6.5rem]">Rene rammer.<br /><span className="text-gold-gradient">Stabil drift.</span></h1><p className="mt-8 max-w-xl text-base leading-8 text-white/80 sm:text-lg">Professionel erhvervsrengøring og facility services til virksomheder, der forventer kvalitet, fleksibilitet og ordentlig service.</p><div className="mt-10 flex flex-col gap-3 sm:flex-row"><Link href="/kontakt" className="gold-button inline-flex h-14 items-center justify-center gap-3 px-8 text-sm font-semibold uppercase tracking-widest">Få et tilbud <ArrowUpRight className="size-4" /></Link><Link href="/services" className="inline-flex h-14 items-center justify-center gap-3 border border-white/60 bg-[#191816]/55 px-8 text-sm font-semibold uppercase tracking-widest text-white backdrop-blur-sm transition hover:border-[#f1d98a] hover:bg-[#191816]/80">Se services <ChevronRight className="size-4 text-[#f1d98a]" /></Link></div></div>
+        <div className="hero-copy max-w-2xl"><div className="eyebrow mb-7 text-[#f1d98a]"><span className="gold-line w-12" /> Success Cleaning ApS</div><h1 className="max-w-3xl text-5xl leading-[.98] tracking-[-.045em] text-white sm:text-7xl lg:text-[6.5rem]">Rene rammer.<br /><span className="text-gold-gradient">Stabil drift.</span></h1><p className="mt-8 max-w-xl text-base leading-8 text-white/80 sm:text-lg">Professionel erhvervsrengøring og facility services til virksomheder, der forventer kvalitet, fleksibilitet og ordentlig service.</p><div className="mt-10 flex flex-col gap-3 sm:flex-row"><GoldButton href="/kontakt" className="h-14 px-8">Få et tilbud</GoldButton><Link href="/services" className="inline-flex h-14 items-center justify-center gap-3 border border-white/60 bg-[#191816]/55 px-8 text-sm font-semibold uppercase tracking-widest text-white backdrop-blur-sm transition hover:border-[#f1d98a] hover:bg-[#191816]/80">Se services <ChevronRight className="size-4 text-[#f1d98a]" /></Link></div></div>
       </div>
       <div className="hero-location">Silkeborg & omegn <span className="text-gold">•</span> Erhverv siden 2018</div>
     </section>
