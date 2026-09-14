@@ -1,171 +1,18 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Building2, Factory, Home, Settings, CheckCircle2, ArrowRight, Phone } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { ArrowRight, Check } from "lucide-react"
 
-export const metadata = {
-  title: "Services | Succes Cleaning - Erhvervsrengøring i Silkeborg",
-  description: "Professionel kontorrengøring, industri rengøring, trapperengøring og skræddersyede rengøringsløsninger i Silkeborg og omegn. Ring +45 21 12 70 55.",
-}
-
-const services = [
-  {
-    icon: Building2,
-    title: "Kontorrengøring",
-    description: "Et rent kontor er fundamentet for et sundt arbejdsmiljø. Vi sikrer, at jeres medarbejdere møder ind til rene lokaler hver dag, så de kan fokusere på det, der virkelig betyder noget.",
-    image: "/images/office-cleaning.jpg",
-    features: [
-      "Daglig eller ugentlig rengøring efter behov",
-      "Grundig støvsugning og gulvvask",
-      "Rengøring af toiletter, badeværelser og køkken",
-      "Vinduespolering og aftørring af glasflader",
-      "Tømning af affald og papirkurve",
-      "Fast rengøringsteam, der kender jeres lokaler",
-    ],
-  },
-  {
-    icon: Factory,
-    title: "Industri Rengøring",
-    description: "Produktionshaller og lagerfaciliteter kræver specialiseret rengøring. Vi har ekspertisen og udstyret til at håndtere selv de mest krævende industrielle miljøer.",
-    image: "/images/industrial-cleaning.jpg",
-    features: [
-      "Rengøring af produktionshaller og værksteder",
-      "Lagerrengøring og gulvbehandling",
-      "Maskin- og udstyrsrengøring",
-      "Overholdelse af hygiejne- og sikkerhedskrav",
-      "Fleksible tidspunkter tilpasset jeres produktion",
-      "Specialudstyr til store arealer",
-    ],
-  },
-  {
-    icon: Home,
-    title: "Trapperengøring",
-    description: "Første indtryk tæller. Vi holder jeres trappeopgange og fællesarealer præsentable, så beboere og gæster altid mødes af rene og indbydende omgivelser.",
-    image: "/images/staircase-cleaning.jpg",
-    features: [
-      "Grundig vask af trapper og repos",
-      "Aftørring af gelændere og håndlister",
-      "Rengøring af vinduer i opgangen",
-      "Støvsugning af måtter og tæpper",
-      "Rengøring af elevatorer og fællesrum",
-      "Regelmæssig service efter aftale",
-    ],
-  },
-  {
-    icon: Settings,
-    title: "Skræddersyede Løsninger",
-    description: "Ingen virksomhed er ens. Derfor tilbyder vi fleksible løsninger, der er tilpasset præcis jeres behov, budget og ønsker. Vi finder den rette løsning sammen.",
-    image: "/images/custom-cleaning.jpg",
-    features: [
-      "Personlig rengøringsplan til jeres virksomhed",
-      "Fleksible aftaler uden binding",
-      "Specialopgaver og engangsrengøring",
-      "Hovedrengøring og dybderengøring",
-      "Flytterengøring for virksomheder",
-      "Akut rengøring ved behov",
-    ],
-  },
+const categories = [
+  { label:"01 / ERHVERV", title:"Erhvervsrengøring", slug:"erhvervsrengoering", image:"/images/office-cleaning.jpg", text:"Stabile, professionelle rammer for kontorer, butikker og virksomheder.", items:["Kontorrengøring","Daglig erhvervsrengøring","Periodisk rengøring","Hovedrengøring","Hygiejnerengøring"] },
+  { label:"02 / INDUSTRI", title:"Industri & produktion", slug:"industri", image:"/images/industrial-cleaning.jpg", text:"Rengøring der respekterer produktionens tempo, sikkerhed og krav.", items:["Industrirengøring","Produktionsrengøring","Lager og logistik","Industrigulve","Pauserum"] },
+  { label:"03 / EJENDOM", title:"Ejendomsservice", slug:"ejendomsservice", image:"/images/staircase-cleaning.jpg", text:"Et indbydende første indtryk — fra trappeopgang til fællesarealer.", items:["Trappevask","Opgangsrengøring","Fællesarealer","Affaldshåndtering","Toiletservice"] },
+  { label:"04 / GLAS", title:"Vinduer & glas", slug:"vinduespolering", image:"/images/custom-cleaning.jpg", text:"Klarhed i alle flader. Planlagt vinduespolering til erhverv.", items:["Vinduespolering","Facadeglas","Glaspartier","Butiksvinduer","Periodisk polering"] },
+  { label:"05 / BYGGERI", title:"Byggerengøring", slug:"byggerengoering", image:"/images/team-cleaning.jpg", text:"Fra grovrengøring til aflevering — klar til næste fase.", items:["Rengøring efter håndværkere","Grovrengøring","Færdigrengøring","Støvfjernelse","Før indflytning"] },
+  { label:"06 / OVERFLADER", title:"Gulv & overflader", slug:"gulvpleje", image:"/images/hero-cleaning.jpg", text:"Vedligeholdelse der beskytter jeres investering og forlænger levetiden.", items:["Grundrengøring","Gulvpolering","Gulvpleje","Vask og vedligeholdelse","Fliser og vinyl"] },
+  { label:"07 / ENGANGSOPGAVER", title:"Flytning & klargøring", slug:"flytning", image:"/images/custom-cleaning.jpg", text:"Høj værdi, præcis levering og en afslutning I kan være stolte af.", items:["Flytterengøring","Indflytningsrengøring","Fraflytningsrengøring","Klargøring før åbning","Efter renovering"] },
+  { label:"08 / HYGIEJNE", title:"Hygiejne & sanitet", slug:"hygiejne", image:"/images/office-cleaning.jpg", text:"Daglig hygiejne med de rigtige rutiner, produkter og forbrugsvarer.", items:["Sanitetsrengøring","Hygiejnerengøring","Toiletservice","Sæbe og papir","Affaldsbeholdere"] },
+  { label:"09 / FACILITY", title:"Facility services", slug:"facility-services", image:"/images/about-team.jpg", text:"Én partner. Flere løsninger. Koordineret service, der giver overblik.", items:["Rengøring","Ejendomsservice","Forbrugsvarer","Affald","Koordinering"] },
 ]
 
-export default function ServicesPage() {
-  return (
-    <main className="pt-16">
-      {/* Hero Section */}
-      <section className="py-16 md:py-24 bg-secondary">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-sm font-medium text-primary uppercase tracking-wider">
-            Vores Services
-          </span>
-          <h1 className="mt-4 text-4xl sm:text-5xl font-serif font-bold text-foreground text-balance">
-            Professionel rengøring{" "}
-            <span className="text-gold-gradient">tilpasset jer</span>
-          </h1>
-          <p className="mt-6 mx-auto max-w-2xl text-muted-foreground text-lg leading-relaxed text-pretty">
-            Fra daglig kontorrengøring til specialiseret industri rengøring. 
-            Vi leverer kvalitetsrengøring, der gør en forskel for jeres virksomhed.
-          </p>
-        </div>
-      </section>
-
-      {/* Services List */}
-      <section className="py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="space-y-20 md:space-y-32">
-            {services.map((service, index) => (
-              <div
-                key={index}
-                className="grid md:grid-cols-2 gap-8 md:gap-16 items-center"
-              >
-                {/* Image */}
-                <div className={`relative ${index % 2 === 1 ? "md:order-2" : ""}`}>
-                  <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-muted">
-                    <Image
-                      src={service.image}
-                      alt={service.title}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className={index % 2 === 1 ? "md:order-1" : ""}>
-                  <div className="inline-flex items-center justify-center h-14 w-14 rounded-xl bg-primary/10 mb-6">
-                    <service.icon className="h-7 w-7 text-primary" />
-                  </div>
-                  <h2 className="text-3xl sm:text-4xl font-serif font-bold text-foreground mb-4">
-                    {service.title}
-                  </h2>
-                  <p className="text-muted-foreground text-lg leading-relaxed mb-8">
-                    {service.description}
-                  </p>
-                  <ul className="space-y-3 mb-8">
-                    {service.features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                        <span className="text-muted-foreground">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-gold-dark min-h-[48px]">
-                    <Link href="/kontakt">
-                      Få et tilbud
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-secondary">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-foreground mb-4">
-            Klar til at opleve forskellen?
-          </h2>
-          <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
-            Lad os tage en snak om, hvordan vi kan hjælpe jeres virksomhed med professionel rengøring. 
-            Vi kommer gerne forbi til en uforpligtende snak.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-gold-dark min-h-[52px] px-8 text-base">
-              <Link href="/kontakt">
-                Kontakt os i dag
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="min-h-[52px] px-8 text-base">
-              <Link href="tel:+4521127055">
-                <Phone className="mr-2 h-5 w-5" />
-                Ring +45 21 12 70 55
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-    </main>
-  )
-}
+export default function ServicesPage(){ return <main className="bg-background pt-20"><section className="relative overflow-hidden border-b border-border px-6 py-24 lg:px-8 lg:py-36"><div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_30%,rgba(212,175,55,.12),transparent_32%)]"/><div className="relative mx-auto max-w-7xl"><p className="text-xs uppercase tracking-[.3em] text-gold-light">Services / Kapacitet & kontrol</p><h1 className="mt-6 max-w-4xl text-5xl leading-[1.05] text-white sm:text-7xl">Rengøring og facility services <span className="text-gold-gradient">samlet ét sted.</span></h1><p className="mt-8 max-w-xl text-lg leading-8 text-muted-foreground">Vi bygger løsninger omkring jeres lokation, drift og frekvens — fra den daglige leverance til de opgaver, der kræver ekstra præcision.</p></div></section><section className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28"><div className="grid gap-6 md:grid-cols-2">{categories.map((category,index)=><article key={category.slug} className={`editorial-card group overflow-hidden ${index===4?'md:col-span-2':''}`}><div className={`grid ${index===4?'md:grid-cols-2':''}`}><div className="relative min-h-[280px] overflow-hidden"><Image src={category.image} alt={category.title} fill className="object-cover transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-black/30"/></div><div className="flex flex-col justify-center p-7 lg:p-10"><p className="text-xs tracking-[.22em] text-gold-light">{category.label}</p><h2 className="mt-4 text-3xl text-white lg:text-4xl">{category.title}</h2><p className="mt-4 leading-7 text-muted-foreground">{category.text}</p><ul className="mt-6 grid gap-2 sm:grid-cols-2">{category.items.map(item=><li key={item} className="flex items-center gap-2 text-sm text-white/70"><Check className="size-3 text-gold"/>{item}</li>)}</ul><Link href={`/services/${category.slug}`} className="mt-8 inline-flex items-center gap-3 text-xs uppercase tracking-widest text-gold-light">Udforsk løsningen <ArrowRight className="size-4 transition group-hover:translate-x-1"/></Link></div></div></article>)}</div></section><section className="border-t border-border bg-[#101010] px-6 py-24 text-center"><p className="text-xs uppercase tracking-[.28em] text-gold-light">Tilpasset jeres virkelighed</p><h2 className="mx-auto mt-5 max-w-2xl text-4xl text-white sm:text-6xl">Prisen tilpasses jeres lokation, behov og rengøringsfrekvens.</h2><Link href="/priser" className="gold-button mt-9 inline-flex h-14 items-center gap-3 px-8 text-xs font-bold uppercase tracking-widest">Beregn vejledende pris <ArrowRight className="size-4"/></Link></section></main> }
+export const metadata={title:"Services | Success Cleaning APS",description:"Ni serviceområder inden for erhvervsrengøring og facility services."}
