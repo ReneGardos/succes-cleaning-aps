@@ -21,7 +21,7 @@ export default function HomePage() {
   const [activeService, setActiveService] = useState(services[0])
   return <main className="editorial-home">
     <section className="editorial-intro">
-      <div className="hero-media"><Image src="/images/home-editorial-hero.png" alt="Professionel rengøringsmedarbejder arbejder med glas i et moderne dansk kontormiljø" fill priority sizes="100vw" className="hero-image" /><div className="hero-overlay" /></div>
+      <div className="hero-media"><Image src="/images/home-editorial-hero.png" alt="Professionel rengøringsmedarbejder arbejder med glas i et moderne dansk kontormiljø" fill priority loading="eager" sizes="100vw" className="hero-image" /><div className="hero-overlay" /></div>
       <div className="hero-panel"><p className="eyebrow"><span className="eyebrow-rule" /> Success Cleaning APS</p><h1>Rene<br /><em>rammer.</em><br />Stabil<br /><em>drift.</em></h1><p className="intro-lede">Professionel erhvervsrengøring og facility services til virksomheder, der forventer kvalitet, fleksibilitet og ordentlig service.</p><div className="intro-actions"><PremiumCta href="/kontakt">Få et tilbud</PremiumCta><Link href="/services" className="text-link">Se services <ArrowUpRight className="size-4" /></Link></div></div>
       <div className="hero-caption">01 / Professionel service<br />København</div><div className="intro-scroll"><ArrowDownRight className="size-4" /> Scroll for at se mere</div>
     </section>
