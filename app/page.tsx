@@ -2,35 +2,41 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowDownRight, ArrowUpRight, Check, MoveUpRight } from "lucide-react"
-import { useState } from "react"
+import { ArrowRight, Check, MoveUpRight } from "lucide-react"
 import PremiumCta from "@/components/premium-cta"
 import "./home-editorial.css"
 
 const services = [
-  { number: "01", title: "Erhvervsrengøring", text: "Daglig drift, der mærkes i de små detaljer.", image: "/images/home-editorial-hero.png", href: "/services/erhvervsrengoering" },
-  { number: "02", title: "Industri & produktion", text: "Struktur og sikkerhed i miljøer, der skal fungere.", image: "/images/home-industry.png", href: "/services/industrirengoering" },
-  { number: "03", title: "Ejendomsservice", text: "En synlig partner for bygninger med ansvar.", image: "/images/home-property.png", href: "/services/ejendomsservice" },
-  { number: "04", title: "Vinduer & glas", text: "Klarhed i alle flader og alle møder.", image: "/images/service-window-hero.png", href: "/services/vinduespolering" },
-  { number: "05", title: "Byggerengøring", text: "Fra sidste støv til klar aflevering.", image: "/images/home-construction.png", href: "/services/byggerengoering" },
-  { number: "06", title: "Gulv & overflader", text: "Pleje, der beskytter jeres investering.", image: "/images/service-floor-hero.png", href: "/services/gulvpleje" },
+  { number: "01", title: "Erhvervsrengøring", text: "Daglig rengøring, der holder kontoret klart og arbejdsdagen i gang.", image: "/images/service-office-hero.png", href: "/services/erhvervsrengoering" },
+  { number: "02", title: "Industrirengøring", text: "Sikker og struktureret rengøring til produktion, lager og drift.", image: "/images/service-industrial-hero.png", href: "/services/industrirengoering" },
+  { number: "03", title: "Ejendomsservice", text: "Stabile rammer og synlig service for ejendomme og fællesarealer.", image: "/images/service-property-hero.png", href: "/services/ejendomsservice" },
+  { number: "04", title: "Vinduespolering", text: "Klarhed i glas, facader og de flader, der møder jeres kunder.", image: "/images/service-window-hero.png", href: "/services/vinduespolering" },
+  { number: "05", title: "Byggerengøring", text: "Fra byggestøv til klar aflevering med styr på den sidste detalje.", image: "/images/service-construction-hero.png", href: "/services/byggerengoering" },
+  { number: "06", title: "Gulvpleje", text: "Vedligeholdelse, der beskytter materialer og jeres investering.", image: "/images/service-floor-hero.png", href: "/services/gulvpleje" },
 ]
-const industries = ["Kontor", "Industri", "Ejendomme", "Byggeri", "Retail", "Restaurant", "Fitness"]
+
+const industries = ["Kontor", "Industri & produktion", "Ejendomme", "Byggeri", "Detail & klinik", "Lager & logistik"]
 
 export default function HomePage() {
-  const [activeService, setActiveService] = useState(services[0])
-  return <main className="editorial-home">
-    <section className="editorial-intro">
-      <div className="hero-media"><Image src="/images/home-editorial-hero.png" alt="Professionel rengøringsmedarbejder arbejder med glas i et moderne dansk kontormiljø" fill priority loading="eager" sizes="100vw" className="hero-image" /><div className="hero-overlay" /></div>
-      <div className="hero-panel"><p className="eyebrow"><span className="eyebrow-rule" /> Success Cleaning APS</p><h1>Rene<br /><em>rammer.</em><br />Stabil<br /><em>drift.</em></h1><p className="intro-lede">Professionel erhvervsrengøring og facility services til virksomheder, der forventer kvalitet, fleksibilitet og ordentlig service.</p><div className="intro-actions"><PremiumCta href="/kontakt">Få et tilbud</PremiumCta><Link href="/services" className="text-link">Se services <ArrowUpRight className="size-4" /></Link></div></div>
-      <div className="hero-caption">01 / Professionel service<br />København</div><div className="intro-scroll"><ArrowDownRight className="size-4" /> Scroll for at se mere</div>
+  return <main className="homepage-v2">
+    <section className="v2-hero">
+      <div className="v2-hero-copy">
+        <p className="eyebrow"><span className="eyebrow-rule" /> Success Cleaning APS</p>
+        <h1>Rene rammer.<br /><em>Stabil drift.</em></h1>
+        <p className="v2-lede">Professionel erhvervsrengøring og facility services til virksomheder, der forventer kvalitet, fleksibilitet og ordentlig service.</p>
+        <div className="v2-actions"><PremiumCta href="/kontakt">Få et tilbud</PremiumCta><Link href="/services" className="v2-text-link">Se services <ArrowRight className="size-4" /></Link></div>
+      </div>
+      <div className="v2-hero-image"><Image src="/images/home-editorial-hero.png" alt="Rengøringsmedarbejder rengør glas i et moderne dansk kontormiljø" fill priority sizes="(max-width: 900px) 100vw, 58vw" className="v2-image" /><div className="v2-image-label">Professionel service<br />i praksis</div></div>
     </section>
-    <section className="statement-section"><p className="eyebrow">Det ligger i detaljerne</p><div className="statement-grid"><h2>Rengøring skal<br /><em>bare fungere.</em></h2><div><p className="statement-copy">Når rammerne er rene, kan mennesker fokusere på det, de er bedst til. Vi tager ansvar for det omkring jer, så hverdagen kan flyde.</p><Link href="/om-os/vores-vision" className="text-link">Mød vores tilgang <ArrowUpRight className="size-4" /></Link></div></div><div className="detail-image"><Image src="/images/home-detail.png" alt="Detalje af professionel rengøring af glas og metal" fill sizes="(max-width: 900px) 100vw, 48vw" /></div><div className="detail-points">{[["01", "Grundighed"], ["02", "Stabil kvalitet"], ["03", "Professionel service"]].map(([n, t]) => <div key={n}><span>{n}</span><strong>{t}</strong></div>)}</div></section>
-    <section className="service-explorer"><div className="section-intro"><p className="eyebrow">Vores services</p><h2>Én partner.<br /><em>Flere løsninger.</em></h2><p>Vi løser det, der skal fungere i hverdagen — fra den daglige rengøring til de opgaver, der kræver ekstra præcision.</p></div><div className="explorer-layout"><div className="service-list">{services.map(service => <Link href={service.href} key={service.number} className={`service-row ${activeService.number === service.number ? "is-active" : ""}`} onMouseEnter={() => setActiveService(service)} onFocus={() => setActiveService(service)}><span>{service.number}</span><strong>{service.title}</strong><small>{service.text}</small><MoveUpRight className="size-5" /></Link>)}</div><div className="explorer-image"><Image src={activeService.image} alt={activeService.title} fill sizes="(max-width: 900px) 100vw, 45vw" key={activeService.image} /><span>{activeService.number} / {activeService.title}</span></div></div></section>
-    <section className="practice-story"><div className="practice-image"><Image src="/images/home-practice.png" alt="Roligt moderne kontormiljø efter professionel service" fill sizes="(max-width: 900px) 100vw, 55vw" /></div><div className="practice-copy"><p className="eyebrow">Vores arbejde i praksis</p><h2>Når rengøring<br /><em>fungerer,</em><br />kan man mærke det.</h2><p>Det ses i lyset på gulvet, i roen på kontoret og i den tillid, der bygges over tid. Vi tror på, at godt arbejde ikke behøver larme.</p><Link href="/om-os/kvalitet" className="text-link">Se hvordan vi arbejder <ArrowUpRight className="size-4" /></Link></div></section>
-    <section className="industry-section"><div className="industry-heading"><p className="eyebrow">Vi kender forskellige arbejdspladser</p><h2>Et godt resultat<br /><em>starter med kontekst.</em></h2></div><div className="industry-list">{industries.map((industry, i) => <Link href="/brancher" key={industry}><span>0{i + 1}</span><strong>{industry}</strong><ArrowUpRight className="size-5" /></Link>)}</div></section>
-    <section className="quality-section"><div><p className="eyebrow">Kvalitet er en arbejdsmetode</p><h2>Vi kommer ikke bare<br />for at gøre rent.<br /><em>Vi kommer for at levere kvalitet.</em></h2></div><div className="quality-points">{["Faste rutiner", "Dokumentation", "Kvalitetstjek", "Fast kontaktperson", "Fleksibilitet"].map((item, i) => <div key={item}><Check className="size-4" /><span>0{i + 1}</span>{item}</div>)}</div></section>
-    <section className="sustainability-story"><div className="sustainability-copy"><p className="eyebrow">Ansvar i praksis</p><h2>Det rigtige valg<br /><em>behøver ikke være højlydt.</em></h2><p>Vi arbejder med omtanke for materialer, dosering, transport og mennesker. Konkret, nøgternt og uden store ord.</p><Link href="/baeredygtighed" className="text-link">Læs om vores ansvar <ArrowUpRight className="size-4" /></Link></div><div className="sustainability-image"><Image src="/images/home-sustainability.png" alt="Materialer og genanvendelige tekstiler i ansvarlig rengøring" fill sizes="(max-width: 900px) 100vw, 45vw" /></div></section>
-    <section className="closing-cta"><p className="eyebrow">Lad os tale om jeres hverdag</p><h2>Har I brug for en<br /><em>bedre rengøringsløsning?</em></h2><PremiumCta href="/kontakt">Få et tilbud</PremiumCta></section>
+
+    <section className="v2-statement"><p className="eyebrow">Det skal bare fungere</p><div><h2>Rengøring er ikke<br /><em>det, I skal tænke på.</em></h2><p>Vi tager ansvar for det omkring jer, så medarbejdere, kunder og drift kan fokusere på det, der betyder noget.</p><Link href="/om-os/vores-vision" className="v2-text-link dark">Mød vores tilgang <ArrowRight className="size-4" /></Link></div></section>
+
+    <section className="v2-services"><div className="v2-section-heading"><div><p className="eyebrow">Én partner. Flere løsninger.</p><h2>Services, der<br /><em>bare fungerer.</em></h2></div><p>Fra daglig erhvervsrengøring til specialiserede facility services — vi tilpasser løsningen til jeres virksomhed.</p></div><div className="v2-service-grid">{services.map((service, index) => <Link href={service.href} key={service.number} className={`v2-service-card ${index === 0 ? "featured" : ""}`}><div className="v2-card-image"><Image src={service.image} alt={service.title} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /><span>{service.number}</span></div><div className="v2-card-copy"><h3>{service.title}</h3><p>{service.text}</p><MoveUpRight className="size-5" /></div></Link>)}</div></section>
+
+    <section className="v2-practice"><div className="v2-practice-image"><Image src="/images/home-practice.png" alt="Lyst kontormiljø efter professionel rengøring" fill sizes="(max-width: 900px) 100vw, 55vw" /></div><div className="v2-practice-copy"><p className="eyebrow">Vores arbejde i praksis</p><h2>Godt arbejde<br /><em>behøver ikke larme.</em></h2><p>Det mærkes i roen på kontoret, i lyset på gulvet og i den tillid, der bygges over tid.</p><div className="v2-checks">{["Fast kontaktperson", "Faste rutiner", "Kvalitetstjek", "Fleksibilitet"].map(item => <span key={item}><Check className="size-4" />{item}</span>)}</div><Link href="/om-os/kvalitet" className="v2-text-link dark">Sådan arbejder vi <ArrowRight className="size-4" /></Link></div></section>
+
+    <section className="v2-industries"><div><p className="eyebrow">Vi kender forskellige arbejdspladser</p><h2>Rigtige løsninger<br /><em>starter med kontekst.</em></h2></div><div className="v2-industry-list">{industries.map((industry, index) => <Link href="/brancher" key={industry}><span>0{index + 1}</span><strong>{industry}</strong><MoveUpRight className="size-5" /></Link>)}</div></section>
+
+    <section className="v2-final"><p className="eyebrow">Lad os tale om jeres hverdag</p><h2>Skal vi gøre<br /><em>hverdagen lettere?</em></h2><PremiumCta href="/kontakt">Få et tilbud</PremiumCta></section>
   </main>
 }
