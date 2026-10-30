@@ -25,8 +25,19 @@ a { text-decoration:none; }
 .premium-cta-light { background:transparent; color:#76580f; }
 .premium-cta:hover { background:#b88a1c; color:#17130a; transform:translateY(-1px); box-shadow:0 8px 24px rgba(92,67,11,.2); }
 .premium-cta:focus-visible { outline:3px solid rgba(118,88,15,.35); outline-offset:3px; }
-.brand-mark { background:#c9a227; }
-.brand-word { color:#76580f; }
+.brand-mark { background:#a66b08; }
+.brand-word { color:#a66b08; }
+.reference-header { position:relative; z-index:50; border-bottom:1px solid rgba(23,23,23,.06); background:#fff; }
+.reference-header-inner { display:flex; height:72px; align-items:center; justify-content:space-between; gap:28px; max-width:1400px; margin:0 auto; padding:0 28px; }
+.reference-logo { color:#a66b08; font-family:var(--font-playfair),Georgia,serif; font-size:1.35rem; font-weight:600; letter-spacing:-.03em; white-space:nowrap; }
+.reference-nav { display:flex; align-items:center; gap:34px; margin-left:auto; }
+.reference-nav a { color:#363636; font-size:14px; transition:color .2s; }
+.reference-nav a:hover { color:#a66b08; }
+.reference-desktop-cta .gold-button { min-height:42px; padding:0 20px; }
+.reference-menu-button { display:none; border:0; background:none; color:#171717; }
+.reference-menu-button svg { width:24px; height:24px; }
+.reference-mobile-menu { display:none; }
+@media (max-width:767px) { .reference-header-inner { height:64px; padding:0 20px; } .reference-nav,.reference-desktop-cta { display:none; } .reference-menu-button { display:grid; place-items:center; } .reference-mobile-menu { display:block; border-top:1px solid rgba(23,23,23,.08); background:#fff; padding:12px 20px 22px; } .reference-mobile-menu nav { display:grid; gap:4px; } .reference-mobile-menu a { padding:13px 0; color:#292929; font-size:15px; } .reference-mobile-menu .gold-button { display:flex; justify-content:center; margin-top:8px; } }
 @media (min-width:768px) { header > div:first-child { height:72px; } header nav { gap:2rem; } }
 .editorial-card { background:#fff; border:1px solid rgba(92,67,11,.16); transition:border-color .3s,transform .3s,box-shadow .3s; }
 .editorial-card:hover { border-color:rgba(184,138,28,.65); box-shadow:0 14px 35px rgba(44,35,20,.1); transform:translateY(-3px); }
