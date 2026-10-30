@@ -1,38 +1,31 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Check, MoveUpRight } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight, Check } from "lucide-react"
 import PremiumCta from "@/components/premium-cta"
 import "./home-editorial.css"
 
 const services = [
-  ["Erhvervsrengøring", "Rene kontorer og stabile rutiner.", "/images/service-office-hero.png", "/services/erhvervsrengoering"],
-  ["Industrirengøring", "Sikker rengøring til produktion og lager.", "/images/service-industrial-hero.png", "/services/industrirengoering"],
-  ["Ejendomsservice", "Ordentlige fællesarealer hver dag.", "/images/service-property-hero.png", "/services/ejendomsservice"],
-  ["Vinduespolering", "Klarhed i glas og facade.", "/images/service-window-hero.png", "/services/vinduespolering"],
-  ["Byggerengøring", "Klar til aflevering.", "/images/service-construction-hero.png", "/services/byggerengoering"],
-  ["Gulvpleje", "Vedligeholdelse med omtanke.", "/images/service-floor-hero.png", "/services/gulvpleje"],
+  ["01", "Erhverv", "Rene kontorer. Rolige arbejdsdage.", "/services/erhvervsrengoering"],
+  ["02", "Industri", "Struktur, sikkerhed og stabil drift.", "/services/industrirengoering"],
+  ["03", "Ejendomme", "Fællesarealer, der altid er i orden.", "/services/ejendomsservice"],
+  ["04", "Special", "Vinduer, gulve og de svære detaljer.", "/services/vinduespolering"],
 ]
 
 export default function HomePage() {
-  return (
-    <main className="restart-home">
-      <section className="restart-hero">
-        <div className="restart-hero-copy">
-          <p className="restart-kicker">Success Cleaning APS</p>
-          <h1>Rene rammer.<br /><span>Stabil drift.</span></h1>
-          <p className="restart-intro">Professionel erhvervsrengøring og facility services til virksomheder, der forventer kvalitet, fleksibilitet og ordentlig service.</p>
-          <div className="restart-actions"><PremiumCta href="/kontakt">Få et tilbud</PremiumCta><Link href="/services" className="restart-link">Se vores services <ArrowRight className="size-4" /></Link></div>
-        </div>
-        <div className="restart-hero-photo"><Image src="/images/home-editorial-hero.png" alt="Professionel rengøringsmedarbejder i et moderne dansk kontormiljø" fill priority sizes="(max-width: 767px) 100vw, 58vw" className="restart-image" /><div className="restart-photo-mark">SUCCESS CLEANING APS</div></div>
-      </section>
+  return <main className="new-home">
+    <section className="new-hero">
+      <div className="new-hero-image"><Image src="/images/home-editorial-hero.png" alt="Rengøringsmedarbejder arbejder i et moderne dansk kontormiljø" fill priority sizes="100vw" className="new-cover" /></div>
+      <div className="new-hero-shade" />
+      <div className="new-hero-top"><span>SUCCESS CLEANING APS</span><span>ERHVERVSRENGØRING / FACILITY</span></div>
+      <div className="new-hero-content"><p className="new-overline">Rengøring, der giver plads</p><h1>Rene<br /><i>rammer.</i></h1><div className="new-hero-bottom"><p>Vi holder jeres arbejdsplads ren, velfungerende og klar til dagen.</p><div><PremiumCta href="/kontakt">Få et tilbud</PremiumCta><Link href="/services" className="new-ghost-link">Se løsninger <ArrowUpRight className="size-4" /></Link></div></div></div><div className="new-hero-scroll"><ArrowDownRight className="size-4" /> Scroll</div>
+    </section>
 
-      <section className="restart-intro-section"><p className="restart-kicker">En partner, der tager ansvar</p><div><h2>Rengøring skal<br /><span>bare fungere.</span></h2><p>Vi skaber rene, trygge og velfungerende rammer, så jeres medarbejdere kan fokusere på deres arbejde. Én fast partner. Klare aftaler. Kvalitet, der kan mærkes.</p><Link href="/om-os" className="restart-link">Mød Success Cleaning <ArrowRight className="size-4" /></Link></div></section>
+    <section className="new-manifesto"><div className="new-manifesto-number">01</div><div><p className="new-overline">Det er enkelt</p><h2>Jeres hverdag.<br /><i>Vores ansvar.</i></h2><p className="new-manifesto-text">Success Cleaning er en rolig, professionel partner for virksomheder, der vil have rengøring til at fungere uden friktion. Vi møder til tiden, holder aftalerne og følger op.</p><Link href="/om-os" className="new-dark-link">Læs om os <ArrowUpRight className="size-4" /></Link></div></section>
 
-      <section className="restart-services"><div className="restart-section-head"><div><p className="restart-kicker">Én partner. Flere løsninger.</p><h2>Services, der<br /><span>holder hverdagen kørende.</span></h2></div><p>Fra den daglige rengøring til specialiserede facility services. Vi tilpasser altid løsningen til jeres bygning, mennesker og drift.</p></div><div className="restart-service-grid">{services.map(([title, text, image, href], index) => <Link className={`restart-service ${index === 0 ? "restart-service-featured" : ""}`} href={href} key={title}><div className="restart-service-image"><Image src={image} alt={`${title} hos Success Cleaning APS`} fill sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw" /><small>SUCCESS CLEANING APS</small></div><div className="restart-service-copy"><div><h3>{title}</h3><p>{text}</p></div><MoveUpRight className="size-5" /></div></Link>)}</div></section>
+    <section className="new-services"><div className="new-services-head"><p className="new-overline">Det vi løser</p><h2>Én partner.<br /><i>Flere behov.</i></h2><Link href="/services" className="new-dark-link">Se alle services <ArrowUpRight className="size-4" /></Link></div><div className="new-service-list">{services.map(([number, title, text, href]) => <Link href={href} className="new-service-row" key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p><ArrowUpRight className="size-5" /></Link>)}</div></section>
 
-      <section className="restart-proof"><div className="restart-proof-photo"><Image src="/images/home-practice.png" alt="Lyst og velholdt kontormiljø efter rengøring" fill sizes="(max-width: 767px) 100vw, 52vw" /></div><div className="restart-proof-copy"><p className="restart-kicker">Kvalitet i praksis</p><h2>Godt arbejde<br /><span>kan mærkes.</span></h2><p>Vi arbejder med faste rutiner, tydelig opfølgning og mennesker, der tager ansvar for resultatet.</p><ul>{["Fast kontaktperson", "Faste rutiner og kvalitetstjek", "Fleksibel service efter jeres behov"].map(item => <li key={item}><Check className="size-4" />{item}</li>)}</ul><Link href="/om-os/kvalitet" className="restart-link">Læs om vores kvalitet <ArrowRight className="size-4" /></Link></div></section>
+    <section className="new-feature"><div className="new-feature-image"><Image src="/images/home-practice.png" alt="Lyst velholdt kontor efter rengøring" fill sizes="(max-width: 800px) 100vw, 58vw" className="new-cover" /></div><div className="new-feature-panel"><p className="new-overline">Kvalitet i praksis</p><h2>Det gode<br /><i>arbejde ses.</i></h2><p>På gulvet. I glasset. I den ro, der opstår, når tingene bare fungerer.</p><div className="new-proof">{["Fast kontaktperson", "Faste kvalitetsrutiner", "Fleksibel service"].map(item => <span key={item}><Check className="size-4" />{item}</span>)}</div><Link href="/om-os/kvalitet" className="new-light-link">Vores kvalitetsløfte <ArrowUpRight className="size-4" /></Link></div></section>
 
-      <section className="restart-cta"><p className="restart-kicker">Skal vi gøre jeres hverdag lettere?</p><h2>Fortæl os om<br /><span>jeres behov.</span></h2><PremiumCta href="/kontakt">Kontakt os</PremiumCta></section>
-    </main>
-  )
+    <section className="new-close"><p className="new-overline">Næste skridt</p><h2>Skal vi gøre<br /><i>jeres dag lettere?</i></h2><PremiumCta href="/kontakt">Lad os tale sammen</PremiumCta><small>SUCCESS CLEANING APS · DANMARK</small></section>
+  </main>
 }
