@@ -1,22 +1,42 @@
-import { redirect } from "next/navigation"
-import { createClient } from "@/lib/supabase/server"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
-import { ArrowUpRight, CalendarDays, ClipboardCheck, FileText, LayoutDashboard, Users, Wrench } from "lucide-react"
+import { redirect } from "next/navigation"
+import { ArrowUpRight, BriefcaseBusiness, FileText, LayoutDashboard, MessageSquare, Users, Wrench } from "lucide-react"
+import { createClient } from "@/lib/supabase/server"
 
-const modules = [["CRM", "Leads, kunder og opfølgning", Users], ["Tilbud", "Priser og pipeline", FileText], ["Vagtplan", "Planlæg medarbejdere", CalendarDays], ["Jobs", "Dagens leverancer", Wrench], ["Kvalitet", "Inspektion og opfølgning", ClipboardCheck]] as const
+const sections = [
+  { label: "Kunder", description: "Se og håndter kundeprofiler", href: "/dashboard/admin/kunder", icon: Users },
+  { label: "Forespørgsler", description: "Nye tilbud og kontaktformularer", href: "/dashboard/admin/foresporgsler", icon: MessageSquare },
+  { label: "Opgaver", description: "Planlæg og følg rengøringsopgaver", href: "/dashboard/admin/opgaver", icon: BriefcaseBusiness },
+  { label: "Services", description: "Administrér virksomhedens ydelser", href: "/services", icon: Wrench },
+]
 
-export default async function AdminPage() {
+async function countRows(supabase: Awaited<ReturnType<typeof createClient>>, table: string) {
+  const result = await supabase.from(table).select("id", { count: "exact", head: true })
+  return result.error ? 0 : result.count ?? 0
+}
+
+export default async function AdminDashboard() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect("/auth/login")
-  const { data: profile } = await supabase.from("profiles").select("role, full_name").eq("id", user.id).maybeSingle()
+  if (!user) redirect("/auth/login?next=/dashboard/admin")
+
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle()
   const isAdmin = profile?.role?.toLowerCase() === "admin" || user.user_metadata?.role?.toLowerCase() === "admin" || user.app_metadata?.role?.toLowerCase() === "admin" || user.user_metadata?.is_admin === true
   if (!isAdmin) redirect("/dashboard")
-  const [{ count: leads }, { count: jobs }, { count: customers }] = await Promise.all([
-    supabase.from("leads").select("id", { count: "exact", head: true }), supabase.from("jobs").select("id", { count: "exact", head: true }), supabase.from("customers").select("id", { count: "exact", head: true }),
+
+  const [customers, requests, jobs, quotes] = await Promise.all([
+    countRows(supabase, "profiles"),
+    countRows(supabase, "contact_submissions"),
+    countRows(supabase, "jobs"),
+    countRows(supabase, "quotes"),
   ])
-  return <main className="min-h-screen bg-[#080808] px-4 pb-16 pt-28 text-white sm:px-6"><div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[220px_1fr]"><aside className="hidden border-r border-border pr-6 lg:block"><p className="font-serif text-xl">SUCCESS <span className="text-gold-gradient">CLEANING</span></p><nav className="mt-10 flex flex-col gap-2">{([{icon:LayoutDashboard,label:"Overblik"},{icon:Users,label:"CRM"},{icon:FileText,label:"Tilbud"},{icon:CalendarDays,label:"Vagtplan"},{icon:Wrench,label:"Jobs"},{icon:ClipboardCheck,label:"Kvalitet"}]).map(({icon:Icon,label})=><Link key={label} href="/dashboard/admin" className={`flex items-center gap-3 border-l-2 px-3 py-3 text-sm ${label==="Overblik"?"border-[#D4AF37] bg-[#15130d] text-gold-light":"border-transparent text-white/55 hover:text-white"}`}><Icon className="size-4"/>{label}</Link>)}</nav></aside><div><div className="flex flex-col justify-between gap-5 border-b border-border pb-8 sm:flex-row sm:items-end"><div><p className="text-xs uppercase tracking-[.25em] text-gold-light">Admin / driftsoverblik</p><h1 className="mt-3 text-4xl text-white">Hej {profile?.full_name || user.email}</h1><p className="mt-2 text-muted-foreground">Her samler du leads, kunder og dagens opgaver.</p></div><Badge className="w-fit rounded-none border border-[#D4AF37]/30 bg-[#15130d] px-3 py-2 text-gold-light">Live workspace</Badge></div><div className="mt-8 grid gap-4 md:grid-cols-3"><Metric title="Nye leads" value={leads ?? 0} label="Klar til opfølgning"/><Metric title="Planlagte jobs" value={jobs ?? 0} label="I kalenderen"/><Metric title="Kunder" value={customers ?? 0} label="Aktive relationer"/></div><section className="mt-8"><div className="mb-4 flex items-center justify-between"><h2 className="text-2xl text-white">Driftsmoduler</h2><span className="text-xs uppercase tracking-widest text-muted-foreground">Kontrol / hastighed / overblik</span></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{modules.map(([title,description,Icon])=><Card key={title} className="rounded-none border-border bg-[#101010] transition hover:border-[#D4AF37]/60"><CardHeader><Icon className="size-5 text-gold"/><CardTitle className="mt-4 text-xl text-white">{title}</CardTitle></CardHeader><CardContent><p className="text-sm text-muted-foreground">{description}</p><Link href="/dashboard/admin" className="mt-5 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-gold-light">Åbn modul <ArrowUpRight className="size-3"/></Link></CardContent></Card>)}</div></section></div></div></main>
+
+  const metrics = [
+    { label: "Brugere og kunder", value: customers, icon: Users },
+    { label: "Kontaktforespørgsler", value: requests, icon: MessageSquare },
+    { label: "Planlagte opgaver", value: jobs, icon: BriefcaseBusiness },
+    { label: "Tilbud", value: quotes, icon: FileText },
+  ]
+
+  return <main className="admin-shell"><header className="admin-topbar"><div><p className="admin-eyebrow">Succes Cleaning / Administration</p><h1>Godmorgen, administrator</h1><p>Her får du et samlet overblik over virksomheden og de næste handlinger.</p></div><Link href="/" className="admin-view-site">Se hjemmeside <ArrowUpRight className="size-4" /></Link></header><section className="admin-metrics" aria-label="Nøgletal">{metrics.map(({ label, value, icon: Icon }) => <article className="admin-metric" key={label}><Icon className="size-5" /><strong>{value}</strong><span>{label}</span></article>)}</section><section className="admin-section"><div className="admin-section-heading"><div><p className="admin-eyebrow">Arbejdsoverblik</p><h2>Hvad vil du arbejde med?</h2></div><LayoutDashboard className="admin-heading-icon" /></div><div className="admin-actions">{sections.map(({ label, description, href, icon: Icon }) => <Link href={href} className="admin-action" key={label}><span className="admin-action-icon"><Icon className="size-5" /></span><span><strong>{label}</strong><small>{description}</small></span><ArrowUpRight className="admin-action-arrow size-4" /></Link>)}</div></section><section className="admin-note"><div><p className="admin-eyebrow">Næste skridt</p><h2>Hold alle henvendelser samlet ét sted.</h2><p>Når en kunde bruger kontaktformularen, kan forespørgslen samles i adminområdet og følges fra første kontakt til afsluttet opgave.</p></div><Link href="/kontakt" className="admin-primary">Åbn kontaktformular</Link></section></main>
 }
-function Metric({ title, value, label }: { title:string; value:number; label:string }) { return <Card className="rounded-none border-border bg-[#101010]"><CardHeader><CardTitle className="text-xs uppercase tracking-widest text-muted-foreground">{title}</CardTitle></CardHeader><CardContent><p className="text-4xl text-gold-gradient">{value}</p><p className="mt-1 text-sm text-muted-foreground">{label}</p></CardContent></Card> }
