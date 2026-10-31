@@ -22,7 +22,7 @@ export default async function AdminDashboard() {
   if (!user) redirect("/auth/login?next=/dashboard/admin")
 
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle()
-  const isAdmin = profile?.role?.toLowerCase() === "admin" || user.user_metadata?.role?.toLowerCase() === "admin" || user.app_metadata?.role?.toLowerCase() === "admin" || user.user_metadata?.is_admin === true
+  const isAdmin = profile?.role?.toLowerCase() === "admin"
   if (!isAdmin) redirect("/dashboard")
 
   const [customers, requests, leads, jobs, quotes] = await Promise.all([

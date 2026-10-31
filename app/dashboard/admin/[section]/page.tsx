@@ -19,7 +19,7 @@ export default async function AdminWorkspace({ params }: { params: Promise<{ sec
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect(`/auth/login?next=/dashboard/admin/${section}`)
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle()
-  const isAdmin = profile?.role?.toLowerCase() === "admin" || user.user_metadata?.role?.toLowerCase() === "admin" || user.app_metadata?.role?.toLowerCase() === "admin" || user.user_metadata?.is_admin === true
+  const isAdmin = profile?.role?.toLowerCase() === "admin"
   if (!isAdmin) redirect("/dashboard")
   const { data: records, count } = await supabase.from(page.table).select("*", { count: "exact" }).order("created_at", { ascending: false }).limit(30)
   const rows = (records ?? []) as Record<string, unknown>[]
