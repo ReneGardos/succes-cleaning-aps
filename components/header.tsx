@@ -5,8 +5,8 @@ import { ChevronDown, Menu, X } from "lucide-react"
 import { useState } from "react"
 import GoldButton from "@/components/gold-button"
 
-const serviceLinks = [["Alle services", "/services"], ["Erhvervsrengøring", "/services/erhvervsrengoering"], ["Industri & produktion", "/services/industri"], ["Ejendomsservice", "/services/ejendomsservice"], ["Vinduer & glas", "/services/vinduespolering"], ["Byggerengøring", "/services/byggerengoering"], ["Gulv & overflader", "/services/gulvpleje"], ["Hygiejne & facility", "/services/hygiejne"]]
-const aboutLinks = [["Om os", "/om-os"], ["Vores vision", "/om-os/vores-vision"], ["Vores værdier", "/om-os/vores-vaerdier"], ["Kvalitet", "/om-os/kvalitet"], ["Bæredygtighed", "/baeredygtighed"]]
+const serviceLinks = [["Alle services", "/services"], ["Erhvervsrengøring", "/services/erhvervsrengoering"], ["Industri & produktion", "/services/industrirengoering"], ["Ejendomsservice", "/services/ejendomsservice"], ["Vinduer & glas", "/services/vinduespolering"], ["Byggerengøring", "/services/byggerengoering"], ["Gulv & overflader", "/services/gulvpleje"], ["Hygiejne & facility", "/services/hygiejneservice"], ["Specialrengøring", "/services/specialrengoering"]]
+const aboutLinks = [["Om os", "/om-os"], ["Vores vision", "/om-os/vores-vision"], ["Vores værdier", "/om-os/vores-vaerdier"], ["Kvalitet", "/kvalitet"], ["Bæredygtighed", "/baeredygtighed"], ["Cases", "/cases"], ["Priser", "/priser"]]
 const industryLinks = [["Alle brancher", "/brancher"], ["Kontor & administration", "/brancher#kontor"], ["Detail & butik", "/brancher#detail"], ["Industri", "/brancher#industri"], ["Sundhed & klinik", "/brancher#sundhed"]]
 const jobLinks = [["Mød teamet", "/om-os/medarbejdere"], ["Bliv medarbejder", "/medarbejder"]]
 
