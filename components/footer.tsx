@@ -31,10 +31,8 @@ export function Footer() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="lg:col-span-1">
-            <Link href="/" className="inline-block">
-              <span className="text-gold-gradient font-serif text-2xl font-bold tracking-tight">
-                Succes Cleaning
-              </span>
+            <Link href="/" className="footer-logo inline-block" aria-label="Success Cleaning forside">
+              <img src="/images/success-cleaning-logo.png" alt="Success Cleaning" width="190" height="90" />
             </Link>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
               Professionel erhvervsrengøring i hele Midtjylland. Vi leverer kvalitet, pålidelighed og fleksibilitet.
@@ -109,7 +107,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} Succes Cleaning. Alle rettigheder forbeholdes.
+            &copy; {new Date().getFullYear()} Success Cleaning. Alle rettigheder forbeholdes.
           </p>
           <div className="flex items-center gap-6">
             {footerLinks.legal.map((link) => (
