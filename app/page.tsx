@@ -6,7 +6,7 @@ import "./home-editorial.css"
 
 const services = [
   ["Kontorrengøring", "Professionel daglig eller ugentlig rengøring af kontorer, så medarbejdere og kunder møder et sundt arbejdsmiljø.", "/images/service-office-hero.png", "/services/kontorrengoering"],
-  ["Industrirengøring", "Specialiseret rengøring af produktionshaller, industri og lager med fokus på sikkerhed og hygiejne.", "/images/service-industrial-hero.png", "/services/industrirengoering"],
+  ["Industrirengøring", "Specialiseret rengøring af produktionshaller, industri og lager med fokus på sikkerhed og hygiejne.", "/images/service-industrial-hero.png", "/services/industri"],
   ["Ejendomsservice", "Grundig pleje af trappeopgange, fællesarealer og ejendomme, der altid skal fremstå indbydende.", "/images/service-property-hero.png", "/services/ejendomsservice"],
   ["Skræddersyede løsninger", "Vi tilpasser vores services til jeres behov. Ingen opgave er for stor eller for lille.", "/images/service-construction-hero.png", "/services"],
 ]

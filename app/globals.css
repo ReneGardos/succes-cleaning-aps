@@ -31,13 +31,19 @@ a { text-decoration:none; }
 .reference-header-inner { display:flex; height:72px; align-items:center; justify-content:space-between; gap:28px; max-width:1400px; margin:0 auto; padding:0 28px; }
 .reference-logo { color:#a66b08; font-family:var(--font-playfair),Georgia,serif; font-size:1.35rem; font-weight:600; letter-spacing:-.03em; white-space:nowrap; }
 .reference-nav { display:flex; align-items:center; gap:34px; margin-left:auto; }
-.reference-nav a { color:#363636; font-size:14px; transition:color .2s; }
+.reference-nav a,.reference-nav button { color:#363636; font-size:14px; transition:color .2s; }
+.reference-nav button { display:flex; align-items:center; gap:4px; border:0; background:none; padding:0; font-family:inherit; cursor:pointer; }
+.reference-dropdown { position:relative; padding:26px 0; }
+.reference-dropdown-menu { position:absolute; top:66px; left:-18px; display:grid; min-width:230px; visibility:hidden; opacity:0; transform:translateY(6px); border:1px solid rgba(23,23,23,.08); background:#fff; padding:10px; box-shadow:0 18px 40px rgba(23,23,23,.12); transition:.2s; }
+.reference-dropdown:hover .reference-dropdown-menu,.reference-dropdown:focus-within .reference-dropdown-menu { visibility:visible; opacity:1; transform:translateY(0); }
+.reference-dropdown-menu a { padding:11px 10px; font-size:13px; }
+.reference-dropdown-menu a:hover { background:#faf8f3; }
 .reference-nav a:hover { color:#a66b08; }
 .reference-desktop-cta .gold-button { min-height:42px; padding:0 20px; }
 .reference-menu-button { display:none; border:0; background:none; color:#171717; }
 .reference-menu-button svg { width:24px; height:24px; }
 .reference-mobile-menu { display:none; }
-@media (max-width:767px) { .reference-header-inner { height:64px; padding:0 20px; } .reference-nav,.reference-desktop-cta { display:none; } .reference-menu-button { display:grid; place-items:center; } .reference-mobile-menu { display:block; border-top:1px solid rgba(23,23,23,.08); background:#fff; padding:12px 20px 22px; } .reference-mobile-menu nav { display:grid; gap:4px; } .reference-mobile-menu a { padding:13px 0; color:#292929; font-size:15px; } .reference-mobile-menu .gold-button { display:flex; justify-content:center; margin-top:8px; } }
+@media (max-width:767px) { .reference-header-inner { height:64px; padding:0 20px; } .reference-nav,.reference-desktop-cta { display:none; } .reference-menu-button { display:grid; place-items:center; } .reference-mobile-menu { display:block; border-top:1px solid rgba(23,23,23,.08); background:#fff; padding:12px 20px 22px; } .reference-mobile-menu nav { display:grid; gap:4px; } .reference-mobile-menu a,.reference-mobile-menu summary { padding:13px 0; color:#292929; font-size:15px; } .reference-mobile-menu details summary { display:flex; align-items:center; justify-content:space-between; list-style:none; cursor:pointer; } .reference-mobile-menu details summary::-webkit-details-marker { display:none; } .reference-mobile-menu details > div { display:grid; border-left:1px solid #d6b563; padding:4px 0 6px 16px; } .reference-mobile-menu details > div a { padding:9px 0; color:#666; font-size:14px; } .reference-mobile-menu .gold-button { display:flex; justify-content:center; margin-top:8px; } }
 @media (min-width:768px) { header > div:first-child { height:72px; } header nav { gap:2rem; } }
 .editorial-card { background:#fff; border:1px solid rgba(92,67,11,.16); transition:border-color .3s,transform .3s,box-shadow .3s; }
 .editorial-card:hover { border-color:rgba(184,138,28,.65); box-shadow:0 14px 35px rgba(44,35,20,.1); transform:translateY(-3px); }
