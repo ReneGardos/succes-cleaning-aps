@@ -27,7 +27,11 @@ export default function LoginPage() {
       setError(authError.message.toLowerCase().includes('confirm') ? 'Bekræft din emailadresse før du logger ind.' : 'Ugyldig email eller adgangskode.')
       return
     }
-    router.push('/dashboard')
+    const { data: { user } } = await supabase.auth.getUser()
+    const { data: profile } = user
+      ? await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle()
+      : { data: null }
+    router.push(profile?.role?.toLowerCase() === 'admin' ? '/admin' : '/dashboard')
     router.refresh()
   }
 

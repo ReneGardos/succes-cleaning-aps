@@ -12,7 +12,7 @@ export default async function AdminPage() {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect("/auth/login")
   const { data: profile } = await supabase.from("profiles").select("role, full_name").eq("id", user.id).maybeSingle()
-  if (profile?.role !== "admin") redirect("/dashboard")
+  if (profile?.role?.toLowerCase() !== "admin") redirect("/dashboard")
   const [{ count: leads }, { count: jobs }, { count: customers }] = await Promise.all([
     supabase.from("leads").select("id", { count: "exact", head: true }), supabase.from("jobs").select("id", { count: "exact", head: true }), supabase.from("customers").select("id", { count: "exact", head: true }),
   ])
