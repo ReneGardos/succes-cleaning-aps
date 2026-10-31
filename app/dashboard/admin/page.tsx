@@ -8,7 +8,9 @@ const sections = [
   { label: "Forespørgsler", description: "Nye tilbud og kontaktformularer", href: "/dashboard/admin/foresporgsler", icon: MessageSquare },
   { label: "Leads", description: "Følg potentielle kunder", href: "/dashboard/admin/leads", icon: FileText },
   { label: "Opgaver", description: "Planlæg og følg rengøringsopgaver", href: "/dashboard/admin/opgaver", icon: BriefcaseBusiness },
+  { label: "Tilbud", description: "Følg op på priser og aftaler", href: "/dashboard/admin/tilbud", icon: FileText },
   { label: "Services", description: "Administrér virksomhedens ydelser", href: "/services", icon: Wrench },
+  { label: "Indhold", description: "Åbn den offentlige serviceoversigt", href: "/services", icon: LayoutDashboard },
 ]
 
 async function countRows(supabase: Awaited<ReturnType<typeof createClient>>, table: string) {

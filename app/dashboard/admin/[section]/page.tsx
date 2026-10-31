@@ -9,6 +9,7 @@ const content = {
   foresporgsler: { title: "Forespørgsler", intro: "Følg nye henvendelser fra potentielle og eksisterende kunder.", table: "contact_submissions", action: "Ny forespørgsel" },
   opgaver: { title: "Opgaver", intro: "Planlæg og følg rengøringsopgaver på tværs af teamet.", table: "jobs", action: "Ny opgave" },
   leads: { title: "Leads", intro: "Følg potentielle kunder fra første henvendelse til tilbud.", table: "leads", action: "Nyt lead" },
+  tilbud: { title: "Tilbud", intro: "Følg priser, status og opfølgning på alle tilbud.", table: "quotes", action: "Nyt tilbud" },
 } as const
 
 export default async function AdminWorkspace({ params }: { params: Promise<{ section: string }> }) {
