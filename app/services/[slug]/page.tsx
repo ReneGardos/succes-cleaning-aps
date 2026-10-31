@@ -3,6 +3,12 @@ import { notFound } from "next/navigation"
 
 const services = {
   erhvervsrengoering: { title: "Erhvervsrengøring", intro: "Professionel rengøring til virksomheder, der har brug for stabil drift, synlig kvalitet og én ansvarlig partner.", includes: ["Daglig eller periodisk rengøring", "Fast kontaktperson og kvalitetstjek", "Fleksible tider før, under eller efter arbejdstid"] },
+  erhvervsrengoring: { title: "Erhvervsrengøring", intro: "Professionel rengøring til virksomheder, der har brug for stabil drift, synlig kvalitet og én ansvarlig partner.", includes: ["Daglig eller periodisk rengøring", "Fast kontaktperson og kvalitetstjek", "Fleksible tider før, under eller efter arbejdstid"] },
+  kontorrengoring: { title: "Kontorrengøring", intro: "Rene, indbydende kontorer, der giver medarbejdere og gæster gode rammer hver dag.", includes: ["Arbejdspladser og møderum", "Køkken og sanitære områder", "Planer tilpasset åbningstider"] },
+  butiksrengoring: { title: "Butiksrengøring", intro: "Rene butikker og detailmiljøer, der giver kunderne et bedre førstehåndsindtryk.", includes: ["Salgsgulve og indgangspartier", "Kontaktpunkter og inventar", "Rengøring før eller efter åbningstid"] },
+  "dodsbo-rengoring": { title: "Rengøring af dødsbo", intro: "Respektfuld og grundig hjælp, når et dødsbo skal tømmes og gøres klar.", includes: ["Sortering og grundig rengøring", "Køkken, bad og gulve", "Diskret planlægning og dialog"] },
+  kantineservice: { title: "Kantineservice", intro: "Rene kantiner og fællesarealer, der fungerer for både medarbejdere og gæster.", includes: ["Kantine og køkkenområder", "Borde, kontaktpunkter og gulve", "Faste rutiner omkring måltider"] },
+  "grundig-rengoering": { title: "Grundig rengøring", intro: "En ekstra grundig rengøring, når lokalerne skal have et synligt løft.", includes: ["Detaljeret overfladerengøring", "Køkken og sanitære områder", "Planlagt efter jeres drift"] },
   kontorrengoering: { title: "Kontorrengøring", intro: "Rene, indbydende kontorer, der giver medarbejdere og gæster gode rammer hver dag.", includes: ["Arbejdspladser, møderum og fællesarealer", "Køkken, kantine og sanitære områder", "Planer tilpasset jeres åbningstider"] },
   industrirengoering: { title: "Industrirengøring", intro: "Systematisk rengøring af produktion, lager og personalefaciliteter med respekt for sikkerhed og drift.", includes: ["Produktions- og lagerområder", "Omklædning, pauserum og sanitære områder", "Koordinering omkring produktion og adgang"] },
   ejendomsservice: { title: "Ejendomsservice", intro: "En samlet løsning til ejendomme, boligforeninger og udlejere i hele Midtjylland.", includes: ["Trappevask og fællesarealer", "Tilsyn, affald og praktisk drift", "Faste planer og dokumenteret opfølgning"] },
@@ -22,6 +28,8 @@ const services = {
 } as const
 
 export function generateStaticParams() { return Object.keys(services).map((slug) => ({ slug })) }
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; const service = services[slug as keyof typeof services]; return service ? { title: `${service.title} | Success Cleaning`, description: `${service.intro} Success Cleaning leverer professionelle rengøringsløsninger i hele Midtjylland.` } : {} }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
