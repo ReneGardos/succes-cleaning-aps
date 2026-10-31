@@ -44,23 +44,13 @@ export function WhyChooseUs() {
               i hver eneste opgave
             </h2>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              Med over 15 års erfaring i branchen har vi opbygget et ry for pålidelighed, kvalitet og kundetilfredshed. Vi behandler jeres lokaler som var de vores egne.
+              Vi bygger samarbejdet på pålidelighed, kvalitet og personlig opfølgning. Vi behandler jeres lokaler med samme omhu, som var de vores egne.
             </p>
             
-            {/* Stats */}
             <div className="mt-10 grid grid-cols-3 gap-6">
-              <div>
-                <div className="text-3xl sm:text-4xl font-bold text-gold-gradient">500+</div>
-                <div className="mt-1 text-sm text-muted-foreground">Tilfredse Kunder</div>
-              </div>
-              <div>
-                <div className="text-3xl sm:text-4xl font-bold text-gold-gradient">15+</div>
-                <div className="mt-1 text-sm text-muted-foreground">Års Erfaring</div>
-              </div>
-              <div>
-                <div className="text-3xl sm:text-4xl font-bold text-gold-gradient">98%</div>
-                <div className="mt-1 text-sm text-muted-foreground">Tilfredshedsrate</div>
-              </div>
+              <div><div className="text-3xl sm:text-4xl font-bold text-gold-gradient">Fast</div><div className="mt-1 text-sm text-muted-foreground">kontaktperson</div></div>
+              <div><div className="text-3xl sm:text-4xl font-bold text-gold-gradient">Fleksibel</div><div className="mt-1 text-sm text-muted-foreground">planlægning</div></div>
+              <div><div className="text-3xl sm:text-4xl font-bold text-gold-gradient">Tydelig</div><div className="mt-1 text-sm text-muted-foreground">opfølgning</div></div>
             </div>
           </div>
 
