@@ -18,15 +18,15 @@ const footerLinks = {
   { label: "Kontakt", href: "/kontakt" },
   ],
   legal: [
-    { label: "Privatlivspolitik", href: "#" },
-    { label: "Handelsbetingelser", href: "#" },
-    { label: "Cookie Politik", href: "#" },
+    { label: "Privatlivspolitik", href: "/privatlivspolitik" },
+    { label: "Cookiepolitik", href: "/cookiepolitik" },
+    { label: "Viden og nyheder", href: "/viden" },
   ],
 }
 
 export function Footer() {
   return (
-    <footer className="bg-card border-t border-border">
+    <footer className="premium-footer">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
