@@ -31,10 +31,10 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Professionel erhvervsrengøring i Silkeborg og omegn. Vi leverer kvalitet, pålidelighed og fleksibilitet.
+              Professionel erhvervsrengøring i hele Midtjylland. Vi leverer kvalitet, pålidelighed og fleksibilitet.
             </p>
   <div className="mt-6 text-sm text-muted-foreground">
-  <p>Professionel erhvervsrengøring i Silkeborg og omegn</p>
+  <p>Vi dækker hele Midtjylland</p>
   </div>
           </div>
 

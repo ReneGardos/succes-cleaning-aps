@@ -16,9 +16,9 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Succes Cleaning | Professionel Erhvervsrengøring i Silkeborg',
-  description: 'Pålidelig og professionel rengøring til virksomheder i Silkeborg og omegn. Kontorrengøring, industri rengøring, trapperengøring og skræddersyede løsninger. Ring +45 21 12 70 55.',
-  keywords: ['erhvervsrengøring', 'kontorrengøring', 'rengøring silkeborg', 'professionel rengøring', 'industri rengøring', 'succes cleaning'],
+  title: 'Succes Cleaning | Professionel Erhvervsrengøring i Midtjylland',
+  description: 'Pålidelig og professionel rengøring til virksomheder i hele Midtjylland. Kontorrengøring, industrirengøring, ejendomsservice og skræddersyede løsninger. Ring +45 21 12 70 55.',
+  keywords: ['erhvervsrengøring', 'kontorrengøring', 'rengøring midtjylland', 'professionel rengøring', 'industrirengøring', 'succes cleaning'],
   generator: 'v0.app',
   icons: {
     icon: [

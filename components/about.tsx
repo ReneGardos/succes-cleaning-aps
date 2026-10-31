@@ -50,7 +50,7 @@ export function About() {
             
             <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                Succes Cleaning blev grundlagt med en simpel mission: at levere professionel erhvervsrengøring af højeste kvalitet til danske virksomheder i Silkeborg og omegn.
+                Succes Cleaning blev grundlagt med en simpel mission: at levere professionel erhvervsrengøring af højeste kvalitet til danske virksomheder i hele Midtjylland.
               </p>
               <p>
                 I dag betjener vi over 500 virksomheder på tværs af Danmark – fra små kontorer til store industrikomplekser. Vores dedikerede team af erfarne rengøringsspecialister sikrer, at hver eneste opgave udføres med omhu og præcision.

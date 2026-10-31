@@ -4,8 +4,8 @@ import { CheckCircle2, Users, Award, Clock, Shield, Heart, Leaf, ArrowRight, Pho
 import { Button } from "@/components/ui/button"
 
 export const metadata = {
-  title: "Om Os | Succes Cleaning - Dit Lokale Rengøringsfirma i Silkeborg",
-  description: "Lær Succes Cleaning at kende. Vi er et lokalt rengøringsfirma i Silkeborg med fokus på kvalitet, pålidelighed og personlig service. Ring +45 21 12 70 55.",
+  title: "Om Os | Succes Cleaning - Dit Lokale Rengøringsfirma i Midtjylland",
+  description: "Lær Succes Cleaning at kende. Vi er et lokalt rengøringsfirma i Midtjylland med fokus på kvalitet, pålidelighed og personlig service. Ring +45 21 12 70 55.",
 }
 
 const values = [
@@ -64,12 +64,12 @@ export default function AboutPage() {
                 <span className="text-gold-gradient">rengøringspartner</span>
               </h1>
               <p className="mt-6 text-muted-foreground text-lg leading-relaxed">
-                Succes Cleaning er et lokalt forankret rengøringsfirma i Silkeborg. 
+                Succes Cleaning er et lokalt forankret rengøringsfirma i Midtjylland.
                 Vi blev grundlagt med en simpel idé: at levere rengøring af højeste kvalitet 
                 med personlig service og til fair priser.
               </p>
               <p className="mt-4 text-muted-foreground text-lg leading-relaxed">
-                I dag betjener vi hundredvis af tilfredse virksomheder i Silkeborg og omegn. 
+                I dag betjener vi hundredvis af tilfredse virksomheder i Midtjylland og omegn.
                 Fra små kontorer til store produktionshaller. Vores succes bygger på dedikerede 
                 medarbejdere, der tager stolhed i deres arbejde.
               </p>
