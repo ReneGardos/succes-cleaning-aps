@@ -31,7 +31,8 @@ export default function LoginPage() {
     const { data: profile } = user
       ? await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle()
       : { data: null }
-    router.push(profile?.role?.toLowerCase() === 'admin' ? '/admin' : '/dashboard')
+    const isAdmin = profile?.role?.toLowerCase() === 'admin' || user?.user_metadata?.role?.toLowerCase() === 'admin' || user?.app_metadata?.role?.toLowerCase() === 'admin' || user?.user_metadata?.is_admin === true
+    router.push(isAdmin ? '/admin' : '/dashboard')
     router.refresh()
   }
 
