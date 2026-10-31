@@ -10,7 +10,7 @@ export function Hero() {
       <div className="absolute inset-0">
         <Image
           src="/images/hero-cleaning.jpg"
-          alt="Succes Cleaning team"
+          alt="Success Cleaning team"
           fill
           className="object-cover object-center"
           priority

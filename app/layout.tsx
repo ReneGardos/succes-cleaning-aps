@@ -17,7 +17,7 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: 'Succes Cleaning | Professionel Erhvervsrengøring i Midtjylland',
+  title: 'Success Cleaning | Professionel Erhvervsrengøring i Midtjylland',
   description: 'Pålidelig og professionel rengøring til virksomheder i hele Midtjylland. Kontorrengøring, industrirengøring, ejendomsservice og skræddersyede løsninger. Ring +45 21 12 70 55.',
   keywords: ['erhvervsrengøring', 'kontorrengøring', 'rengøring midtjylland', 'professionel rengøring', 'industrirengøring', 'succes cleaning'],
   generator: 'v0.app',

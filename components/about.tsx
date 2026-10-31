@@ -18,7 +18,7 @@ export function About() {
             <div className="aspect-square rounded-lg overflow-hidden border border-border">
               <Image
                 src="/images/about-team.jpg"
-                alt="Succes Cleaning team i uniform"
+                alt="Success Cleaning team i uniform"
                 fill
                 className="object-cover"
               />
@@ -40,7 +40,7 @@ export function About() {
           {/* Right Column - Content */}
           <div>
             <span className="text-sm font-medium text-primary uppercase tracking-wider">
-              Om Succes Cleaning
+              Om Success Cleaning
             </span>
             <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-foreground leading-tight">
               En historie om{" "}
@@ -50,7 +50,7 @@ export function About() {
             
             <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                Succes Cleaning blev grundlagt med en simpel mission: at levere professionel erhvervsrengøring af højeste kvalitet til danske virksomheder i hele Midtjylland.
+                Success Cleaning blev grundlagt med en simpel mission: at levere professionel erhvervsrengøring af højeste kvalitet til danske virksomheder i hele Midtjylland.
               </p>
               <p>
                 I dag betjener vi over 500 virksomheder på tværs af Danmark – fra små kontorer til store industrikomplekser. Vores dedikerede team af erfarne rengøringsspecialister sikrer, at hver eneste opgave udføres med omhu og præcision.

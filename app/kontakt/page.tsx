@@ -336,7 +336,7 @@ export default function ContactPage() {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Succes Cleaning lokation"
+              title="Success Cleaning lokation"
             />
           </div>
         </div>
