@@ -63,9 +63,9 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="pt-16">
+    <main className="bootstrap-page contact-page">
       {/* Hero Section */}
-      <section className="py-20 bg-secondary/30">
+      <section className="bootstrap-hero contact-hero">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <span className="text-sm font-medium text-primary uppercase tracking-wider">
             Kontakt Os
