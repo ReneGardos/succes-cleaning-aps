@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Playfair_Display } from 'next/font/google'
+import { Inter, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import Header from '@/components/header'
 import { Footer } from '@/components/footer'
@@ -11,9 +11,9 @@ const inter = Inter({
   variable: '--font-inter',
 })
 
-const playfair = Playfair_Display({ 
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: '--font-playfair',
+  variable: '--font-manrope',
 })
 
 export const metadata: Metadata = {
@@ -53,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="da" data-scroll-behavior="smooth" className={`${inter.variable} ${playfair.variable} bg-background`}>
+    <html lang="da" data-scroll-behavior="smooth" className={`${inter.variable} ${manrope.variable} bg-background`}>
       <body className="font-sans antialiased">
         <Header />
         {children}
