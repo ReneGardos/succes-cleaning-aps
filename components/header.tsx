@@ -5,7 +5,7 @@ import { Menu, X } from "lucide-react"
 import { useState } from "react"
 import GoldButton from "@/components/gold-button"
 
-const links = [["Forside", "/"], ["Services", "/services"], ["Priser", "/priser"], ["Om os", "/om-os"], ["Kontakt", "/kontakt"]]
+const links = [["Forside", "/"], ["Services", "/services"], ["Om os", "/om-os"], ["Karriere", "/medarbejder"], ["Kontakt", "/kontakt"]]
 
 export default function Header() {
   const [open, setOpen] = useState(false)
