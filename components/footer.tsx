@@ -33,9 +33,9 @@ export function Footer() {
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
               Professionel erhvervsrengøring i Silkeborg og omegn. Vi leverer kvalitet, pålidelighed og fleksibilitet.
             </p>
-            <div className="mt-6 text-sm text-muted-foreground">
-              <p>CVR: 12 34 56 78</p>
-            </div>
+  <div className="mt-6 text-sm text-muted-foreground">
+  <p>Professionel erhvervsrengøring i Silkeborg og omegn</p>
+  </div>
           </div>
 
           {/* Services */}
