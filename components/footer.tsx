@@ -1,16 +1,8 @@
 import Link from "next/link"
+import { activeServices, siteContact } from "@/lib/site-data"
 
 const footerLinks = {
-  services: [
-  { label: "Alle services", href: "/services" },
-  { label: "Kontorrengøring", href: "/services/erhvervsrengoering" },
-  { label: "Industri & produktion", href: "/services/industri" },
-  { label: "Ejendomsservice", href: "/services/ejendomsservice" },
-  { label: "Vinduer & glas", href: "/services/vinduespolering" },
-  { label: "Byggerengøring", href: "/services/byggerengoering" },
-  { label: "Gulv & overflader", href: "/services/gulvpleje" },
-  { label: "Hygiejne & facility", href: "/services/hygiejne" },
-  ],
+  services: [{ label: "Alle services", href: "/services" }, ...activeServices.map(({ title, slug }) => ({ label: title, href: `/services/${slug}` }))],
   company: [
   { label: "Om Os", href: "/om-os" },
   { label: "Brancher", href: "/brancher" },
@@ -87,18 +79,18 @@ export function Footer() {
             </h3>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li>
-                <a href="tel:+4521127055" className="hover:text-primary transition-colors">
-                  +45 21 12 70 55
+                <a href={siteContact.phoneHref} className="hover:text-primary transition-colors">
+                  {siteContact.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href="mailto:info@succescleaning.dk" className="hover:text-primary transition-colors">
-                  info@succescleaning.dk
+                <a href={`mailto:${siteContact.email}`} className="hover:text-primary transition-colors">
+                  {siteContact.email}
                 </a>
               </li>
               <li>
-                Tingvejen 14<br />
-                8600 Silkeborg
+                {siteContact.address}<br />
+                {siteContact.postalCode} {siteContact.city}
               </li>
             </ul>
           </div>
