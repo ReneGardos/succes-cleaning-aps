@@ -2,14 +2,20 @@ import Link from "next/link"
 
 const footerLinks = {
   services: [
-    { label: "Kontorrengøring", href: "/services" },
-    { label: "Industri Rengøring", href: "/services" },
-    { label: "Trapperengøring", href: "/services" },
-    { label: "Skræddersyede Løsninger", href: "/services" },
+  { label: "Alle services", href: "/services" },
+  { label: "Kontorrengøring", href: "/services/erhvervsrengoering" },
+  { label: "Industri & produktion", href: "/services/industri" },
+  { label: "Ejendomsservice", href: "/services/ejendomsservice" },
+  { label: "Vinduer & glas", href: "/services/vinduespolering" },
+  { label: "Byggerengøring", href: "/services/byggerengoering" },
+  { label: "Gulv & overflader", href: "/services/gulvpleje" },
+  { label: "Hygiejne & facility", href: "/services/hygiejne" },
   ],
   company: [
-    { label: "Om Os", href: "/om-os" },
-    { label: "Kontakt", href: "/kontakt" },
+  { label: "Om Os", href: "/om-os" },
+  { label: "Brancher", href: "/brancher" },
+  { label: "Bæredygtighed", href: "/baeredygtighed" },
+  { label: "Kontakt", href: "/kontakt" },
   ],
   legal: [
     { label: "Privatlivspolitik", href: "#" },
