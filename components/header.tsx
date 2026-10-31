@@ -12,7 +12,7 @@ const jobLinks = [["Arbejd hos os", "/karriere"], ["Ledige stillinger", "/karrie
 const contactLinks = [["Kontakt os", "/kontakt"], ["Få et tilbud", "/tilbud"], ["Bliv erhvervskunde", "/erhvervskunde"], ["FAQ", "/faq"], ["Kontaktoplysninger", "/kontakt"]]
 
 function DesktopDropdown({ label, links }: { label: string; links: string[][] }) { return <div className="reference-dropdown"><button type="button" aria-haspopup="true">{label} <ChevronDown aria-hidden="true" className="size-4" /></button><div className="reference-dropdown-menu">{links.map(([text, href]) => <Link href={href} key={`${href}-${text}`}>{text}</Link>)}</div></div> }
-function MobileDropdown({ label, links, close }: { label: string; links: string[][]; close: () => void }) { return <details><summary>{label} <ChevronDown aria-hidden="true" className="size-4" /></summary><div>{links.map(([text, href]) => <Link href={href} key={href} onClick={close}>{text}</Link>)}</div></details> }
+function MobileDropdown({ label, links, close }: { label: string; links: string[][]; close: () => void }) { return <details><summary>{label} <ChevronDown aria-hidden="true" className="size-4" /></summary><div>{links.map(([text, href]) => <Link href={href} key={`${href}-${text}`} onClick={close}>{text}</Link>)}</div></details> }
 
 export default function Header() {
   const [open, setOpen] = useState(false)
