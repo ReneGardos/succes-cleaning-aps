@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Playfair_Display } from 'next/font/google'
+import { Inter, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import Header from '@/components/header'
 import { Footer } from '@/components/footer'
+import CookieConsent from '@/components/cookie-consent'
 import './globals.css'
 
 const inter = Inter({ 
@@ -10,15 +11,15 @@ const inter = Inter({
   variable: '--font-inter',
 })
 
-const playfair = Playfair_Display({ 
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: '--font-playfair',
+  variable: '--font-manrope',
 })
 
 export const metadata: Metadata = {
-  title: 'Succes Cleaning | Professionel Erhvervsrengøring i Silkeborg',
-  description: 'Pålidelig og professionel rengøring til virksomheder i Silkeborg og omegn. Kontorrengøring, industri rengøring, trapperengøring og skræddersyede løsninger. Ring +45 21 12 70 55.',
-  keywords: ['erhvervsrengøring', 'kontorrengøring', 'rengøring silkeborg', 'professionel rengøring', 'industri rengøring', 'succes cleaning'],
+  title: 'Succes Cleaning | Professionel Erhvervsrengøring i Midtjylland',
+  description: 'Pålidelig og professionel rengøring til virksomheder i hele Midtjylland. Kontorrengøring, industrirengøring, ejendomsservice og skræddersyede løsninger. Ring +45 21 12 70 55.',
+  keywords: ['erhvervsrengøring', 'kontorrengøring', 'rengøring midtjylland', 'professionel rengøring', 'industrirengøring', 'succes cleaning'],
   generator: 'v0.app',
   icons: {
     icon: [
@@ -52,11 +53,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="da" data-scroll-behavior="smooth" className={`${inter.variable} ${playfair.variable} bg-background`}>
+    <html lang="da" data-scroll-behavior="smooth" className={`${inter.variable} ${manrope.variable} bg-background`}>
       <body className="font-sans antialiased">
         <Header />
         {children}
         <Footer />
+        <CookieConsent />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

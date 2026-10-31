@@ -1,0 +1,3 @@
+import Link from "next/link"
+import QuoteWizard from "@/components/quote-wizard"
+export default function QuotePage(){return <main className="bootstrap-page"><section className="bootstrap-hero"><div className="bootstrap-container"><span className="bootstrap-eyebrow">Tilbud / Success Cleaning</span><h1>Fortæl os om jeres behov.</h1><p>Udfyld den korte forespørgsel, så vender vi tilbage med en løsning, der passer til jeres lokaler, rytme og budget.</p></div></section><section className="bootstrap-container bootstrap-section"><QuoteWizard /><p className="quote-footnote">Vi bruger kun dine oplysninger til at behandle din forespørgsel. Læs mere i vores <Link href="/privatlivspolitik">privatlivspolitik</Link>.</p></section></main>}

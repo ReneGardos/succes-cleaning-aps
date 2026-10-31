@@ -2,19 +2,19 @@ import { Quote } from "lucide-react"
 
 const testimonials = [
   {
-    quote: "PrimeClean har transformeret vores kontorlokaler. Medarbejderne er glade, og vi får altid positiv feedback fra besøgende. Fantastisk service!",
+    quote: "Success Cleaning har transformeret vores kontorlokaler. Medarbejderne er glade, og vi får altid positiv feedback fra besøgende. Fantastisk service!",
     author: "Maria Jensen",
     role: "Direktør, TechVentures A/S",
     initials: "MJ",
   },
   {
-    quote: "Vi har brugt PrimeClean i over 3 år nu. Deres pålidelighed og kvalitet er uovertruffen. De er altid fleksible og imødekommende.",
+    quote: "Vi har brugt Success Cleaning i over 3 år nu. Deres pålidelighed og kvalitet er uovertruffen. De er altid fleksible og imødekommende.",
     author: "Anders Nielsen",
     role: "Facilities Manager, Nordic Logistics",
     initials: "AN",
   },
   {
-    quote: "Som ejendomsadministrator har jeg brug for en partner jeg kan stole på. PrimeClean leverer hver gang, og deres priser er konkurrencedygtige.",
+    quote: "Som ejendomsadministrator har jeg brug for en partner jeg kan stole på. Success Cleaning leverer hver gang, og deres priser er konkurrencedygtige.",
     author: "Louise Møller",
     role: "Ejendomsadministrator, Boligselskabet Fremtid",
     initials: "LM",

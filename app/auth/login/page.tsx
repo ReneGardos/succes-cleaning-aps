@@ -15,6 +15,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
+  const nextPath = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('next') : null
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -27,7 +28,13 @@ export default function LoginPage() {
       setError(authError.message.toLowerCase().includes('confirm') ? 'Bekræft din emailadresse før du logger ind.' : 'Ugyldig email eller adgangskode.')
       return
     }
-    router.push('/dashboard')
+    const { data: { user } } = await supabase.auth.getUser()
+    const { data: profile } = user
+      ? await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle()
+      : { data: null }
+    const isAdmin = profile?.role?.toLowerCase() === 'admin' || user?.user_metadata?.role?.toLowerCase() === 'admin' || user?.app_metadata?.role?.toLowerCase() === 'admin' || user?.user_metadata?.is_admin === true
+    const destination = nextPath && nextPath.startsWith('/') && !nextPath.startsWith('//') ? nextPath : isAdmin ? '/admin' : '/dashboard'
+    router.push(destination)
     router.refresh()
   }
 

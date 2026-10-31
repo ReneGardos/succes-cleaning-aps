@@ -2,25 +2,31 @@ import Link from "next/link"
 
 const footerLinks = {
   services: [
-    { label: "Kontorrengøring", href: "/services" },
-    { label: "Industri Rengøring", href: "/services" },
-    { label: "Trapperengøring", href: "/services" },
-    { label: "Skræddersyede Løsninger", href: "/services" },
+  { label: "Alle services", href: "/services" },
+  { label: "Kontorrengøring", href: "/services/erhvervsrengoering" },
+  { label: "Industri & produktion", href: "/services/industri" },
+  { label: "Ejendomsservice", href: "/services/ejendomsservice" },
+  { label: "Vinduer & glas", href: "/services/vinduespolering" },
+  { label: "Byggerengøring", href: "/services/byggerengoering" },
+  { label: "Gulv & overflader", href: "/services/gulvpleje" },
+  { label: "Hygiejne & facility", href: "/services/hygiejne" },
   ],
   company: [
-    { label: "Om Os", href: "/om-os" },
-    { label: "Kontakt", href: "/kontakt" },
+  { label: "Om Os", href: "/om-os" },
+  { label: "Brancher", href: "/brancher" },
+  { label: "Bæredygtighed", href: "/baeredygtighed" },
+  { label: "Kontakt", href: "/kontakt" },
   ],
   legal: [
-    { label: "Privatlivspolitik", href: "#" },
-    { label: "Handelsbetingelser", href: "#" },
-    { label: "Cookie Politik", href: "#" },
+    { label: "Privatlivspolitik", href: "/privatlivspolitik" },
+    { label: "Cookiepolitik", href: "/cookiepolitik" },
+    { label: "Viden og nyheder", href: "/viden" },
   ],
 }
 
 export function Footer() {
   return (
-    <footer className="bg-card border-t border-border">
+    <footer className="premium-footer">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
@@ -31,11 +37,11 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Professionel erhvervsrengøring i Silkeborg og omegn. Vi leverer kvalitet, pålidelighed og fleksibilitet.
+              Professionel erhvervsrengøring i hele Midtjylland. Vi leverer kvalitet, pålidelighed og fleksibilitet.
             </p>
-            <div className="mt-6 text-sm text-muted-foreground">
-              <p>CVR: 12 34 56 78</p>
-            </div>
+  <div className="mt-6 text-sm text-muted-foreground">
+  <p>Vi dækker hele Midtjylland</p>
+  </div>
           </div>
 
           {/* Services */}

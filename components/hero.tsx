@@ -25,7 +25,7 @@ export function Hero() {
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-secondary/50 mb-8">
           <Sparkles className="h-4 w-4 text-primary" />
-          <span className="text-sm text-muted-foreground">Danmarks Førende Erhvervsrengøring</span>
+          <span className="text-sm text-muted-foreground">Erhvervsrengøring i hele Midtjylland</span>
         </div>
         
         {/* Headline */}
@@ -34,7 +34,7 @@ export function Hero() {
           <br />
           <span className="text-gold-gradient">Erhvervsrengøring</span>
           <br />
-          <span className="text-foreground">i Danmark</span>
+          <span className="text-foreground">i Midtjylland</span>
         </h1>
         
         {/* Subheadline */}
