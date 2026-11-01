@@ -91,8 +91,8 @@ export function Contact() {
                   </div>
                   <div>
                     <div className="font-medium text-foreground">Email</div>
-                    <a href="mailto:info@succescleaning.dk" className="text-muted-foreground hover:text-primary transition-colors">
-                      info@succescleaning.dk
+                    <a href="mailto:info@successcleaningaps.dk" className="text-muted-foreground hover:text-primary transition-colors">
+                      info@successcleaningaps.dk
                     </a>
                   </div>
                 </div>

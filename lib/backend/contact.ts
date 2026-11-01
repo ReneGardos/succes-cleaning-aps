@@ -77,6 +77,7 @@ export async function notifyLead(lead: ContactLead) {
     },
     body: JSON.stringify({
       type: "contact.lead.created",
+      recipient: "info@successcleaningaps.dk",
       lead,
     }),
   })
