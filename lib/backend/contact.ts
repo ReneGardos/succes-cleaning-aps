@@ -68,13 +68,14 @@ const contactRecipient = "info@successcleaningaps.dk"
 
 export async function notifyLead(lead: ContactLead) {
   const resendApiKey = process.env.RESEND_API_KEY
-  if (!resendApiKey) {
+  const resendDomain = process.env.RESEND_EMAIL_DOMAIN
+  if (!resendApiKey || !resendDomain) {
     throw new Error("Resend email delivery is not configured")
   }
 
   const resend = new Resend(resendApiKey)
   const { error } = await resend.emails.send({
-    from: "Success Cleaning <onboarding@resend.dev>",
+    from: `Success Cleaning <noreply@${resendDomain}>`,
     to: [contactRecipient],
     replyTo: lead.email,
     subject: `Ny kontaktformular: ${lead.name}`,
