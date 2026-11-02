@@ -3,7 +3,27 @@ import Link from "next/link"
 import { serviceContent, type ServiceContent } from "@/lib/service-content"
 import "./rich-service-page.css"
 
+const detailImages: Record<string, string> = {
+  erhvervsrengoering: "/images/detail-business.png",
+  kontorrengoering: "/images/detail-office.png",
+  butiksrengoring: "/images/detail-retail.png",
+  institutionsrengoring: "/images/detail-institution.png",
+  industrirengoering: "/images/detail-industrial.png",
+  ejendomsservice: "/images/detail-property.png",
+  trappevask: "/images/detail-staircase.png",
+  vinduespolering: "/images/detail-window.png",
+  hovedrengoering: "/images/detail-deep-cleaning.png",
+  flytterengoering: "/images/detail-moving.png",
+  specialrengoering: "/images/detail-specialist.png",
+}
+
+const heroImages: Record<string, string> = {
+  erhvervsrengoering: "/images/service-business-hero.png",
+}
+
 export function RichServicePage({ service }: { service: ServiceContent }) {
+  const heroImage = heroImages[service.slug] ?? service.image
+  const detailImage = detailImages[service.slug] ?? service.image
   const related = service.related.map((slug) => serviceContent[slug]).filter(Boolean)
 
   const schema = [
@@ -37,7 +57,7 @@ export function RichServicePage({ service }: { service: ServiceContent }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <section className="bootstrap-hero structured-hero">
-        <Image className="structured-hero-image" src={service.image} alt="" fill priority sizes="100vw" />
+        <Image className="structured-hero-image" src={heroImage} alt="" fill priority sizes="100vw" />
         <div className="structured-hero-overlay" />
         <div className="bootstrap-container">
           <nav className="bootstrap-breadcrumb" aria-label="Brødkrummer">
@@ -72,7 +92,7 @@ export function RichServicePage({ service }: { service: ServiceContent }) {
           ))}
         </div>
         <div className="service-detail-media-image">
-          <Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 800px) 100vw, 50vw" />
+          <Image src={detailImage} alt={service.imageAlt} fill sizes="(max-width: 800px) 100vw, 50vw" />
         </div>
       </section>
 
