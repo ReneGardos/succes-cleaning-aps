@@ -231,7 +231,6 @@ export function Contact() {
                   Ved at indsende denne formular accepterer du vores privatlivspolitik.
                 </p>
               </div>
-            </div>
             </form>
           </div>
         </div>
