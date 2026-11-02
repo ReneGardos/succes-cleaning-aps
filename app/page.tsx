@@ -114,7 +114,7 @@ export default function HomePage() {
 
       <section className="hx-why" aria-labelledby="why-title">
         <div className="hx-wrap hx-why-inner">
-          <div className="hx-why-img"><Image src="/images/staff-vacuum.png" alt="Medarbejder fra Success Cleaning støvsuger med professionel støvsuger" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
+          <div className="hx-why-img"><Image src="/images/staff-mopping.png" alt="Medarbejder fra Success Cleaning vasker gulv med fladmoppe" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
           <div>
             <p className="hx-eyebrow">Hvorfor Success Cleaning</p>
             <h2 id="why-title" className="text-balance">En rengøringspartner, I ikke behøver tænke over</h2>

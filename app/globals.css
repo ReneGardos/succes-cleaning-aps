@@ -29,15 +29,15 @@ a { text-decoration:none; }
 .brand-word { color:#193449; }
 .reference-header { position:relative; z-index:50; border-bottom:1px solid rgba(23,23,23,.06); background:#fff; }
 .reference-header-inner { display:flex; height:72px; align-items:center; justify-content:space-between; gap:28px; max-width:1400px; margin:0 auto; padding:0 28px; }
-.reference-logo { color:#193449; font-family:var(--font-playfair),Georgia,serif; font-size:1.35rem; font-weight:600; letter-spacing:-.03em; white-space:nowrap; }
+.reference-logo,.sc-footer-brand{display:flex;align-items:center;gap:9px;text-decoration:none}.sc-logo-mark{display:block;width:30px;height:38px;overflow:hidden;position:relative;flex:0 0 30px}.sc-logo-mark img{position:absolute;width:44px;height:59px;max-width:none;left:-7px;top:-2px;object-fit:fill}.sc-logo-wordmark{color:#193449;font-family:Georgia,serif;font-size:16px;line-height:.9;letter-spacing:.18em;white-space:nowrap}.sc-logo-wordmark small{font-family:Arial,sans-serif;font-size:7px;letter-spacing:.18em}.sc-footer-brand .sc-logo-wordmark{font-size:18px}.reference-logo{flex-shrink:0}
 .reference-nav { display:flex; align-items:center; gap:34px; margin-left:auto; }
 .reference-nav a,.reference-nav button { color:#363636; font-size:14px; transition:color .2s; }
 .reference-nav button { display:flex; align-items:center; gap:4px; border:0; background:none; padding:0; font-family:inherit; cursor:pointer; }
 .reference-dropdown { position:relative; padding:26px 0; }
-.reference-dropdown-menu { position:absolute; top:66px; left:-18px; display:grid; min-width:230px; visibility:hidden; opacity:0; transform:translateY(6px); border:1px solid rgba(23,23,23,.08); background:#fff; padding:10px; box-shadow:0 18px 40px rgba(23,23,23,.12); transition:.2s; }
+.reference-dropdown-menu { position:absolute; top:66px; left:-18px; display:grid; min-width:260px; visibility:hidden; opacity:0; transform:translateY(6px); border:1px solid #c7d1d9; background:#ffffff; padding:12px; box-shadow:0 18px 40px rgba(18,40,56,.22); transition:.2s; z-index:60; }
 .reference-dropdown:hover .reference-dropdown-menu,.reference-dropdown:focus-within .reference-dropdown-menu { visibility:visible; opacity:1; transform:translateY(0); }
-.reference-dropdown-menu a { padding:11px 10px; font-size:13px; }
-.reference-dropdown-menu a:hover { background:#faf8f3; }
+.reference-dropdown-menu a { padding:11px 10px; font-size:13px; color:#193449 !important; font-weight:600; }
+.reference-dropdown-menu a:hover { background:#e8eef2; color:#122838 !important; }
 .reference-nav a:hover { color:#193449; }
 .reference-header-actions{display:flex;align-items:center;gap:18px}.reference-phone{color:#193449;font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap}.reference-desktop-cta .gold-button,.reference-header-actions .gold-button { min-height:42px; padding:0 20px; }
 .reference-menu-button { display:none; border:0; background:none; color:#171717; }
