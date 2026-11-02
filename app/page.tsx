@@ -74,9 +74,9 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <section className="hx-hero">
-        <Image src="/images/hero-team-blue.png" alt="Success Cleaning-teamet i marineblåt arbejdstøj gør rent i et moderne kontor" fill priority sizes="100vw" className="hx-hero-img" />
+        <Image src="/images/brand/marine-gold-background.png" alt="" fill priority sizes="100vw" className="hx-hero-bg" aria-hidden="true" />
         <div className="hx-hero-wash" aria-hidden="true" />
-        <div className="hx-wrap hx-hero-inner">
+        <div className="hx-hero-copy">
           <p className="hx-eyebrow hx-eyebrow-light">Erhvervsrengøring i Midtjylland</p>
           <h1 className="text-balance">Professionel erhvervsrengøring. <span>Rene rammer for en bedre arbejdsdag.</span></h1>
           <p className="hx-hero-lede text-pretty">Success Cleaning hjælper virksomheder i Midtjylland med professionel rengøring, der passer til deres lokaler, medarbejdere og daglige drift.</p>
@@ -85,6 +85,9 @@ export default function HomePage() {
             <Link href="/services" className="hx-btn hx-btn-ghost">Se vores services</Link>
           </div>
           <a href={siteContact.phoneHref} className="hx-hero-phone"><Phone className="size-4" aria-hidden="true" /> Ring {siteContact.phoneDisplay}</a>
+        </div>
+        <div className="hx-hero-media">
+          <Image src="/images/gen/hero-office-team-logo.png" alt="To medarbejdere fra Success Cleaning i marineblåt arbejdstøj med guld-dråbelogo gør rent i et moderne kontor" fill priority sizes="(max-width: 900px) 100vw, 48vw" className="hx-hero-photo" />
         </div>
       </section>
 
