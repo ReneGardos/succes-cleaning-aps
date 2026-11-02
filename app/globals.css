@@ -27,9 +27,9 @@ a { text-decoration:none; }
 .premium-cta:focus-visible { outline:3px solid rgba(25,52,73,.35); outline-offset:3px; }
 .brand-mark { background:#193449; }
 .brand-word { color:#193449; }
-.reference-header { position:relative; z-index:50; border-bottom:1px solid rgba(23,23,23,.06); background:#fff; }
+.reference-header { position:relative; z-index:50; border-bottom:1px solid #E5E9EC; background:#FFFFFF; }
 .reference-header-inner { display:flex; height:72px; align-items:center; justify-content:space-between; gap:28px; max-width:1400px; margin:0 auto; padding:0 28px; }
-.reference-logo,.sc-footer-brand{display:flex;align-items:center;gap:9px;text-decoration:none}.sc-logo-mark{display:block;width:42px;height:42px;position:relative;flex:0 0 42px;overflow:hidden;background-image:url('/images/official-logo-new.png');background-repeat:no-repeat;background-size:410px 205px;background-position:-58px 0}.sc-logo-mark img{display:none}.sc-logo-wordmark{color:#193449;font-family:Georgia,serif;font-size:16px;line-height:.9;letter-spacing:.18em;white-space:nowrap}.sc-logo-wordmark small{font-family:Arial,sans-serif;font-size:7px;letter-spacing:.18em}.sc-footer-brand .sc-logo-wordmark{font-size:18px}.reference-logo{flex-shrink:0}
+.reference-logo,.sc-footer-brand{display:flex;align-items:center;gap:7px;text-decoration:none}.sc-logo-mark{display:block;width:28px;height:30px;position:relative;flex:0 0 28px;overflow:hidden}.sc-logo-mark::before{content:"";position:absolute;width:16px;height:23px;left:6px;top:3px;background:#C6A467;border-radius:55% 45% 58% 42%;transform:rotate(45deg)}.sc-logo-mark::after{content:"✦";position:absolute;left:10px;top:8px;color:#FFFFFF;font-size:8px;line-height:1;transform:rotate(-45deg)}.sc-logo-mark img{display:none}.sc-logo-wordmark{color:#102D46;font-family:Georgia,serif;font-size:12px;line-height:.9;letter-spacing:.14em;white-space:nowrap}.sc-logo-wordmark small{font-family:Arial,sans-serif;font-size:6px;letter-spacing:.14em}.sc-footer-brand .sc-logo-wordmark{color:#FFFFFF;font-size:14px}.reference-logo{flex-shrink:0}
 .reference-nav { display:flex; align-items:center; gap:34px; margin-left:auto; }
 .reference-nav a,.reference-nav button { color:#363636; font-size:14px; transition:color .2s; }
 .reference-nav button { display:flex; align-items:center; gap:4px; border:0; background:none; padding:0; font-family:inherit; cursor:pointer; }
@@ -94,7 +94,7 @@ body{font-family:var(--font-inter),Arial,sans-serif;color:var(--sc-text);backgro
 .sc-footer-grid{display:grid;grid-template-columns:1fr;gap:2.5rem;padding-top:3.5rem;padding-bottom:3.5rem}
 .sc-footer-heading{position:relative;font-size:.8125rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#FFFFFF;margin:0 0 1.25rem;padding-bottom:.75rem}
 .sc-footer-heading::after{content:"";position:absolute;left:0;bottom:0;width:2rem;height:2px;background:#4a6a82}
-.sc-footer-logo{display:inline-block;background:#FFFFFF;border-radius:.375rem;padding:.5rem .75rem;margin-bottom:1rem}
+.sc-footer-logo{display:inline-block;background:transparent;border-radius:.375rem;padding:0;margin-bottom:1rem}
 .sc-footer-logo img{width:150px;height:auto;display:block}
 .sc-footer-text{color:rgba(255,255,255,.68);line-height:1.6;margin:0 0 1rem;max-width:22rem}
 .sc-footer-inline-link,.sc-footer-all{display:inline-flex;align-items:center;gap:.4rem;color:#4a6a82!important;font-weight:500}
