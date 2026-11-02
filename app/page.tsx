@@ -140,7 +140,7 @@ export default function HomePage() {
             </ul>
           </div>
           <div className="hx-gear-visual">
-            <div className="hx-gear-product"><Image src="/images/equipment-nilfisk.webp" alt="Sort Nilfisk VP400 professionel støvsuger" fill sizes="(max-width: 900px) 60vw, 22vw" /></div>
+            <div className="hx-gear-product"><Image src="/images/team-group-blue.png" alt="Success Cleaning-teamet gør rent sammen" fill sizes="(max-width: 900px) 60vw, 22vw" /></div>
             <div className="hx-gear-photo"><Image src="/images/staff-mopping.png" alt="Medarbejder med Success Cleaning-logo på ryggen vasker gulv med fladmoppe" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
             <div className="hx-gear-photo"><Image src="/images/team-group-blue.png" alt="Success Cleaning-teamet samlet i marineblåt arbejdstøj" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
           </div>
