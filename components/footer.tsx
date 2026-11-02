@@ -1,119 +1,135 @@
+import Image from "next/image"
 import Link from "next/link"
-import { activeServices, siteContact } from "@/lib/site-data"
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react"
+import { siteContact } from "@/lib/site-data"
 
-const footerLinks = {
-  services: [{ label: "Alle services", href: "/services" }, ...activeServices.map(({ title, slug }) => ({ label: title, href: `/services/${slug}` }))],
-  company: [
-  { label: "Om Os", href: "/om-os" },
+const serviceLinks = [
+  { label: "Erhvervsrengøring", href: "/services/erhvervsrengoering" },
+  { label: "Kontorrengøring", href: "/services/kontorrengoering" },
+  { label: "Industrirengøring", href: "/services/industrirengoering" },
+  { label: "Butiksrengøring", href: "/services/butiksrengoring" },
+  { label: "Ejendomsservice", href: "/services/ejendomsservice" },
+]
+
+const companyLinks = [
+  { label: "Om os", href: "/om-os" },
+  { label: "Sådan arbejder vi", href: "/saadan-arbejder-vi" },
   { label: "Brancher", href: "/brancher" },
-  { label: "Bæredygtighed", href: "/baeredygtighed" },
-  { label: "Kontakt", href: "/kontakt" },
-  ],
-  legal: [
-    { label: "Privatlivspolitik", href: "/privatlivspolitik" },
-    { label: "Cookiepolitik", href: "/cookiepolitik" },
-    { label: "Viden og nyheder", href: "/viden" },
-  ],
+  { label: "Karriere", href: "/karriere" },
+  { label: "Få et tilbud", href: "/tilbud" },
+]
+
+const legalLinks = [
+  { label: "Privatlivspolitik", href: "/privatlivspolitik" },
+  { label: "Cookiepolitik", href: "/cookiepolitik" },
+]
+
+function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="sc-footer-col">
+      <h2 className="sc-footer-heading">{title}</h2>
+      {children}
+    </div>
+  )
 }
 
 export function Footer() {
   return (
-    <footer className="premium-footer">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Brand Column */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="footer-logo inline-block" aria-label="Success Cleaning forside">
-              <img src="/images/success-cleaning-logo.png" alt="Success Cleaning" width="190" height="90" />
+    <footer className="sc-footer">
+      <div className="sc-footer-cta">
+        <div className="sc-footer-container sc-footer-cta-inner">
+          <div>
+            <p className="sc-footer-eyebrow">Klar til rene rammer?</p>
+            <p className="sc-footer-cta-title text-balance">Fortæl os om jeres lokaler, så vender vi tilbage med et konkret forslag.</p>
+          </div>
+          <div className="sc-footer-cta-actions">
+            <Link href="/tilbud" className="sc-footer-btn-primary">
+              Få et uforpligtende tilbud
+              <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
-            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Professionel erhvervsrengøring i hele Midtjylland. Vi leverer kvalitet, pålidelighed og fleksibilitet.
-            </p>
-  <div className="mt-6 rounded-lg border border-border bg-secondary/40 p-4 text-sm text-muted-foreground">
-    <p className="font-semibold text-foreground">Lokalt nærvær. Professionel drift.</p>
-    <p className="mt-1">Vi dækker hele Midtjylland med faste aftaler og personlig opfølgning.</p>
-  </div>
-  <Link href="/kontakt" className="mt-5 inline-flex items-center rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">Lad os tale om jeres behov</Link>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4">
-              Services
-            </h3>
-            <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4">
-              Virksomhed
-            </h3>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4">
-              Kontakt
-            </h3>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              <li>
-                <a href={siteContact.phoneHref} className="hover:text-primary transition-colors">
-                  {siteContact.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${siteContact.email}`} className="hover:text-primary transition-colors">
-                  {siteContact.email}
-                </a>
-              </li>
-              <li>
-                {siteContact.address}<br />
-                {siteContact.postalCode} {siteContact.city}
-              </li>
-            </ul>
+            <a href={siteContact.phoneHref} className="sc-footer-btn-ghost">
+              Ring {siteContact.phoneDisplay}
+            </a>
           </div>
         </div>
+      </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} Success Cleaning. Alle rettigheder forbeholdes.
+      <div className="sc-footer-container sc-footer-grid">
+        <FooterColumn title="Success Cleaning">
+          <Link href="/" className="sc-footer-logo" aria-label="Success Cleaning forside">
+            <Image className="sc-brand-logo-footer" src="/images/brand-logo-stacked-marine.png" alt="Success Cleaning ApS" width={1024} height={405} />
+          </Link>
+          <p className="sc-footer-text">
+            Familieejet rengøringsvirksomhed, der leverer professionel erhvervsrengøring til virksomheder,
+            institutioner og ejendomme i Midtjylland.
           </p>
-          <div className="flex items-center gap-6">
-            {footerLinks.legal.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
-              >
-                {link.label}
-              </Link>
+          <Link href="/om-os" className="sc-footer-inline-link">
+            Læs mere om os
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        </FooterColumn>
+
+        <FooterColumn title="Services">
+          <ul className="sc-footer-list">
+            {serviceLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>
+              </li>
             ))}
-          </div>
+            <li>
+              <Link href="/services" className="sc-footer-all">
+                Alle services
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+            </li>
+          </ul>
+        </FooterColumn>
+
+        <FooterColumn title="Virksomhed">
+          <ul className="sc-footer-list">
+            {companyLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </FooterColumn>
+
+        <FooterColumn title="Kontakt">
+          <address className="sc-footer-contact">
+            <a href={siteContact.phoneHref}>
+              <Phone aria-hidden="true" className="size-4" />
+              {siteContact.phoneDisplay}
+            </a>
+            <a href={`mailto:${siteContact.email}`}>
+              <Mail aria-hidden="true" className="size-4" />
+              {siteContact.email}
+            </a>
+            <span>
+              <MapPin aria-hidden="true" className="size-4" />
+              <span>
+                {siteContact.address}
+                <br />
+                {siteContact.postalCode} {siteContact.city}
+              </span>
+            </span>
+          </address>
+          <Link href="/tilbud" className="sc-footer-btn-outline">
+            Få et tilbud
+          </Link>
+        </FooterColumn>
+      </div>
+
+      <div className="sc-footer-bottom">
+        <div className="sc-footer-container sc-footer-bottom-inner">
+          <p>&copy; {new Date().getFullYear()} Success Cleaning ApS. Alle rettigheder forbeholdes.</p>
+          <ul>
+            {legalLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>
