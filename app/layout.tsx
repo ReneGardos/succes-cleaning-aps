@@ -17,9 +17,15 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: 'Success Cleaning | Professionel Erhvervsrengøring i Midtjylland',
+  metadataBase: new URL('https://www.successcleaningaps.dk'),
+  title: {
+    default: 'Success Cleaning | Professionel Erhvervsrengøring i Midtjylland',
+    template: '%s',
+  },
   description: 'Pålidelig og professionel rengøring til virksomheder i hele Midtjylland. Kontorrengøring, industrirengøring, ejendomsservice og skræddersyede løsninger. Ring +45 21 12 70 55.',
-  keywords: ['erhvervsrengøring', 'kontorrengøring', 'rengøring midtjylland', 'professionel rengøring', 'industrirengøring', 'succes cleaning'],
+  keywords: ['erhvervsrengøring Midtjylland', 'rengøring Silkeborg', 'erhvervsrengøring Aarhus', 'rengøring Herning', 'kontorrengøring', 'industrirengøring', 'butiksrengøring', 'ejendomsservice', 'professionel rengøring', 'rengøringsfirma'],
+  openGraph: { siteName: 'Success Cleaning', locale: 'da_DK', type: 'website' },
+  robots: { index: true, follow: true },
   generator: 'v0.app',
   icons: {
     icon: [
