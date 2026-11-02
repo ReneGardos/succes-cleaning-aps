@@ -13,7 +13,7 @@ export type Service = { title: string; slug: string; description: string; image:
 
 export const services: Service[] = [
   { title: "Erhvervsrengøring", slug: "erhvervsrengoering", description: "Stabil rengøring til virksomheder med tydelige aftaler og løbende opfølgning.", image: "/images/service-office-hero.png", status: "confirmed" },
-  { title: "Kontorrengøring", slug: "kontorrengoering", description: "Rene kontorer og gode arbejdsdage for medarbejdere og gæster.", image: "/images/nav-services-office.png", status: "confirmed" },
+  { title: "Kontorrengøring", slug: "kontorrengoering", description: "Rene kontorer og gode arbejdsdage for medarbejdere og gæster.", image: "/images/service-office-hero.png", status: "confirmed" },
   { title: "Butiksrengøring", slug: "butiksrengoring", description: "Præsentable butikker og kundeområder før, under eller efter åbningstid.", image: "/images/service-retail-hero.png", status: "confirmed" },
   { title: "Institutionsrengøring", slug: "institutionsrengoring", description: "Tilpasset rengøring til institutioner, fællesarealer og daglig drift.", image: "/images/service-institution-hero.png", status: "confirmed" },
   { title: "Industrirengøring", slug: "industrirengoering", description: "Systematisk rengøring af produktionsmiljøer, lager og industrilokaler.", image: "/images/service-industrial-hero.png", status: "confirmed" },

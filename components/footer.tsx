@@ -1,13 +1,21 @@
 import Link from "next/link"
-import { activeServices, siteContact } from "@/lib/site-data"
+import { siteContact } from "@/lib/site-data"
 
 const footerLinks = {
-  services: [{ label: "Alle services", href: "/services" }, ...activeServices.map(({ title, slug }) => ({ label: title, href: `/services/${slug}` }))],
+  services: [
+    { label: "Erhvervsrengøring", href: "/services/erhvervsrengoering" },
+    { label: "Kontorrengøring", href: "/services/kontorrengoering" },
+    { label: "Industrirengøring", href: "/services/industrirengoering" },
+    { label: "Butiksrengøring", href: "/services/butiksrengoring" },
+    { label: "Ejendomsservice", href: "/services/ejendomsservice" },
+    { label: "Alle services", href: "/services" },
+  ],
   company: [
-  { label: "Om Os", href: "/om-os" },
-  { label: "Brancher", href: "/brancher" },
-  { label: "Bæredygtighed", href: "/baeredygtighed" },
-  { label: "Kontakt", href: "/kontakt" },
+    { label: "Om os", href: "/om-os" },
+    { label: "Sådan arbejder vi", href: "/saadan-arbejder-vi" },
+    { label: "Brancher", href: "/brancher" },
+    { label: "Karriere", href: "/karriere" },
+    { label: "Få et tilbud", href: "/tilbud" },
   ],
   legal: [
     { label: "Privatlivspolitik", href: "/privatlivspolitik" },
