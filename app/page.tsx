@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "Success Cleaning – Professionel erhvervsrengøring i Midtjylland",
     description: "Rene rammer for en bedre arbejdsdag. Erhvervs-, kontor- og industrirengøring fra Silkeborg til Aarhus, Herning og Viborg.",
     url: siteUrl,
-    images: ["/images/home-hero-team.png"],
+    images: ["/images/hero-team-blue.png"],
     locale: "da_DK",
     type: "website",
   },
@@ -73,12 +73,10 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <section className="hx-hero hx-hero-split">
-        <div className="hx-hero-media">
-          <Image src="/images/staff-wiping.png" alt="Medarbejder fra Success Cleaning i sort polo med guldlogo tørrer et skrivebord af med mikrofiberklud" fill priority sizes="(max-width: 900px) 100vw, 46vw" className="hx-hero-photo" />
-          <div className="hx-hero-badge"><strong>Base i Silkeborg</strong><span>Erhvervsrengøring i hele Midtjylland</span></div>
-        </div>
-        <div className="hx-hero-inner">
+      <section className="hx-hero">
+        <Image src="/images/hero-team-blue.png" alt="Success Cleaning-teamet i marineblåt arbejdstøj gør rent i et moderne kontor" fill priority sizes="100vw" className="hx-hero-img" />
+        <div className="hx-hero-wash" aria-hidden="true" />
+        <div className="hx-wrap hx-hero-inner">
           <p className="hx-eyebrow hx-eyebrow-light">Erhvervsrengøring i Midtjylland</p>
           <h1 className="text-balance">Professionel erhvervsrengøring. <span>Rene rammer for en bedre arbejdsdag.</span></h1>
           <p className="hx-hero-lede text-pretty">Success Cleaning hjælper virksomheder i Midtjylland med professionel rengøring, der passer til deres lokaler, medarbejdere og daglige drift.</p>
@@ -144,7 +142,7 @@ export default function HomePage() {
           <div className="hx-gear-visual">
             <div className="hx-gear-product"><Image src="/images/equipment-nilfisk.webp" alt="Sort Nilfisk VP400 professionel støvsuger" fill sizes="(max-width: 900px) 60vw, 22vw" /></div>
             <div className="hx-gear-photo"><Image src="/images/staff-mopping.png" alt="Medarbejder med Success Cleaning-logo på ryggen vasker gulv med fladmoppe" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
-            <div className="hx-gear-photo"><Image src="/images/logo-original.png" alt="Success Cleaning ApS logo" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
+            <div className="hx-gear-photo"><Image src="/images/team-group-blue.png" alt="Success Cleaning-teamet samlet i marineblåt arbejdstøj" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
           </div>
         </div>
       </section>
@@ -185,7 +183,7 @@ export default function HomePage() {
           <ul className="hx-values"><li>Ordentlighed</li><li>Ansvar</li><li>Samarbejde</li></ul>
           <Link href="/om-os" className="hx-link">Mød Success Cleaning <ArrowRight className="size-4" aria-hidden="true" /></Link>
         </div>
-        <div className="hx-about-img"><Image src="/images/home-hero-team.png" alt="Success Cleaning-teamet i sort arbejdstøj gør rent i et moderne kontor" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
+        <div className="hx-about-img"><Image src="/images/team-group-blue.png" alt="Success Cleaning-teamet i marineblåt arbejdstøj" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
       </section>
 
       <section className="hx-local" aria-labelledby="local-title">
