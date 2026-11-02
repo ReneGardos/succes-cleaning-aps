@@ -4,21 +4,21 @@ import { serviceContent, type ServiceContent } from "@/lib/service-content"
 import "./rich-service-page.css"
 
 const detailImages: Record<string, string> = {
-  erhvervsrengoering: "/images/detail-business.png",
-  kontorrengoering: "/images/detail-office.png",
-  butiksrengoring: "/images/detail-retail.png",
-  institutionsrengoring: "/images/detail-institution.png",
-  industrirengoering: "/images/detail-industrial.png",
-  ejendomsservice: "/images/detail-property.png",
-  trappevask: "/images/detail-staircase.png",
-  vinduespolering: "/images/detail-window.png",
-  hovedrengoering: "/images/detail-deep-cleaning.png",
-  flytterengoering: "/images/detail-moving.png",
-  specialrengoering: "/images/detail-specialist.png",
+  erhvervsrengoering: "/images/dt-business.png",
+  kontorrengoering: "/images/dt-office.png",
+  butiksrengoring: "/images/dt-retail.png",
+  institutionsrengoring: "/images/dt-institution.png",
+  industrirengoering: "/images/dt-industrial.png",
+  ejendomsservice: "/images/dt-property.png",
+  trappevask: "/images/dt-staircase.png",
+  vinduespolering: "/images/dt-window.png",
+  hovedrengoering: "/images/dt-deep-cleaning.png",
+  flytterengoering: "/images/dt-moving.png",
+  specialrengoering: "/images/dt-specialist.png",
 }
 
 const heroImages: Record<string, string> = {
-  erhvervsrengoering: "/images/service-business-hero.png",
+  erhvervsrengoering: "/images/svc-business.png",
 }
 
 export function RichServicePage({ service }: { service: ServiceContent }) {

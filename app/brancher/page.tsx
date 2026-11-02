@@ -3,12 +3,12 @@ import Image from "next/image"
 import Link from "next/link"
 
 const industries = [
-  ["Kontor og administration", "Rolige arbejdsdage med faste rutiner, synlige standarder og rengøring uden for åbningstid.", "kontorer", "/images/industry-office.png"],
-  ["Detailhandel og butikker", "Et rent butiksmiljø giver kunderne et bedre førstehåndsindtryk. Vi tilpasser opgaven til åbningstider og sæson.", "butikker", "/images/industry-retail.png"],
-  ["Industri og produktion", "Sikker og systematisk rengøring af produktionsområder, personalefaciliteter og fællesarealer.", "industri", "/images/industry-production.png"],
-  ["Lager og logistik", "Rengøring af lager, terminaler og personalerum, planlagt så logistikken ikke står stille.", "lager-logistik", "/images/industry-logistics.png"],
-  ["Institutioner", "Grundig og tryg rengøring planlagt omkring børn, borgere og medarbejdere.", "institutioner", "/images/industry-institution.png"],
-  ["Ejendomme og bolig", "Fast trappevask, flytterengøring, vinduer og ejendomsservice for boligforeninger og udlejere.", "ejendomme", "/images/industry-property.png"],
+  ["Kontor og administration", "Rolige arbejdsdage med faste rutiner, synlige standarder og rengøring uden for åbningstid.", "kontorer", "/images/ind-office.png"],
+  ["Detailhandel og butikker", "Et rent butiksmiljø giver kunderne et bedre førstehåndsindtryk. Vi tilpasser opgaven til åbningstider og sæson.", "butikker", "/images/ind-retail.png"],
+  ["Industri og produktion", "Sikker og systematisk rengøring af produktionsområder, personalefaciliteter og fællesarealer.", "industri", "/images/ind-production.png"],
+  ["Lager og logistik", "Rengøring af lager, terminaler og personalerum, planlagt så logistikken ikke står stille.", "lager-logistik", "/images/ind-logistics.png"],
+  ["Institutioner", "Grundig og tryg rengøring planlagt omkring børn, borgere og medarbejdere.", "institutioner", "/images/ind-institution.png"],
+  ["Ejendomme og bolig", "Fast trappevask, flytterengøring, vinduer og ejendomsservice for boligforeninger og udlejere.", "ejendomme", "/images/ind-property.png"],
 ] as const
 
 export const metadata: Metadata = {

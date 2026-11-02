@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "Success Cleaning – Professionel erhvervsrengøring i Midtjylland",
     description: "Rene rammer for en bedre arbejdsdag. Erhvervs-, kontor- og industrirengøring fra Silkeborg til Aarhus, Herning og Viborg.",
     url: siteUrl,
-    images: ["/images/home-editorial-hero.png"],
+    images: ["/images/home-hero-team.png"],
     locale: "da_DK",
     type: "website",
   },
@@ -45,12 +45,12 @@ const steps = [
 ]
 
 const industries = [
-  { title: "Kontor og administration", slug: "kontorer", image: "/images/industry-office.png", alt: "Rengøring af mødelokale i et moderne kontor" },
-  { title: "Detailhandel og butikker", slug: "butikker", image: "/images/industry-retail.png", alt: "Gulvvask ved kasseområdet i en butik" },
-  { title: "Industri og produktion", slug: "industri", image: "/images/industry-production.png", alt: "Rengøring af personalefaciliteter i en produktionsvirksomhed" },
-  { title: "Lager og logistik", slug: "lager-logistik", image: "/images/industry-logistics.png", alt: "Fejning mellem pallereoler på et lager" },
-  { title: "Institutioner", slug: "institutioner", image: "/images/industry-institution.png", alt: "Rengøringsmedarbejder på gangen i en skole" },
-  { title: "Ejendomme og bolig", slug: "ejendomme", image: "/images/industry-property.png", alt: "Pudsning af glasdør ved indgangen til en ejendom" },
+  { title: "Kontor og administration", slug: "kontorer", image: "/images/ind-office.png", alt: "Rengøring af mødelokale i et moderne kontor" },
+  { title: "Detailhandel og butikker", slug: "butikker", image: "/images/ind-retail.png", alt: "Gulvvask ved kasseområdet i en butik" },
+  { title: "Industri og produktion", slug: "industri", image: "/images/ind-production.png", alt: "Rengøring af personalefaciliteter i en produktionsvirksomhed" },
+  { title: "Lager og logistik", slug: "lager-logistik", image: "/images/ind-logistics.png", alt: "Fejning mellem pallereoler på et lager" },
+  { title: "Institutioner", slug: "institutioner", image: "/images/ind-institution.png", alt: "Rengøringsmedarbejder på gangen i en skole" },
+  { title: "Ejendomme og bolig", slug: "ejendomme", image: "/images/ind-property.png", alt: "Pudsning af glasdør ved indgangen til en ejendom" },
 ]
 
 const faqs = [
@@ -73,10 +73,12 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <section className="hx-hero">
-        <Image src="/images/home-editorial-hero.png" alt="Success Cleaning-medarbejdere i marineblåt arbejdstøj gør rent i et moderne kontor" fill priority sizes="100vw" className="hx-hero-img" />
-        <div className="hx-hero-wash" aria-hidden="true" />
-        <div className="hx-wrap hx-hero-inner">
+      <section className="hx-hero hx-hero-split">
+        <div className="hx-hero-media">
+          <Image src="/images/team-wiping.png" alt="Medarbejder fra Success Cleaning i sort polo med guldlogo tørrer en overflade af med mikrofiberklud" fill priority sizes="(max-width: 900px) 100vw, 46vw" className="hx-hero-photo" />
+          <div className="hx-hero-badge"><strong>Base i Silkeborg</strong><span>Erhvervsrengøring i hele Midtjylland</span></div>
+        </div>
+        <div className="hx-hero-inner">
           <p className="hx-eyebrow hx-eyebrow-light">Erhvervsrengøring i Midtjylland</p>
           <h1 className="text-balance">Professionel erhvervsrengøring. <span>Rene rammer for en bedre arbejdsdag.</span></h1>
           <p className="hx-hero-lede text-pretty">Success Cleaning hjælper virksomheder i Midtjylland med professionel rengøring, der passer til deres lokaler, medarbejdere og daglige drift.</p>
@@ -114,13 +116,35 @@ export default function HomePage() {
 
       <section className="hx-why" aria-labelledby="why-title">
         <div className="hx-wrap hx-why-inner">
-          <div className="hx-why-img"><Image src="/images/home-people.png" alt="To rengøringsmedarbejdere fra Success Cleaning gennemgår en opgave" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
+          <div className="hx-why-img"><Image src="/images/team-vacuum.png" alt="Medarbejder fra Success Cleaning støvsuger med professionel støvsuger" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
           <div>
             <p className="hx-eyebrow">Hvorfor Success Cleaning</p>
             <h2 id="why-title" className="text-balance">En rengøringspartner, I ikke behøver tænke over</h2>
             <ol className="hx-reasons">
               {reasons.map((r) => (<li key={r.title}><h3>{r.title}</h3><p>{r.text}</p></li>))}
             </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className="hx-gear" aria-labelledby="gear-title">
+        <div className="hx-wrap hx-gear-inner">
+          <div className="hx-gear-copy">
+            <p className="hx-eyebrow">Udstyr og materialer</p>
+            <h2 id="gear-title" className="text-balance">Professionelt udstyr. Genkendelige medarbejdere.</h2>
+            <p className="text-pretty">Vi arbejder med professionelle støvsugere fra Nilfisk, farvekodede mikrofiberklude og fladmopper, så hver overflade får den rigtige behandling, og der ikke overføres snavs mellem områder.</p>
+            <p className="text-pretty">Vores medarbejdere bærer sort arbejdstøj med Success Cleaning-logoet, så jeres kolleger og gæster altid kan se, hvem der er i huset.</p>
+            <ul className="hx-gear-list">
+              <li>Nilfisk-støvsugere med HEPA-filter</li>
+              <li>Farvekodede mikrofiberklude</li>
+              <li>Fladmopper til skånsom gulvvask</li>
+              <li>Skriftlig rengøringsplan til hver kunde</li>
+            </ul>
+          </div>
+          <div className="hx-gear-visual">
+            <div className="hx-gear-product"><Image src="/images/equipment-nilfisk.webp" alt="Sort Nilfisk VP400 professionel støvsuger" fill sizes="(max-width: 900px) 60vw, 22vw" /></div>
+            <div className="hx-gear-photo"><Image src="/images/team-mopping.png" alt="Medarbejder med Success Cleaning-logo på ryggen vasker gulv med fladmoppe" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
+            <div className="hx-gear-photo"><Image src="/images/brand-stationery.png" alt="Tilbud og rengøringsplan fra Success Cleaning" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
           </div>
         </div>
       </section>
@@ -161,7 +185,7 @@ export default function HomePage() {
           <ul className="hx-values"><li>Ordentlighed</li><li>Ansvar</li><li>Samarbejde</li></ul>
           <Link href="/om-os" className="hx-link">Mød Success Cleaning <ArrowRight className="size-4" aria-hidden="true" /></Link>
         </div>
-        <div className="hx-about-img"><Image src="/images/about-team-hero.png" alt="Success Cleaning-teamet samlet før en opgave" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
+        <div className="hx-about-img"><Image src="/images/home-hero-team.png" alt="Success Cleaning-teamet i sort arbejdstøj gør rent i et moderne kontor" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
       </section>
 
       <section className="hx-local" aria-labelledby="local-title">

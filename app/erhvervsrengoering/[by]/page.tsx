@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ by: strin
       title: `Erhvervsrengøring i ${city.name} – Success Cleaning`,
       description: city.intro,
       url: `${siteUrl}/erhvervsrengoering/${city.slug}`,
-      images: ["/images/service-business-hero.png"],
+      images: ["/images/svc-business.png"],
       locale: "da_DK",
     },
   }
@@ -74,7 +74,7 @@ export default async function CityPage({ params }: { params: Promise<{ by: strin
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <section className="hx-hero" style={{ minHeight: "clamp(520px, 70svh, 680px)" }}>
-        <Image src="/images/service-business-hero.png" alt={`Professionel erhvervsrengøring i ${city.name} udført af Success Cleaning`} fill priority sizes="100vw" className="hx-hero-img" />
+        <Image src="/images/svc-business.png" alt={`Professionel erhvervsrengøring i ${city.name} udført af Success Cleaning`} fill priority sizes="100vw" className="hx-hero-img" />
         <div className="hx-hero-wash" aria-hidden="true" />
         <div className="hx-wrap hx-hero-inner">
           <nav aria-label="Brødkrumme" className="hx-hero-phone" style={{ marginTop: 0, marginBottom: 20 }}>
@@ -108,7 +108,7 @@ export default async function CityPage({ params }: { params: Promise<{ by: strin
 
       <section className="hx-why" aria-labelledby="how-title">
         <div className="hx-wrap hx-why-inner">
-          <div className="hx-why-img"><Image src="/images/process-hero.png" alt={`Gennemgang af lokaler før opstart af rengøring i ${city.name}`} fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
+          <div className="hx-why-img"><Image src="/images/process-plan.png" alt={`Gennemgang af lokaler før opstart af rengøring i ${city.name}`} fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
           <div>
             <p className="hx-eyebrow">Sådan kommer I i gang</p>
             <h2 id="how-title" className="text-balance">Fra gennemgang til fast rengøring i {city.name}</h2>

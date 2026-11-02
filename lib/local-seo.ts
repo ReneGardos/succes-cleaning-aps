@@ -111,7 +111,7 @@ export const localBusinessSchema = {
   name: "Success Cleaning ApS",
   description: "Professionel erhvervsrengøring, kontorrengøring, industrirengøring og ejendomsservice i Midtjylland.",
   url: siteUrl,
-  image: `${siteUrl}/images/home-editorial-hero.png`,
+  image: `${siteUrl}/images/home-hero-team.png`,
   logo: `${siteUrl}/images/success-cleaning-logo.png`,
   telephone: siteContact.phoneHref.replace("tel:", ""),
   email: siteContact.email,

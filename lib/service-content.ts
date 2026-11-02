@@ -29,7 +29,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     seoTitle: "Erhvervsrengøring i Midtjylland | Success Cleaning",
     metaDescription:
       "Erhvervsrengøring til virksomheder i Midtjylland. Fast plan, aftalt kvalitet og én kontaktperson for alle jeres lokaler. Få et uforpligtende tilbud.",
-    image: "/images/service-office-hero.png",
+    image: "/images/svc-office.png",
     imageAlt: "Rengøringsmedarbejder i marineblåt arbejdstøj gør rent i en lys erhvervsreception",
     explanationHeading: "Én aftale for hele virksomheden",
     explanation: [
@@ -72,7 +72,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     seoTitle: "Kontorrengøring for virksomheder | Success Cleaning",
     metaDescription:
       "Kontorrengøring tilpasset jeres arbejdstider. Arbejdspladser, mødelokaler, køkken og toiletter med fast plan. Success Cleaning dækker Midtjylland.",
-    image: "/images/service-office-hero.png",
+    image: "/images/svc-office.png",
     imageAlt: "Professionel rengøring af et moderne skandinavisk kontor med skriveborde og mødebord",
     explanationHeading: "Et kontor er mere end skriveborde",
     explanation: [
@@ -115,7 +115,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     seoTitle: "Butiksrengøring og detailrengøring | Success Cleaning",
     metaDescription:
       "Butiksrengøring før eller efter åbningstid. Indgangsparti, salgsgulv, glas, inventar og personalerum. Professionel rengøring af butikker i Midtjylland.",
-    image: "/images/service-retail-hero.png",
+    image: "/images/svc-retail.png",
     imageAlt: "Rengøring af salgsgulv og glasvitrine i en lys skandinavisk butik før åbning",
     explanationHeading: "Rengøring, der arbejder for salget",
     explanation: [
@@ -157,7 +157,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     seoTitle: "Institutionsrengøring | Success Cleaning Midtjylland",
     metaDescription:
       "Institutionsrengøring med faste hygiejnerutiner for kontaktpunkter, toiletter og fællesrum. Planlagt omkring institutionens dagsrytme i Midtjylland.",
-    image: "/images/service-institution-hero.png",
+    image: "/images/svc-institution.png",
     imageAlt: "Rengøring af lyst fællesrum med borde og stole i en skandinavisk institution",
     explanationHeading: "Hygiejne, der passer til dagsrytmen",
     explanation: [
@@ -200,7 +200,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     seoTitle: "Industrirengøring og lagerrengøring | Success Cleaning",
     metaDescription:
       "Industrirengøring af produktion, lager og personalefaciliteter. Planlagt efter vagtskift og sikkerhedskrav. Professionel rengøring i Midtjylland.",
-    image: "/images/service-industrial-hero.png",
+    image: "/images/svc-industrial.png",
     imageAlt: "Rengøringsmedarbejder med sikkerhedsvest og gulvmaskine i en ren produktionshal",
     explanationHeading: "Rengøring, der ikke står i vejen for produktionen",
     explanation: [
@@ -243,7 +243,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     seoTitle: "Ejendomsservice og fællesarealer | Success Cleaning",
     metaDescription:
       "Ejendomsservice til boligforeninger, udlejere og erhvervsejendomme i Midtjylland. Trappevask, fællesarealer, affaldsrum og løbende tilsyn.",
-    image: "/images/service-property-hero.png",
+    image: "/images/svc-property.png",
     imageAlt: "Medarbejder i marineblåt arbejdstøj passer fællesareal ved en skandinavisk boligejendom",
     explanationHeading: "En ejendom, der bliver passet",
     explanation: [
@@ -285,7 +285,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     seoTitle: "Trappevask i Midtjylland | Success Cleaning",
     metaDescription:
       "Trappevask med fast plan for opgange, repos, gelændere og indgangspartier. For boligforeninger, udlejere og erhvervsejendomme i Midtjylland.",
-    image: "/images/service-staircase-hero.png",
+    image: "/images/svc-staircase.png",
     imageAlt: "Trappevask i en lys skandinavisk opgang med rene trin og gelænder",
     explanationHeading: "Opgangen er ejendommens visitkort",
     explanation: [
@@ -327,7 +327,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     seoTitle: "Vinduespolering for erhverv | Success Cleaning",
     metaDescription:
       "Vinduespolering af kontorer, butikker og ejendomme. Indvendig og udvendig polering af vinduer og glaspartier efter fast interval i Midtjylland.",
-    image: "/images/service-window-hero.png",
+    image: "/images/svc-window.png",
     imageAlt: "Vinduespudser i marineblåt arbejdstøj polerer store glaspartier på en kontorbygning",
     explanationHeading: "Mere lys og et skarpere indtryk",
     explanation: [
@@ -369,7 +369,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     seoTitle: "Hovedrengøring af erhvervslokaler | Success Cleaning",
     metaDescription:
       "Hovedrengøring af kontorer, butikker og institutioner. Grundig rengøring af overflader, køkken, sanitet og gulve. Planlagt efter jeres drift.",
-    image: "/images/service-deep-cleaning-hero.png",
+    image: "/images/svc-deep-cleaning.png",
     imageAlt: "Grundig hovedrengøring af overflader og inventar i et skandinavisk erhvervslokale",
     explanationHeading: "Det, den daglige rengøring ikke når",
     explanation: [
@@ -411,7 +411,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     seoTitle: "Flytterengøring af lejemål og erhverv | Success Cleaning",
     metaDescription:
       "Flytterengøring ved fraflytning og indflytning af erhvervslokaler og lejligheder. Køkken, skabe, sanitet og gulve. Koordineret med jeres flyttedato.",
-    image: "/images/service-moving-hero.png",
+    image: "/images/svc-moving.png",
     imageAlt: "Flytterengøring af et tomt, lyst lokale med rene gulve og vinduer",
     explanationHeading: "Klar til aflevering eller overtagelse",
     explanation: [
@@ -453,7 +453,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     seoTitle: "Specialrengøring | Success Cleaning Midtjylland",
     metaDescription:
       "Specialrengøring vurderet ud fra opgaven: særlige materialer, kraftig tilsmudsning, dødsbo eller rengøring efter håndværkere. Kontakt Success Cleaning.",
-    image: "/images/service-specialist-hero.png",
+    image: "/images/svc-specialist.png",
     imageAlt: "Rengøringsspecialist i marineblåt arbejdstøj udfører en grundig specialopgave",
     explanationHeading: "Når opgaven ikke passer ind i en skabelon",
     explanation: [

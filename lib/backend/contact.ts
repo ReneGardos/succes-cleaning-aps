@@ -84,8 +84,8 @@ function formatDanishDate(iso: string) {
 }
 
 function renderLeadEmail(lead: ContactLead) {
-  const navy = "#193449"
-  const navyDark = "#122838"
+  const navy = "#161616"
+  const navyDark = "#000000"
   const gold = "#B99A60"
   const text = "#252D32"
   const muted = "#69757C"

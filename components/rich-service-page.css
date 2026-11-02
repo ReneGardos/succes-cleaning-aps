@@ -28,7 +28,7 @@
 .rs-benefits h3 {
   margin: 0 0 0.35rem;
   font-size: 1.1rem;
-  color: #193449;
+  color: #161616;
 }
 
 .rs-benefits p {
@@ -38,7 +38,7 @@
 }
 
 .rs-examples {
-  background: #193449;
+  background: #161616;
   color: #ffffff;
   border-radius: 12px;
   padding: 2rem;
@@ -83,7 +83,7 @@
 .rs-examples .bootstrap-btn {
   align-self: flex-start;
   background: #ffffff;
-  color: #193449;
+  color: #161616;
 }
 
 .rs-process {
@@ -106,7 +106,7 @@
   height: 2.25rem;
   border-radius: 999px;
   border: 1px solid #b99a60;
-  color: #193449;
+  color: #161616;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -117,7 +117,7 @@
 .rs-process h3 {
   margin: 0.25rem 0 0;
   font-size: 1.05rem;
-  color: #193449;
+  color: #161616;
 }
 
 .rs-process p {
@@ -168,7 +168,7 @@
 
 .rs-related-body h3 {
   margin: 0;
-  color: #193449;
+  color: #161616;
   font-size: 1.1rem;
 }
 
@@ -180,7 +180,7 @@
 }
 
 .rs-related-link {
-  color: #193449;
+  color: #161616;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: underline;

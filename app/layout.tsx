@@ -38,8 +38,8 @@ export const metadata: Metadata = {
         type: 'image/svg+xml',
       },
     ],
-    shortcut: '/images/success-cleaning-logo.png',
-    apple: '/images/success-cleaning-logo.png',
+    shortcut: '/images/success-cleaning-mark.png',
+    apple: '/images/success-cleaning-mark.png',
   },
 }
 
