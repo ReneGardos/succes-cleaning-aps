@@ -75,7 +75,7 @@ export default function HomePage() {
 
       <section className="hx-hero hx-hero-split">
         <div className="hx-hero-media">
-          <Image src="/images/team-wiping.png" alt="Medarbejder fra Success Cleaning i sort polo med guldlogo tørrer en overflade af med mikrofiberklud" fill priority sizes="(max-width: 900px) 100vw, 46vw" className="hx-hero-photo" />
+          <Image src="/images/staff-wiping.png" alt="Medarbejder fra Success Cleaning i sort polo med guldlogo tørrer et skrivebord af med mikrofiberklud" fill priority sizes="(max-width: 900px) 100vw, 46vw" className="hx-hero-photo" />
           <div className="hx-hero-badge"><strong>Base i Silkeborg</strong><span>Erhvervsrengøring i hele Midtjylland</span></div>
         </div>
         <div className="hx-hero-inner">
@@ -116,7 +116,7 @@ export default function HomePage() {
 
       <section className="hx-why" aria-labelledby="why-title">
         <div className="hx-wrap hx-why-inner">
-          <div className="hx-why-img"><Image src="/images/team-vacuum.png" alt="Medarbejder fra Success Cleaning støvsuger med professionel støvsuger" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
+          <div className="hx-why-img"><Image src="/images/staff-vacuum.png" alt="Medarbejder fra Success Cleaning støvsuger med professionel støvsuger" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
           <div>
             <p className="hx-eyebrow">Hvorfor Success Cleaning</p>
             <h2 id="why-title" className="text-balance">En rengøringspartner, I ikke behøver tænke over</h2>
@@ -143,8 +143,8 @@ export default function HomePage() {
           </div>
           <div className="hx-gear-visual">
             <div className="hx-gear-product"><Image src="/images/equipment-nilfisk.webp" alt="Sort Nilfisk VP400 professionel støvsuger" fill sizes="(max-width: 900px) 60vw, 22vw" /></div>
-            <div className="hx-gear-photo"><Image src="/images/team-mopping.png" alt="Medarbejder med Success Cleaning-logo på ryggen vasker gulv med fladmoppe" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
-            <div className="hx-gear-photo"><Image src="/images/brand-stationery.png" alt="Tilbud og rengøringsplan fra Success Cleaning" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
+            <div className="hx-gear-photo"><Image src="/images/staff-mopping.png" alt="Medarbejder med Success Cleaning-logo på ryggen vasker gulv med fladmoppe" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
+            <div className="hx-gear-photo"><Image src="/images/logo-original.png" alt="Success Cleaning ApS logo" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
           </div>
         </div>
       </section>

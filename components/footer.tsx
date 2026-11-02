@@ -57,7 +57,7 @@ export function Footer() {
       <div className="sc-footer-container sc-footer-grid">
         <FooterColumn title="Success Cleaning">
           <Link href="/" className="sc-footer-logo" aria-label="Success Cleaning forside">
-            <Image src="/images/success-cleaning-logo.png" alt="Success Cleaning" width={190} height={90} />
+            <span style={{ display: "block", width: "93px", height: "120px", overflow: "hidden", borderRadius: "6px" }}><Image src="/images/logo-original.png" alt="Success Cleaning ApS" width={1024} height={1536} style={{ width: "144px", height: "216px", maxWidth: "none", margin: "-44px 0 0 -27px" }} /></span>
           </Link>
           <p className="sc-footer-text">
             Familieejet rengøringsvirksomhed, der leverer professionel erhvervsrengøring til virksomheder,
