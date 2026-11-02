@@ -33,13 +33,17 @@ export async function POST(request: NextRequest) {
 
     const lead = createLead(submission)
 
-    await saveLead(lead)
-
     try {
       await notifyLead(lead)
     } catch (notifyError) {
       console.error("Contact lead notification failed", notifyError)
+      return NextResponse.json(
+        { message: "Vi kunne ikke sende beskeden til mailen lige nu. Prøv igen om lidt." },
+        { status: 502 },
+      )
     }
+
+    await saveLead(lead)
 
     return NextResponse.json(
       {

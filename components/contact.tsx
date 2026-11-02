@@ -91,8 +91,8 @@ export function Contact() {
                   </div>
                   <div>
                     <div className="font-medium text-foreground">Email</div>
-                    <a href="mailto:info@succescleaning.dk" className="text-muted-foreground hover:text-primary transition-colors">
-                      info@succescleaning.dk
+                    <a href="mailto:info@successcleaningaps.dk" className="text-muted-foreground hover:text-primary transition-colors">
+                      info@successcleaningaps.dk
                     </a>
                   </div>
                 </div>
@@ -134,7 +134,7 @@ export function Contact() {
 
           {/* Contact Form */}
           <div className="lg:col-span-3">
-            <form onSubmit={handleSubmit} className="p-8 rounded-lg bg-card border border-border">
+            <form onSubmit={handleSubmit} className="relative overflow-hidden rounded-2xl border border-primary/30 bg-card p-6 shadow-xl shadow-primary/5 sm:p-8"><div className="mb-8 border-b border-border pb-6"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Start her</p><h3 className="mt-2 text-2xl font-semibold text-foreground">Fortæl os om opgaven</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Vi svarer hurtigt og finder en løsning, der passer til jeres hverdag.</p></div>
               <div className="space-y-6">
                 <input
                   type="text"
@@ -231,6 +231,7 @@ export function Contact() {
                   Ved at indsende denne formular accepterer du vores privatlivspolitik.
                 </p>
               </div>
+            </div>
             </form>
           </div>
         </div>

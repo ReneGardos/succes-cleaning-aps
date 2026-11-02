@@ -29,9 +29,11 @@ export function Footer() {
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
               Professionel erhvervsrengøring i hele Midtjylland. Vi leverer kvalitet, pålidelighed og fleksibilitet.
             </p>
-  <div className="mt-6 text-sm text-muted-foreground">
-  <p>Vi dækker hele Midtjylland</p>
+  <div className="mt-6 rounded-lg border border-border bg-secondary/40 p-4 text-sm text-muted-foreground">
+    <p className="font-semibold text-foreground">Lokalt nærvær. Professionel drift.</p>
+    <p className="mt-1">Vi dækker hele Midtjylland med faste aftaler og personlig opfølgning.</p>
   </div>
+  <Link href="/kontakt" className="mt-5 inline-flex items-center rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">Lad os tale om jeres behov</Link>
           </div>
 
           {/* Services */}

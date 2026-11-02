@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
+import { Resend } from "resend"
 import { z } from "zod"
 
 export const contactSubmissionSchema = z.object({
@@ -63,21 +64,49 @@ export async function readLeads(): Promise<ContactLead[]> {
   }
 }
 
-export async function notifyLead(lead: ContactLead) {
-  const webhookUrl = process.env.CONTACT_WEBHOOK_URL
+const contactRecipient = "info@successcleaningaps.dk"
 
-  if (!webhookUrl) {
-    return
+export async function notifyLead(lead: ContactLead) {
+  const resendApiKey = process.env.RESEND_API_KEY
+  const resendDomain = process.env.RESEND_EMAIL_DOMAIN
+  if (!resendApiKey || !resendDomain) {
+    throw new Error("Resend email delivery is not configured")
   }
 
-  await fetch(webhookUrl, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({
-      type: "contact.lead.created",
-      lead,
-    }),
+  const resend = new Resend(resendApiKey)
+  const { error } = await resend.emails.send({
+    from: `Success Cleaning <noreply@${resendDomain}>`,
+    to: [contactRecipient],
+    replyTo: lead.email,
+    subject: `Ny kontaktformular: ${lead.name}`,
+    text: [
+      `Navn: ${lead.name}`,
+      `Email: ${lead.email}`,
+      `Telefon: ${lead.phone || "Ikke oplyst"}`,
+      `Virksomhed: ${lead.company || "Ikke oplyst"}`,
+      `Service: ${lead.service || "Ikke valgt"}`,
+      "",
+      lead.message,
+    ].join("\\n"),
   })
+
+  if (error) {
+    throw new Error(`Resend delivery failed: ${error.message}`)
+  }
+
+  const webhookUrl = process.env.CONTACT_WEBHOOK_URL
+
+  if (webhookUrl) {
+    await fetch(webhookUrl, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        type: "contact.lead.created",
+        recipient: contactRecipient,
+        lead,
+      }),
+    })
+  }
 }
