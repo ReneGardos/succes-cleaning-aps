@@ -115,3 +115,7 @@ body{font-family:var(--font-inter),Arial,sans-serif;color:var(--sc-text);backgro
 .sc-footer-bottom-inner a:hover{color:#4a6a82}
 @media (min-width:768px){.sc-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-footer-bottom-inner{flex-direction:row;justify-content:space-between;align-items:center}}
 @media (min-width:992px){.sc-footer-cta-inner{flex-direction:row;align-items:center;justify-content:space-between}.sc-footer-grid{grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:3rem}}
+
+.reference-logo img.sc-brand-logo-header{width:auto!important;height:56px!important;max-width:none;mix-blend-mode:multiply;display:block}
+.sc-footer .sc-brand-logo-footer{width:260px;height:auto;display:block;border-radius:8px;box-shadow:0 0 0 1px rgba(231,213,174,.18)}
+@media(max-width:700px){.reference-logo img.sc-brand-logo-header{height:46px!important}.sc-footer .sc-brand-logo-footer{width:220px}}
