@@ -130,10 +130,9 @@ export default function HomePage() {
           <div className="hx-gear-copy">
             <p className="hx-eyebrow">Udstyr og materialer</p>
             <h2 id="gear-title" className="text-balance">Professionelt udstyr. Genkendelige medarbejdere.</h2>
-            <p className="text-pretty">Vi arbejder med professionelle støvsugere fra Nilfisk, farvekodede mikrofiberklude og fladmopper, så hver overflade får den rigtige behandling, og der ikke overføres snavs mellem områder.</p>
+            <p className="text-pretty">Vi arbejder med farvekodede mikrofiberklude og fladmopper, så hver overflade får den rigtige behandling, og der ikke overføres snavs mellem områder.</p>
             <p className="text-pretty">Vores medarbejdere bærer sort arbejdstøj med Success Cleaning-logoet, så jeres kolleger og gæster altid kan se, hvem der er i huset.</p>
             <ul className="hx-gear-list">
-              <li>Nilfisk-støvsugere med HEPA-filter</li>
               <li>Farvekodede mikrofiberklude</li>
               <li>Fladmopper til skånsom gulvvask</li>
               <li>Skriftlig rengøringsplan til hver kunde</li>
