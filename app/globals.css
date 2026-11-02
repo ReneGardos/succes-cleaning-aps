@@ -119,3 +119,8 @@ body{font-family:var(--font-inter),Arial,sans-serif;color:var(--sc-text);backgro
 .reference-logo img.sc-brand-logo-header{width:auto!important;height:56px!important;max-width:none;mix-blend-mode:multiply;display:block}
 .sc-footer .sc-brand-logo-footer{width:260px;height:auto;display:block;border-radius:8px;box-shadow:0 0 0 1px rgba(231,213,174,.18)}
 @media(max-width:700px){.reference-logo img.sc-brand-logo-header{height:46px!important}.sc-footer .sc-brand-logo-footer{width:220px}}
+
+.reference-header .gold-button,.reference-header .primary-button{background:var(--sc-primary)!important;border-color:var(--sc-primary)!important;color:#fff!important}
+.reference-header .gold-button:hover,.reference-header .primary-button:hover{background:var(--sc-primary-dark)!important;border-color:var(--sc-primary-dark)!important}
+.reference-header-actions .primary-button svg,.reference-header-actions .gold-button svg{display:inline-block!important;flex-shrink:0;width:1rem;height:1rem;color:var(--sc-gold-light)!important;transition:transform .2s ease}
+.reference-header-actions .primary-button:hover svg{transform:translate(2px,-2px)}
