@@ -196,19 +196,6 @@ export function RichServicePage({ service }: { service: ServiceContent }) {
           </div>
         </section>
       )}
-
-      <section className="bootstrap-callout">
-        <div className="bootstrap-container bootstrap-callout-inner">
-          <div>
-            <span className="bootstrap-eyebrow">Klar til næste skridt?</span>
-            <h2>Få et tilbud på {service.title.toLowerCase()}</h2>
-            <p>Fortæl os om jeres lokaler og behov, så vender vi tilbage med et konkret oplæg.</p>
-          </div>
-          <Link className="bootstrap-btn bootstrap-btn-primary" href="/tilbud">
-            Få et uforpligtende tilbud
-          </Link>
-        </div>
-      </section>
     </main>
   )
 }
