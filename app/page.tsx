@@ -207,20 +207,6 @@ export default function HomePage() {
           {faqs.map((f) => (<details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>))}
         </div>
       </section>
-
-      <section className="hx-cta" aria-labelledby="cta-title">
-        <div className="hx-wrap hx-cta-inner">
-          <div>
-            <h2 id="cta-title" className="text-balance">Lad os tale om jeres behov.</h2>
-            <p className="text-pretty">Vi kommer gerne forbi til en uforpligtende gennemgang af jeres lokaler.</p>
-          </div>
-          <div className="hx-cta-actions">
-            <Link href="/tilbud" className="hx-btn hx-btn-dark">Få et tilbud <ArrowRight className="size-4" aria-hidden="true" /></Link>
-            <a href={siteContact.phoneHref} className="hx-btn hx-btn-outline-dark"><Phone className="size-4" aria-hidden="true" /> {siteContact.phoneDisplay}</a>
-            <a href={`mailto:${siteContact.email}`} className="hx-cta-mail">{siteContact.email}</a>
-          </div>
-        </div>
-      </section>
     </main>
   )
 }

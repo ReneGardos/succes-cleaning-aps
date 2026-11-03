@@ -134,16 +134,6 @@ export default async function CityPage({ params }: { params: Promise<{ by: strin
           </ul>
         </div>
       </section>
-
-      <section className="hx-cta" aria-labelledby="cta-title">
-        <div className="hx-wrap hx-cta-inner">
-          <div><h2 id="cta-title" className="text-balance">Brug for rengøring i {city.name}?</h2><p className="text-pretty">Book en uforpligtende gennemgang – vi svarer hurtigt.</p></div>
-          <div className="hx-cta-actions">
-            <Link href="/tilbud" className="hx-btn hx-btn-dark">Få et tilbud <ArrowRight className="size-4" aria-hidden="true" /></Link>
-            <a href={siteContact.phoneHref} className="hx-btn hx-btn-outline-dark"><Phone className="size-4" aria-hidden="true" /> {siteContact.phoneDisplay}</a>
-          </div>
-        </div>
-      </section>
     </main>
   )
 }
