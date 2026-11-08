@@ -33,17 +33,17 @@ export async function POST(request: NextRequest) {
 
     const lead = createLead(submission)
 
-    try {
-      await notifyLead(lead)
-    } catch (notifyError) {
-      console.error("Contact lead notification failed", notifyError)
+    const [saved, notified] = await Promise.allSettled([saveLead(lead), notifyLead(lead)])
+
+    if (saved.status === "rejected") console.error("Contact lead save failed", saved.reason)
+    if (notified.status === "rejected") console.error("Contact lead notification failed", notified.reason)
+
+    if (saved.status === "rejected" && notified.status === "rejected") {
       return NextResponse.json(
-        { message: "Vi kunne ikke sende beskeden til mailen lige nu. Prøv igen om lidt." },
+        { message: "Vi kunne ikke sende beskeden lige nu. Ring til os på +45 50 90 79 07." },
         { status: 502 },
       )
     }
-
-    await saveLead(lead)
 
     return NextResponse.json(
       {

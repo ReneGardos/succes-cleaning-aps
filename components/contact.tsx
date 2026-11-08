@@ -79,8 +79,8 @@ export function Contact() {
                   </div>
                   <div>
                     <div className="font-medium text-foreground">Telefon</div>
-                    <a href="tel:+4521127055" className="text-muted-foreground hover:text-primary transition-colors">
-                      +45 21 12 70 55
+                    <a href="tel:+4550907907" className="text-muted-foreground hover:text-primary transition-colors">
+                      +45 50 90 79 07
                     </a>
                   </div>
                 </div>

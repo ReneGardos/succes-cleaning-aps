@@ -96,8 +96,8 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <div className="font-medium text-foreground">Telefon</div>
-                      <a href="tel:+4521127055" className="text-muted-foreground hover:text-primary transition-colors">
-                        +45 21 12 70 55
+                      <a href="tel:+4550907907" className="text-muted-foreground hover:text-primary transition-colors">
+                        +45 50 90 79 07
                       </a>
                     </div>
                   </div>
@@ -149,7 +149,7 @@ export default function ContactPage() {
                   Ring til os direkte for hurtig svar på dine spørgsmål.
                 </p>
                 <Button asChild className="w-full bg-primary text-primary-foreground hover:bg-gold-dark">
-                  <Link href="tel:+4521127055">
+                  <Link href="tel:+4550907907">
                     <Phone className="mr-2 h-4 w-4" />
                     Ring nu
                   </Link>
