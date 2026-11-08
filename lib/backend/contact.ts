@@ -1,7 +1,6 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises"
-import path from "node:path"
 import { Resend } from "resend"
 import { z } from "zod"
+import { createAdminClient } from "@/lib/supabase/admin"
 
 export const contactSubmissionSchema = z.object({
   name: z.string().trim().min(2, "Navn skal være mindst 2 tegn.").max(120),
@@ -22,9 +21,6 @@ export type ContactLead = Omit<ContactSubmissionInput, "website"> & {
   source: string
 }
 
-const dataDirectory = process.env.CONTACT_DATA_DIR ?? path.join(process.cwd(), "data")
-const leadsFile = path.join(dataDirectory, "contact-leads.json")
-
 export function createLead(input: ContactSubmissionInput, source = "website"): ContactLead {
   return {
     id: crypto.randomUUID(),
@@ -41,27 +37,57 @@ export function createLead(input: ContactSubmissionInput, source = "website"): C
 }
 
 export async function saveLead(lead: ContactLead) {
-  await mkdir(dataDirectory, { recursive: true })
+  const supabase = createAdminClient()
 
-  const existing = await readLeads()
-  existing.unshift(lead)
+  const details = [
+    lead.company ? `Virksomhed: ${lead.company}` : "",
+    lead.service ? `Service: ${lead.service}` : "",
+    lead.message,
+  ]
+    .filter(Boolean)
+    .join("\n")
 
-  await writeFile(leadsFile, `${JSON.stringify(existing, null, 2)}\n`, "utf8")
+  const [request, newLead] = await Promise.all([
+    supabase.from("contact_requests").insert({
+      id: lead.id,
+      name: lead.name,
+      email: lead.email,
+      phone: lead.phone || null,
+      message: details || lead.message,
+    }),
+    supabase.from("leads").insert({
+      name: lead.company ? `${lead.name} (${lead.company})` : lead.name,
+      email: lead.email,
+      phone: lead.phone || null,
+      message: details || lead.message,
+    }),
+  ])
+
+  if (request.error) throw new Error(`Saving contact request failed: ${request.error.message}`)
+  if (newLead.error) console.error("Saving lead failed", newLead.error.message)
 }
 
 export async function readLeads(): Promise<ContactLead[]> {
-  try {
-    const file = await readFile(leadsFile, "utf8")
-    const parsed = JSON.parse(file)
+  const supabase = createAdminClient()
+  const { data, error } = await supabase
+    .from("contact_requests")
+    .select("id, name, email, phone, message, created_at")
+    .order("created_at", { ascending: false })
 
-    return Array.isArray(parsed) ? parsed : []
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-      return []
-    }
+  if (error) throw new Error(error.message)
 
-    throw error
-  }
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    phone: row.phone ?? "",
+    company: "",
+    service: "",
+    message: row.message,
+    createdAt: row.created_at,
+    status: "new" as const,
+    source: "website",
+  }))
 }
 
 const contactRecipient = "info@successcleaningaps.dk"
