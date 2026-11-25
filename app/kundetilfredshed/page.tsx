@@ -1,2 +1,4 @@
 import StructuredInfoPage from "@/components/structured-info-page"
+import { pageMeta } from "@/lib/seo"
+export const metadata = pageMeta({ title: "Kundetilfredshed", description: "Sådan sikrer Success Cleaning, at samarbejdet fungerer: faste kvalitetstjek, dialog og hurtig opfølgning.", path: "/kundetilfredshed" })
 export default function SatisfactionPage(){return <StructuredInfoPage eyebrow="Kundetilfredshed" title="Det vigtigste er, at samarbejdet fungerer." intro="Vi måler ikke kvalitet på store ord, men på om I oplever rene rammer, tydelig kontakt og en løsning, der passer til hverdagen." cards={[{title:"Forventningsafstemning",text:"Vi starter med at forstå opgaven og beskrive det, vi aftaler."},{title:"Tilgængelighed",text:"I skal vide, hvem I kan kontakte, når der er spørgsmål eller feedback."},{title:"Forbedring",text:"Vi tager dialogen, når noget kan gøres bedre, og følger op på ændringer."}]}/>} 

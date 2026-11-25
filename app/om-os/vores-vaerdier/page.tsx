@@ -1,2 +1,4 @@
 import StructuredInfoPage from "@/components/structured-info-page"
+import { pageMeta } from "@/lib/seo"
+export const metadata = pageMeta({ title: "Vores værdier", description: "Værdierne bag Success Cleaning: ordentlighed, ansvar, tydelige aftaler og langsigtede samarbejder.", path: "/om-os/vores-vaerdier" })
 export default function ValuesPage(){return <StructuredInfoPage eyebrow="Om Success Cleaning / Vores værdier" title="Ordentlighed kan mærkes." intro="Vores værdier er en praktisk guide til, hvordan vi møder kunder, kolleger og opgaver." cards={[{title:"Ansvar",text:"Vi tager ejerskab for opgaven og siger til, hvis noget skal afklares."},{title:"Kvalitet",text:"Vi går efter et stabilt resultat og tydelige forventninger."},{title:"Respekt",text:"Vi behandler mennesker, lokaler og ressourcer med omtanke."}]}/>}

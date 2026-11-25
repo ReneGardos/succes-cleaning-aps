@@ -1,2 +1,4 @@
 import StructuredInfoPage from "@/components/structured-info-page"
+import { pageMeta } from "@/lib/seo"
+export const metadata = pageMeta({ title: "Deltidsjob i rengøring", description: "Søger du deltidsjob som rengøringsassistent i Midtjylland? Se hvordan du kan blive en del af Success Cleaning.", path: "/karriere/deltidsjob" })
 export default function PartTimePage(){return <StructuredInfoPage eyebrow="Karriere / Deltidsjob" title="Deltidsjob med tydelige rammer." intro="Deltid kan passe godt ved siden af studie, familie eller andre aftaler. Vi taler åbent om tider, opgaver og forventninger." cards={[{title:"Fleksibilitet",text:"Vi afklarer sammen, hvilke tidspunkter og opgaver der passer."},{title:"Oplæring",text:"Du skal kende opgaven og kunne få hjælp, når du starter."},{title:"Team",text:"Du bliver en del af et hold, hvor vi hjælper hinanden."}]}/>} 

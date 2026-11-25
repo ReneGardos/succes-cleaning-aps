@@ -1,2 +1,4 @@
 import BootstrapInfoPage from "@/components/bootstrap-info-page"
+import { pageMeta } from "@/lib/seo"
+export const metadata = pageMeta({ title: "Kvalitet", description: "En standard, der holder.", path: "/om-os/kvalitet", canonical: "/kvalitet" })
 export default function QualityPage() { return <BootstrapInfoPage eyebrow="Kvalitet" title="En standard, der holder." intro="Kvalitet bliver stærk, når den kan gentages. Derfor arbejder vi med faste rutiner, tydelig opfølgning og løbende dialog." sections={[{ title: "Faste standarder", text: "Vi aftaler opgavens omfang, frekvens og kvalitetsniveau, så alle ved, hvad der skal leveres." }, { title: "Løbende opfølgning", text: "Vi følger op med kontaktpersoner og justerer hurtigt, hvis jeres behov eller drift ændrer sig." }, { title: "Dokumenteret drift", text: "Facility- og specialopgaver planlægges systematisk, så kvaliteten kan mærkes og følges over tid." }]} /> }

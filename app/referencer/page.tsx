@@ -1,2 +1,4 @@
 import StructuredInfoPage from "@/components/structured-info-page"
+import { pageMeta } from "@/lib/seo"
+export const metadata = pageMeta({ title: "Referencer", description: "Samarbejder bygget på tillid – virksomheder, der bruger Success Cleaning til erhvervsrengøring.", path: "/referencer" })
 export default function ReferencesPage(){return <StructuredInfoPage eyebrow="Referencer" title="Samarbejder bygget på tillid." intro="Vi offentliggør kun konkrete kundeoplysninger og citater, når de er godkendt. Indtil da deler vi cases som brancheeksempler uden opdigtede kundeløfter." cards={[{title:"Kontor og erhverv",text:"Rengøringsaftaler til arbejdspladser med fokus på stabil hverdag og tydelig opfølgning."},{title:"Ejendomme",text:"Fællesarealer, trappevask og praktisk service samlet i en overskuelig plan."},{title:"Produktion og lager",text:"Rengøring koordineret med drift, adgang og sikkerhed i hverdagens flow."}]}/>} 

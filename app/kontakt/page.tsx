@@ -329,7 +329,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-xl overflow-hidden border border-border h-[400px]">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2222.5!2d9.55!3d56.17!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTbCsDEwJzEyLjAiTiA5wrAzMycwMC4wIkU!5e0!3m2!1sda!2sdk!4v1234567890"
+              src="https://www.google.com/maps?q=Tingvejen+14,+8600+Silkeborg&hl=da&z=14&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}

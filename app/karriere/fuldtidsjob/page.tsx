@@ -1,2 +1,4 @@
 import StructuredInfoPage from "@/components/structured-info-page"
+import { pageMeta } from "@/lib/seo"
+export const metadata = pageMeta({ title: "Fuldtidsjob i rengøring", description: "Fuldtidsstillinger som rengøringsassistent hos Success Cleaning i Midtjylland. Ordentlige forhold og faste rammer.", path: "/karriere/fuldtidsjob" })
 export default function FullTimePage(){return <StructuredInfoPage eyebrow="Karriere / Fuldtidsjob" title="Fuldtid med ansvar og udvikling." intro="Et fuldtidsjob hos os kræver engagement, stabilitet og lyst til at levere kvalitet — hver dag." cards={[{title:"Ansvar",text:"Du får tydelige opgaver og ansvar for den kvalitet, du leverer."},{title:"Samarbejde",text:"Du arbejder tæt sammen med kolleger og kontaktpersoner."},{title:"Udvikling",text:"Vi deler erfaringer og taler om, hvordan du kan blive bedre i jobbet."}]}/>} 

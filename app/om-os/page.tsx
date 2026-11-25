@@ -1,4 +1,6 @@
 import Link from "next/link"
+import { pageMeta } from "@/lib/seo"
+export const metadata = pageMeta({ title: "Om os – rengøringsfirma i Silkeborg", description: "Success Cleaning er et rengøringsfirma fra Silkeborg, der leverer erhvervsrengøring i hele Midtjylland. Mød virksomheden bag.", path: "/om-os" })
 
 const values = [
   ["Kvalitet først", "Vi arbejder efter tydelige standarder og følger op, så kvaliteten er stabil fra første besøg."],
