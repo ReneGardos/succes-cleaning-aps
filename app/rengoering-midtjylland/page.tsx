@@ -7,7 +7,7 @@ import { cities, siteUrl } from "@/lib/local-seo"
 
 export const metadata = pageMeta({
   title: "Rengøring i Midtjylland – erhverv, trappevask og vinduer",
-  description: "Rengøring i hele Midtjylland: erhvervsrengøring, kontorrengøring, trappevask, vinduespolering, hovedrengøring og flytterengøring. Lokalt firma i Silkeborg. Få et gratis tilbud.",
+  description: "Rengøring i Midtjylland: erhvervs- og kontorrengøring, trappevask, vinduespolering, hoved- og flytterengøring. Lokalt firma fra Silkeborg. Gratis tilbud.",
   path: "/rengoering-midtjylland",
   image: "/images/svc-business.png",
 })

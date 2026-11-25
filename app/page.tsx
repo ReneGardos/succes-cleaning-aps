@@ -8,7 +8,7 @@ import "./home-v2.css"
 
 export const metadata: Metadata = {
   title: { absolute: "Erhvervsrengøring i Midtjylland | Success Cleaning" },
-  description: "Erhvervsrengøring og rengøring i hele Midtjylland: kontor-, butiks- og industrirengøring fra Silkeborg til Aarhus, Herning og Viborg. Fast kontaktperson. Få et gratis tilbud.",
+  description: "Erhvervsrengøring i hele Midtjylland: kontor-, butiks- og industrirengøring fra Silkeborg til Aarhus, Herning og Viborg. Fast kontaktperson. Gratis tilbud.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Success Cleaning – Professionel erhvervsrengøring i Midtjylland",

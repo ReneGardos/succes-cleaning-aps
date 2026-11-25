@@ -222,3 +222,13 @@ body:has(.admin-frame) .reference-header, body:has(.admin-frame) .sc-footer, bod
 .admin-frame .admin-legend .is-open { background: var(--adm-gold); color: #0B2033; }
 .admin-frame .admin-legend .is-missing { background: var(--adm-danger); }
 .admin-frame .admin-metric span { color: inherit; opacity: .92; font-weight: 500; }
+
+/* Settings: banners and mail preview */
+.adm-banner-list { display: grid; gap: 10px; }
+.adm-banner { display: grid; grid-template-columns: 180px 1fr auto; gap: 14px; align-items: center; border: 1px solid var(--adm-border); border-radius: .5rem; padding: 10px; background: #fff; }
+.adm-banner img { width: 180px; height: auto; border-radius: .35rem; display: block; }
+.adm-banner > div:first-of-type { display: grid; gap: 2px; min-width: 0; }
+.adm-banner small { color: var(--adm-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-banner.is-off { opacity: .5; }
+.adm-mail-preview { width: 100%; height: 760px; border: 0; border-radius: .5rem; background: var(--adm-body); }
+@media (max-width: 640px) { .adm-banner { grid-template-columns: 1fr; } .adm-banner img { width: 100%; } }

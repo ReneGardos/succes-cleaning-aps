@@ -29,6 +29,7 @@ export async function sendMail(formData: FormData) {
       contactRequestId: parsed.data.contactRequestId || null,
       sentBy: user.id,
       sender: await senderFor(user.id, user.email ?? null),
+      bannerId: String(formData.get("banner_id") ?? "") || undefined,
     })
   } catch (error) {
     redirect(`${returnTo}?fejl=${encodeURIComponent(error instanceof Error ? error.message : "Mailen blev ikke sendt")}`)

@@ -5,6 +5,7 @@ import { requireRolePage } from "@/lib/auth-guard"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { sendMail, setRequestStatus } from "../actions"
 import { createQuote } from "../../tilbud/actions"
+import BannerSelect from "@/components/banner-select"
 
 export const dynamic = "force-dynamic"
 
@@ -75,7 +76,8 @@ export default async function MailThread({ params, searchParams }: { params: Pro
           <input type="hidden" name="returnTo" value={returnTo} />
           <label>Emne<input name="subject" defaultValue={subject} required /></label>
           <label>Besked<textarea name="text" rows={9} required defaultValue={`Hej ${firstName}\n\nTak for din henvendelse.\n\n`} /></label>
-          <p className="admin-form-hint"><Mail className="size-4" aria-hidden="true" /> Din underskrift og firmaoplysninger tilføjes automatisk.</p>
+          <BannerSelect />
+          <p className="admin-form-hint"><Mail className="size-4" aria-hidden="true" /> Din signatur, firmaoplysninger og det valgte banner tilføjes automatisk.</p>
           <div className="admin-form-actions"><button type="submit" className="admin-primary"><Send className="size-4" /> Send svar</button></div>
         </form>
       </div>
