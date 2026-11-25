@@ -8,13 +8,16 @@ export const contactSubmissionSchema = z.object({
   phone: z.string().trim().max(40).optional().default(""),
   company: z.string().trim().max(160).optional().default(""),
   service: z.string().trim().max(80).optional().default(""),
-  message: z.string().trim().min(10, "Beskeden skal være mindst 10 tegn.").max(4000),
-  website: z.string().trim().max(0).optional().default(""),
+  message: z.string().trim().min(2, "Skriv en kort besked.").max(4000),
+  // Honeypot fields: real visitors never see them. Browsers sometimes autofill a field
+  // named "website", so a filled value is treated as spam silently, never as an error.
+  website: z.string().max(500).optional().default(""),
+  hp_check: z.string().max(500).optional().default(""),
 })
 
 export type ContactSubmissionInput = z.infer<typeof contactSubmissionSchema>
 
-export type ContactLead = Omit<ContactSubmissionInput, "website"> & {
+export type ContactLead = Omit<ContactSubmissionInput, "website" | "hp_check"> & {
   id: string
   createdAt: string
   status: "new"

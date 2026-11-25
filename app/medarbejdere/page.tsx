@@ -1,2 +1,4 @@
 import StructuredInfoPage from "@/components/structured-info-page"
+import { pageMeta } from "@/lib/seo"
+export const metadata = pageMeta({ title: "Medarbejdere", description: "Mød menneskene bag Success Cleaning.", path: "/medarbejdere", canonical: "/om-os/medarbejdere" })
 export default function EmployeePage(){return <StructuredInfoPage eyebrow="Medarbejdere" title="Et arbejdsliv med ordentlighed og ansvar." intro="Vi vil skabe en hverdag, hvor medarbejdere ved, hvad de skal, kan få hjælp og oplever respekt for det arbejde, de udfører." cards={[{title:"Trivsel",text:"Vi tror på tydelige rammer, god dialog og et arbejdsmiljø, hvor man kan sige til."},{title:"Samarbejde",text:"Rengøring er et holdarbejde, hvor vi hjælper hinanden og deler erfaringer."},{title:"Muligheder",text:"Vi fortæller åbent om ledige stillinger og tager imod uopfordrede henvendelser."}]} cta="Se karriere" ctaHref="/karriere"/>}

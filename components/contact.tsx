@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Phone, Mail, MapPin, Send } from "lucide-react"
+import { submitContact } from "@/lib/submit-contact"
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -14,7 +15,7 @@ export function Contact() {
     company: "",
     service: "",
     message: "",
-    website: "",
+    hp_check: "",
   })
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
   const [feedback, setFeedback] = useState("")
@@ -24,27 +25,14 @@ export function Contact() {
     setStatus("submitting")
     setFeedback("")
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      })
-      const result = await response.json()
-
-      if (!response.ok) {
-        throw new Error(result.message ?? "Beskeden kunne ikke sendes.")
-      }
-
-      setFormData({ name: "", email: "", phone: "", company: "", service: "", message: "", website: "" })
+    const result = await submitContact(formData)
+    if (result.ok) {
+      setFormData({ name: "", email: "", phone: "", company: "", service: "", message: "", hp_check: "" })
       setStatus("success")
-      setFeedback(result.message ?? "Tak for din henvendelse! Vi kontakter dig hurtigst muligt.")
-    } catch (error) {
+    } else {
       setStatus("error")
-      setFeedback(error instanceof Error ? error.message : "Beskeden kunne ikke sendes.")
     }
+    setFeedback(result.message)
   }
 
   return (
@@ -138,11 +126,11 @@ export function Contact() {
               <div className="space-y-6">
                 <input
                   type="text"
-                  name="website"
+                  name="hp_check"
                   tabIndex={-1}
                   autoComplete="off"
-                  value={formData.website}
-                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  value={formData.hp_check}
+                  onChange={(e) => setFormData({ ...formData, hp_check: e.target.value })}
                   className="hidden"
                   aria-hidden="true"
                 />

@@ -1,2 +1,4 @@
 import StructuredInfoPage from "@/components/structured-info-page"
+import { pageMeta } from "@/lib/seo"
+export const metadata = pageMeta({ title: "Medarbejdertrivsel", description: "Hvordan Success Cleaning arbejder med trivsel, oplæring og gode arbejdsforhold for medarbejderne.", path: "/miljo-og-ansvar/medarbejdertrivsel" })
 export default function WellbeingPage(){return <StructuredInfoPage eyebrow="Miljø og ansvar / Medarbejdertrivsel" title="Trivsel er en del af kvaliteten." intro="Når medarbejdere har tydelige rammer og mulighed for dialog, bliver det lettere at levere stabil kvalitet." cards={[{title:"Tydelige opgaver",text:"Det skal være klart, hvad der forventes, og hvornår opgaven er løst."},{title:"Dialog",text:"Vi opfordrer til at sige til, hvis noget er uklart eller skal justeres."},{title:"Respekt",text:"Vi møder hinanden ordentligt og tager arbejdsmiljøet alvorligt."}]}/>} 

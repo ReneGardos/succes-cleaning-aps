@@ -1,3 +1,5 @@
 import Link from "next/link"
 import PricingCalculator from "@/components/pricing-calculator"
+import { pageMeta } from "@/lib/seo"
+export const metadata = pageMeta({ title: "Prisberegner – hvad koster erhvervsrengøring?", description: "Beregn en vejledende månedspris på erhvervsrengøring ud fra areal og frekvens. Få derefter et præcist tilbud.", path: "/prisberegner" })
 export default function PriceCalculatorPage() { return <main className="bootstrap-page"><section className="bootstrap-hero"><div className="bootstrap-container"><span className="bootstrap-eyebrow">Prisberegner / Midtjylland</span><h1>Beregn en vejledende månedspris.</h1><p>Vælg de vigtigste parametre, og se et estimat. Vi følger altid op med en konkret vurdering, før noget aftales.</p></div></section><section className="bootstrap-container bootstrap-section"><PricingCalculator /><div className="pricing-trust"><strong>Prisen inkluderer</strong><span>Planlægning og koordinering</span><span>Fast kontaktperson</span><span>Løbende kvalitetsopfølgning</span></div><Link className="bootstrap-btn bootstrap-btn-outline" href="/services">Se alle services</Link></section></main> }

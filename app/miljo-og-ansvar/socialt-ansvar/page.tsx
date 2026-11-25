@@ -1,2 +1,4 @@
 import StructuredInfoPage from "@/components/structured-info-page"
+import { pageMeta } from "@/lib/seo"
+export const metadata = pageMeta({ title: "Socialt ansvar", description: "Socialt ansvar hos Success Cleaning: ordentlige ansættelsesforhold, inklusion og lokal forankring.", path: "/miljo-og-ansvar/socialt-ansvar" })
 export default function SocialResponsibilityPage(){return <StructuredInfoPage eyebrow="Miljø og ansvar / Socialt ansvar" title="Ansvar handler også om mennesker." intro="Vi vil drive en virksomhed, hvor samarbejde, respekt og tydelige forventninger er en naturlig del af hverdagen." cards={[{title:"Ordentlig dialog",text:"Vi kommunikerer tydeligt og respektfuldt med kunder og medarbejdere."},{title:"Lokalt nærvær",text:"Som lokal virksomhed er det vigtigt for os at være tilgængelige og ansvarlige i vores område."},{title:"Realistiske løfter",text:"Vi deler kun resultater og mål, når vi kan stå inde for dem."}]}/>} 

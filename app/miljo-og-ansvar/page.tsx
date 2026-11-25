@@ -1,2 +1,4 @@
 import StructuredInfoPage from "@/components/structured-info-page"
+import { pageMeta } from "@/lib/seo"
+export const metadata = pageMeta({ title: "Miljø og ansvar", description: "Ansvarlig rengøring i praksis: miljøpolitik, socialt ansvar og medarbejdertrivsel hos Success Cleaning.", path: "/miljo-og-ansvar" })
 export default function ResponsibilityPage(){return <StructuredInfoPage eyebrow="Miljø og ansvar" title="Ansvarlig rengøring i praksis." intro="Vi vil bruge rengøringsmetoder, produkter og arbejdsgange med omtanke — uden at love mere, end vi kan dokumentere." cards={[{title:"Produktvalg",text:"Vi vurderer produkter ud fra opgaven, sikkerhed, overflader og forbrug."},{title:"Ressourcer",text:"God planlægning og korrekt dosering kan begrænse unødigt forbrug."},{title:"Medarbejdere",text:"Trivsel, respekt og tydelige rammer er en del af en ansvarlig drift."}]}/>} 

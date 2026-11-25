@@ -1,2 +1,14 @@
 import type { MetadataRoute } from "next"
-export default function robots(): MetadataRoute.Robots { return { rules: { userAgent: "*", allow: "/" }, sitemap: "https://www.successcleaningaps.dk/sitemap.xml" } }
+import { siteUrl } from "@/lib/local-seo"
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/api/", "/admin", "/dashboard", "/auth/", "/medarbejder", "/kunde"],
+    },
+    sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
+  }
+}

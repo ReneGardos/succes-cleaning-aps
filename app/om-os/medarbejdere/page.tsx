@@ -1,13 +1,11 @@
+import { pageMeta } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, BriefcaseBusiness, Users } from "lucide-react"
 import { createClient } from "@/lib/supabase/server"
 import { Button } from "@/components/ui/button"
 
-export const metadata = {
-  title: "Medarbejdere | Success Cleaning",
-  description: "Mød menneskene bag Success Cleaning og vores professionelle service.",
-}
+export const metadata = pageMeta({ title: "Medarbejdere", description: "Mød menneskene bag Success Cleaning – erfarne rengøringsmedarbejdere med faste kunder, oplæring og ordentlige forhold.", path: "/om-os/medarbejdere" })
 
 export default async function EmployeesPage() {
   const supabase = await createClient()

@@ -24,11 +24,9 @@ export const metadata: Metadata = {
     template: '%s',
   },
   description: 'Erhvervsrengøring i Midtjylland: Silkeborg, Herning, Ikast, Holstebro og Aarhus. Kontorrengøring, industrirengøring og ejendomsservice med fast kontaktperson. Gratis tilbud – ring +45 50 90 79 07.',
-  alternates: { canonical: '/' },
-  keywords: ['erhvervsrengøring Midtjylland', 'erhvervsrengøring Silkeborg', 'erhvervsrengøring Herning', 'erhvervsrengøring Ikast', 'erhvervsrengøring Holstebro', 'rengøring Silkeborg', 'erhvervsrengøring Aarhus', 'rengøring Herning', 'kontorrengøring', 'industrirengøring', 'butiksrengøring', 'ejendomsservice', 'professionel rengøring', 'rengøringsfirma'],
-  openGraph: { siteName: 'Success Cleaning', locale: 'da_DK', type: 'website', url: '/', title: 'Erhvervsrengøring i Midtjylland – Success Cleaning', description: 'Professionel erhvervsrengøring i Silkeborg, Herning, Ikast, Holstebro og hele Midtjylland.', images: [{ url: '/images/hero-team-blue.png', width: 1200, height: 630, alt: 'Success Cleaning – erhvervsrengøring i Midtjylland' }] },
+  openGraph: { siteName: 'Success Cleaning', locale: 'da_DK', type: 'website', title: 'Erhvervsrengøring i Midtjylland – Success Cleaning', description: 'Professionel erhvervsrengøring i Silkeborg, Herning, Ikast, Holstebro og hele Midtjylland.', images: [{ url: '/images/hero-team-blue.png', width: 1200, height: 630, alt: 'Success Cleaning – erhvervsrengøring i Midtjylland' }] },
   robots: { index: true, follow: true },
-  generator: 'v0.app',
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -44,7 +42,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
   themeColor: '#ffffff',
 }
 

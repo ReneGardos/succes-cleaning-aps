@@ -1,6 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import type { Metadata } from "next"
+import { pageMeta } from "@/lib/seo"
 
 const logistics = {
   title: "Lager og logistik",
@@ -52,6 +54,19 @@ const branches = {
 
 export function generateStaticParams() {
   return Object.keys(branches).map((slug) => ({ slug }))
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const branch = branches[slug as keyof typeof branches]
+  if (!branch) return {}
+  const canonicalSlug = slug === "lager" ? "lager-logistik" : slug
+  return pageMeta({
+    title: `Rengøring til ${branch.title.toLowerCase()} i Midtjylland`,
+    description: `${branch.text} Success Cleaning – erhvervsrengøring i Silkeborg, Aarhus, Herning og hele Midtjylland.`,
+    path: `/brancher/${canonicalSlug}`,
+    image: branch.image,
+  })
 }
 
 export default async function BranchDetail({ params }: { params: Promise<{ slug: string }> }) {
