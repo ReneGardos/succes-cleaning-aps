@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { z } from "zod"
 import { requireRoleAction } from "@/lib/auth-guard"
-import { sendAdminEmail } from "@/lib/backend/mail"
+import { senderFor, sendAdminEmail } from "@/lib/backend/mail"
 import { createAdminClient } from "@/lib/supabase/admin"
 
 const mailSchema = z.object({
@@ -16,7 +16,7 @@ const mailSchema = z.object({
 })
 
 export async function sendMail(formData: FormData) {
-  const { user, fullName } = await requireRoleAction(["admin"])
+  const { user } = await requireRoleAction(["admin"])
   const parsed = mailSchema.safeParse(Object.fromEntries(formData))
   const returnTo = (formData.get("returnTo") as string) || "/dashboard/admin/mail"
   if (!parsed.success) redirect(`${returnTo}?fejl=${encodeURIComponent(parsed.error.issues[0]?.message ?? "Tjek felterne")}`)
@@ -28,7 +28,7 @@ export async function sendMail(formData: FormData) {
       text: parsed.data.text,
       contactRequestId: parsed.data.contactRequestId || null,
       sentBy: user.id,
-      senderName: fullName,
+      sender: await senderFor(user.id, user.email ?? null),
     })
   } catch (error) {
     redirect(`${returnTo}?fejl=${encodeURIComponent(error instanceof Error ? error.message : "Mailen blev ikke sendt")}`)
@@ -46,4 +46,12 @@ export async function setRequestStatus(formData: FormData) {
   if (!id || !(statuses as readonly string[]).includes(status)) return
   await createAdminClient().from("contact_requests").update({ status }).eq("id", id)
   revalidatePath("/dashboard/admin", "layout")
+}
+
+export async function saveSignature(formData: FormData) {
+  const { user } = await requireRoleAction(["admin", "employee"])
+  const value = (key: string) => String(formData.get(key) ?? "").trim().slice(0, 120) || null
+  await createAdminClient().from("profiles").update({ full_name: value("full_name"), job_title: value("job_title"), phone: value("phone"), updated_at: new Date().toISOString() }).eq("id", user.id)
+  revalidatePath("/dashboard/admin/mail")
+  redirect("/dashboard/admin/mail?signatur=1")
 }
