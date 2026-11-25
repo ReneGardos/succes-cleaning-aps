@@ -4,6 +4,7 @@ import { ArrowLeft, Copy, ExternalLink, Plus, Save, Send, Trash2 } from "lucide-
 import { requireRolePage } from "@/lib/auth-guard"
 import { kr, loadQuote, statusLabels, totals } from "@/lib/backend/quotes"
 import QuoteDocument from "@/components/quote-document"
+import BannerSelect from "@/components/banner-select"
 import { deleteQuote, duplicateQuote, saveQuote, sendQuote, setQuoteStatus } from "../actions"
 
 export const dynamic = "force-dynamic"
@@ -94,6 +95,7 @@ export default async function QuoteEditor({ params, searchParams }: { params: Pr
 
             <h2>Send til kunden</h2>
             <label>Besked i mailen (valgfri – ellers bruges en standardtekst)<textarea name="message" rows={4} placeholder={`Hej ${(quote.recipient_name ?? "").split(" ")[0]}\n\nTak for en god dialog. Hermed vores tilbud…`} /></label>
+            <BannerSelect />
             <div className="admin-form-actions">
               <button type="submit" formAction={sendQuote} className="admin-primary"><Send className="size-4" /> {quote.sent_at ? "Send igen" : "Gem og send tilbud"}</button>
             </div>

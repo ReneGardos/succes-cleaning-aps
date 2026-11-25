@@ -4,6 +4,7 @@ import { requireRolePage } from "@/lib/auth-guard"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { inboundConfigured, mailConfigured, senderFor, signatureHtml } from "@/lib/backend/mail"
 import { saveSignature, sendMail } from "./actions"
+import BannerSelect from "@/components/banner-select"
 
 export const dynamic = "force-dynamic"
 
@@ -65,6 +66,7 @@ export default async function MailInbox({ searchParams }: { searchParams: Promis
             <label>Til<input name="to" type="email" required placeholder="kunde@firma.dk" /></label>
             <label>Emne<input name="subject" required /></label>
             <label>Besked<textarea name="text" rows={8} required /></label>
+            <BannerSelect />
             <div className="admin-form-actions"><button type="submit" className="admin-primary"><Mail className="size-4" /> Send</button><Link href="/dashboard/admin/mail">Annullér</Link></div>
           </form>
         )}
@@ -113,7 +115,7 @@ export default async function MailInbox({ searchParams }: { searchParams: Promis
             <label>Direkte telefon<input name="phone" type="tel" defaultValue={me.phone ?? ""} placeholder="+45 50 90 79 07" /></label>
             <div className="admin-form-actions"><button type="submit" className="admin-primary">Gem signatur</button></div>
           </form>
-          <p className="admin-form-hint">Sådan ser den ud i dine mails:</p>
+          <p className="admin-form-hint">Sådan ser den ud i dine mails. Logo, slogan, bannere og firmaoplysninger styres under <a href="/dashboard/admin/indstillinger">Indstillinger</a>.</p>
           <div className="admin-signature-preview" dangerouslySetInnerHTML={{ __html: signatureHtml(me) }} />
         </details>
       </div>

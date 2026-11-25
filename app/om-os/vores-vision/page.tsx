@@ -1,4 +1,4 @@
 import StructuredInfoPage from "@/components/structured-info-page"
 import { pageMeta } from "@/lib/seo"
-export const metadata = pageMeta({ title: "Vores vision", description: "Vi vil gøre professionel rengøring enkelt for virksomheder i Midtjylland.", path: "/om-os/vores-vision" })
+export const metadata = pageMeta({ title: "Vores vision for erhvervsrengøring", description: "Vi vil gøre professionel erhvervsrengøring enkel for virksomheder i Midtjylland – med faste teams, tydelige aftaler og kvalitet, der bliver fulgt op.", path: "/om-os/vores-vision" })
 export default function VisionPage(){return <StructuredInfoPage eyebrow="Om Success Cleaning / Vores vision" title="Vi vil gøre professionel rengøring enkelt." intro="Vores vision er at være den samarbejdspartner, virksomheder vælger, når de vil have kvalitet, klarhed og en stabil hverdag." cards={[{title:"Rene rammer",text:"Lokalerne skal understøtte menneskene og arbejdet, der foregår i dem."},{title:"Stabil drift",text:"Rengøringen skal passe ind og give ro, ikke skabe ekstra koordinering."},{title:"Langsigtede relationer",text:"Vi bygger på tillid, tydelige aftaler og løbende dialog."}]}/>}

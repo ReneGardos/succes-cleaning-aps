@@ -5,6 +5,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    // Banner uploads in admin (max 2 MB image)
+    serverActions: { bodySizeLimit: "3mb" },
+  },
   turbopack: {
     root: __dirname,
   },

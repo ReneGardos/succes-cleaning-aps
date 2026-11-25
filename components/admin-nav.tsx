@@ -4,7 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
-import { BarChart3, CalendarDays, Clock, ExternalLink, FileSignature, FileText, LayoutDashboard, LogOut, Mail, MapPin, Menu, Users, X } from "lucide-react"
+import { BarChart3, CalendarDays, Clock, ExternalLink, FileSignature, FileText, LayoutDashboard, LogOut, Mail, MapPin, Menu, Settings, Users, X } from "lucide-react"
 
 const groups = [
   { title: "Drift", links: [
@@ -18,9 +18,10 @@ const groups = [
     { href: "/dashboard/admin/tilbud", label: "Tilbud", icon: FileSignature },
     { href: "/dashboard/admin/leads", label: "Leads", icon: FileText },
   ] },
-  { title: "Indsigt og team", links: [
+  { title: "Team og system", links: [
     { href: "/dashboard/admin/statistik", label: "Statistik", icon: BarChart3 },
     { href: "/dashboard/admin/brugere", label: "Medarbejdere", icon: Users },
+    { href: "/dashboard/admin/indstillinger", label: "Indstillinger", icon: Settings },
   ] },
 ]
 

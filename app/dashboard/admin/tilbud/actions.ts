@@ -116,6 +116,7 @@ export async function sendQuote(formData: FormData) {
       contactRequestId: quote.contact_request_id,
       sentBy: user.id,
       sender: await senderFor(user.id, user.email ?? null),
+      bannerId: text(formData, "banner_id") || undefined,
     })
   } catch (error) {
     redirect(`${editor(id)}?fejl=${encodeURIComponent(error instanceof Error ? error.message : "Tilbuddet blev ikke sendt")}`)

@@ -1,4 +1,4 @@
 import StructuredInfoPage from "@/components/structured-info-page"
 import { pageMeta } from "@/lib/seo"
-export const metadata = pageMeta({ title: "Miljøpolitik", description: "Success Cleanings miljøpolitik: produktvalg, dosering, forbrug og realistiske grønne valg i rengøringen.", path: "/miljo-og-ansvar/miljoepolitik" })
+export const metadata = pageMeta({ title: "Miljøpolitik – grøn rengøring", description: "Success Cleanings miljøpolitik: løsninger der giver mening for opgaven, korrekt dosering og mindre spild – miljøhensyn uden grønne overdrivelser.", path: "/miljo-og-ansvar/miljoepolitik" })
 export default function PolicyPage(){return <StructuredInfoPage eyebrow="Miljø og ansvar / Miljøpolitik" title="Miljøhensyn uden grønne overdrivelser." intro="Vi arbejder løbende på at vælge løsninger, der giver mening for opgaven og begrænser spild, hvor det er muligt." cards={[{title:"Metoder",text:"Vi tilpasser metode og frekvens efter lokaler og overflader."},{title:"Forbrug",text:"Vi arbejder med omtanke for vand, kemi, materialer og tid."},{title:"Læring",text:"Vi justerer arbejdsgange, når erfaring og dialog peger på en bedre løsning."}]}/>} 
