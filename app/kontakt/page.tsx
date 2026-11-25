@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { submitContact } from "@/lib/submit-contact"
 
 export default function ContactPage() {
   const [formState, setFormState] = useState({
@@ -13,7 +14,7 @@ export default function ContactPage() {
     company: "",
     service: "",
     message: "",
-    website: "",
+    hp_check: "",
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
@@ -26,36 +27,15 @@ export default function ContactPage() {
     setFeedback("")
     setError("")
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-        },
-        body: JSON.stringify(formState),
-      })
-      const result = await response.json()
-
-      if (!response.ok) {
-        throw new Error(result.message ?? "Beskeden kunne ikke sendes.")
-      }
-
-      setFormState({
-        name: "",
-        email: "",
-        phone: "",
-        company: "",
-        service: "",
-        message: "",
-        website: "",
-      })
-      setFeedback(result.message ?? "Tak for din henvendelse. Vi vender tilbage hurtigst muligt.")
+    const result = await submitContact(formState)
+    if (result.ok) {
+      setFormState({ name: "", email: "", phone: "", company: "", service: "", message: "", hp_check: "" })
+      setFeedback(result.message)
       setIsSubmitted(true)
-    } catch (submitError) {
-      setError(submitError instanceof Error ? submitError.message : "Beskeden kunne ikke sendes.")
-    } finally {
-      setIsSubmitting(false)
+    } else {
+      setError(result.message)
     }
+    setIsSubmitting(false)
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -189,10 +169,10 @@ export default function ContactPage() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <input
                       type="text"
-                      name="website"
+                      name="hp_check"
                       tabIndex={-1}
                       autoComplete="off"
-                      value={formState.website}
+                      value={formState.hp_check}
                       onChange={handleChange}
                       className="hidden"
                       aria-hidden="true"

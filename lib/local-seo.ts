@@ -1,4 +1,4 @@
-import { siteContact } from "@/lib/site-data"
+import { activeServices, siteContact } from "@/lib/site-data"
 
 export const siteUrl = "https://www.successcleaningaps.dk"
 
@@ -124,4 +124,17 @@ export const localBusinessSchema = {
     addressCountry: "DK",
   },
   areaServed: cities.map((city) => ({ "@type": "City", name: city.name })),
+  hasMap: "https://www.google.com/maps?q=Tingvejen+14,+8600+Silkeborg",
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:00", closes: "17:00" },
+  ],
+  knowsLanguage: "da",
+  makesOffer: activeServicesForSchema(),
+}
+
+function activeServicesForSchema() {
+  return activeServices.map((service) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: service.title, url: `${siteUrl}/services/${service.slug}` },
+  }))
 }

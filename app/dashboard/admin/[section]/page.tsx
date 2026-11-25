@@ -31,8 +31,8 @@ const jobStatuses = [
 
 const content = {
   kunder: {
-    title: "Kunder",
-    intro: "Brugere og kundeprofiler med kontaktoplysninger.",
+    title: "Brugere",
+    intro: "Kunder, medarbejdere og administratorer med login.",
     table: "profiles",
     fields: [{ key: "full_name", label: "Navn" }, { key: "phone", label: "Telefon" }, { key: "role", label: "Rolle" }, { key: "created_at", label: "Oprettet" }],
   },
@@ -83,7 +83,7 @@ export default async function AdminWorkspace({ params }: { params: Promise<{ sec
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle()
   if (profile?.role?.toLowerCase() !== "admin") redirect("/dashboard")
 
-  const { data: records, count } = await createAdminClient()
+  const { data: records, count, error: loadError } = await createAdminClient()
     .from(page.table)
     .select("*", { count: "exact" })
     .order("created_at", { ascending: false })
@@ -97,13 +97,16 @@ export default async function AdminWorkspace({ params }: { params: Promise<{ sec
         <p className="admin-eyebrow">Administration / {page.title}</p>
         <div className="admin-workspace-heading"><div><h1>{page.title}</h1><p>{page.intro}</p></div></div>
         <div className="admin-record-summary"><strong>{count ?? rows.length}</strong><span>registrerede poster</span></div>
-        {rows.length ? (
+        {loadError ? (
+          <div className="admin-empty-state" role="alert"><strong>!</strong><span>Kunne ikke hente data</span><p>Databasen svarede: {loadError.message}. Se Systemstatus på oversigten.</p></div>
+        ) : rows.length ? (
           <AdminRecordTable
             records={rows}
             fields={[...page.fields]}
             statusTable={"statusTable" in page ? page.statusTable : undefined}
             statusOptions={"statusOptions" in page ? [...page.statusOptions] : undefined}
             deleteTable={"deleteTable" in page ? page.deleteTable : undefined}
+            exportName={section}
           />
         ) : (
           <div className="admin-empty-state"><strong>0</strong><span>registrerede poster</span><p>Der er endnu ingen poster i denne del af administrationen.</p></div>

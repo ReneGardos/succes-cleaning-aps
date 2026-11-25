@@ -17,17 +17,21 @@ export async function POST(request: NextRequest) {
   try {
     const clientKey = getClientKey(request)
 
-    if (isRateLimited(clientKey)) {
+    if (isRateLimited(clientKey, 10, 15 * 60 * 1000)) {
       return NextResponse.json(
         { message: "For mange beskeder på kort tid. Prøv igen senere." },
         { status: 429 },
       )
     }
 
-    const payload = await request.json()
+    const payload = await request.json().catch(() => null)
+    if (!payload || typeof payload !== "object") {
+      return NextResponse.json({ message: "Ugyldig forespørgsel. Genindlæs siden og prøv igen." }, { status: 400 })
+    }
     const submission = contactSubmissionSchema.parse(payload)
 
-    if (submission.website) {
+    // Only the new honeypot counts as spam: the old "website" field gets autofilled by browsers.
+    if (submission.hp_check) {
       return NextResponse.json({ message: "Tak for din henvendelse." }, { status: 202 })
     }
 
@@ -54,10 +58,12 @@ export async function POST(request: NextRequest) {
     )
   } catch (error) {
     if (error instanceof ZodError) {
+      const fieldErrors = error.flatten().fieldErrors
+      const firstError = Object.values(fieldErrors).flat().find(Boolean)
       return NextResponse.json(
         {
-          message: "Tjek felterne og prøv igen.",
-          errors: error.flatten().fieldErrors,
+          message: firstError ?? "Tjek felterne og prøv igen.",
+          errors: fieldErrors,
         },
         { status: 400 },
       )
