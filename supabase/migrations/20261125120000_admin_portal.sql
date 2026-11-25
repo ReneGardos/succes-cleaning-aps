@@ -70,13 +70,10 @@ alter table public.job_assignments enable row level security;
 alter table if exists public.leads add column if not exists status text not null default 'new';
 alter table if exists public.leads add column if not exists updated_at timestamptz not null default now();
 
--- Employees may read their own assignments and the jobs they are assigned to.
-do $$ begin
-  if not exists (select 1 from pg_policies where tablename = 'job_assignments' and policyname = 'employees read own assignments') then
-    create policy "employees read own assignments" on public.job_assignments for select to authenticated using (employee_id = auth.uid());
-  end if;
-  if not exists (select 1 from pg_policies where tablename = 'jobs' and policyname = 'employees read assigned jobs') then
-    create policy "employees read assigned jobs" on public.jobs for select to authenticated
-      using (exists (select 1 from public.job_assignments a where a.job_id = jobs.id and a.employee_id = auth.uid()));
-  end if;
-end $$;
+-- Employee read policies (employee_jobs, employee_assignments) already exist in the project.
+
+-- Users created before the profile trigger existed get a profile (default role: customer).
+insert into public.profiles (id, full_name)
+select u.id, coalesce(u.raw_user_meta_data ->> 'full_name', '')
+from auth.users u
+where not exists (select 1 from public.profiles p where p.id = u.id);
