@@ -1,6 +1,9 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
-import { ArrowUpRight, BarChart3, BriefcaseBusiness, CircleCheck, CircleAlert, FileText, LayoutDashboard, Mail, MessageSquare, Phone, Users } from "lucide-react"
+import { ArrowUpRight, BarChart3, BriefcaseBusiness, CalendarDays, CircleCheck, CircleAlert, Clock, FileText, LayoutDashboard, Mail, MapPin, MessageSquare, Phone, Users } from "lucide-react"
+import { loadShifts, shiftName } from "@/lib/backend/shifts"
+import { listStaff } from "@/lib/backend/staff"
+import { addDays, formatTime, todayLocal } from "@/lib/time"
 import { inboundConfigured } from "@/lib/backend/mail"
 import { copenhagenToIso } from "@/lib/time"
 import { createClient } from "@/lib/supabase/server"
@@ -9,13 +12,14 @@ import { createAdminClient } from "@/lib/supabase/admin"
 export const dynamic = "force-dynamic"
 
 const sections = [
+  { label: "Vagtplan", description: "Ugekalender: opret vagter, tildel medarbejdere, slå ledige vagter op", href: "/dashboard/admin/vagtplan", icon: CalendarDays },
+  { label: "Tilbud", description: "Lav professionelle tilbud, send dem og se når kunden accepterer", href: "/dashboard/admin/tilbud", icon: FileText },
   { label: "Mail", description: "Indbakke: læs henvendelser, svar kunder og send mails", href: "/dashboard/admin/mail", icon: Mail },
-  { label: "Opgaver", description: "Opret opgaver og tildel dem til medarbejdere", href: "/dashboard/admin/opgaver", icon: BriefcaseBusiness },
+  { label: "Timer", description: "Tjek ind/ud, timer pr. medarbejder og eksport til løn", href: "/dashboard/admin/timer", icon: Clock },
+  { label: "Steder", description: "Kunder og adresser med nøglekoder og GPS-position", href: "/dashboard/admin/steder", icon: MapPin },
+  { label: "Medarbejdere", description: "Invitér medarbejdere og styr roller", href: "/dashboard/admin/brugere", icon: Users },
   { label: "Statistik", description: "Besøgende, populære sider og hvor de kommer fra", href: "/dashboard/admin/statistik", icon: BarChart3 },
-  { label: "Brugere", description: "Invitér medarbejdere og styr roller", href: "/dashboard/admin/brugere", icon: Users },
   { label: "Leads", description: "Følg potentielle kunder fra kontakt til aftale", href: "/dashboard/admin/leads", icon: FileText },
-  { label: "Tilbud", description: "Følg op på priser og aftaler", href: "/dashboard/admin/tilbud", icon: FileText },
-  { label: "Hjemmesiden", description: "Se den offentlige hjemmeside", href: "/", icon: LayoutDashboard },
 ]
 
 type Db = ReturnType<typeof createAdminClient>
@@ -56,13 +60,20 @@ export default async function AdminDashboard() {
   const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
   const { count: newThisWeek } = await db.from("contact_requests").select("*", { count: "exact", head: true }).gte("created_at", weekAgo)
 
+  const today = todayLocal()
+  const [{ shifts: todayShifts }, { staff }] = await Promise.all([loadShifts(copenhagenToIso(today, "00:00")!, copenhagenToIso(addDays(today, 1), "00:00")!), listStaff()])
+  const staffNames = new Map(staff.map((p) => [p.id, p.name.split(" ")[0]]))
+  const { data: openEntries } = await db.from("time_entries").select("job_id, employee_id, check_in_at").is("check_out_at", null)
+  const inNow = new Set((openEntries ?? []).map((e) => `${e.job_id}|${e.employee_id}`))
+  const { count: openQuotes } = await db.from("quotes").select("*", { count: "exact", head: true }).eq("status", "sent")
+
   const metrics = [
     { label: "Nye henvendelser (7 dage)", value: newThisWeek ?? 0, icon: MessageSquare },
     { label: "Ulæste svar fra kunder", value: unreadMails ?? 0, icon: Mail },
     { label: "Sidevisninger i dag", value: viewsToday ?? 0, icon: BarChart3 },
-    { label: "Leads", value: leads.count, icon: FileText },
-    { label: "Tilbud", value: quotes.count, icon: FileText },
-    { label: "Opgaver", value: jobs.count, icon: BriefcaseBusiness },
+    { label: "Vagter i dag", value: todayShifts.length, icon: CalendarDays },
+    { label: "Tjekket ind nu", value: openEntries?.length ?? 0, icon: Clock },
+    { label: "Tilbud afventer svar", value: openQuotes ?? 0, icon: FileText },
   ]
 
   const emailReady = Boolean(process.env.RESEND_API_KEY && process.env.RESEND_EMAIL_DOMAIN)
@@ -94,6 +105,24 @@ export default async function AdminDashboard() {
         {metrics.map(({ label, value, icon: Icon }) => (
           <article className="admin-metric" key={label}><Icon className="size-5" /><strong>{value}</strong><span>{label}</span></article>
         ))}
+      </section>
+
+      <section className="admin-inbox">
+        <div className="admin-section-heading">
+          <div><p className="admin-eyebrow">I dag</p><h2>Dagens vagter</h2></div>
+          <Link href="/dashboard/admin/vagtplan" className="admin-view-site">Åbn vagtplan</Link>
+        </div>
+        {todayShifts.length ? (
+          <div className="admin-request-list">
+            {todayShifts.map((s) => (
+              <Link href={`/dashboard/admin/vagtplan?vagt=${s.id}`} className="admin-request" key={s.id}>
+                <div><strong>{s.scheduled_start ? formatTime(s.scheduled_start) : ""}{s.scheduled_end ? `–${formatTime(s.scheduled_end)}` : ""}</strong><small>{shiftName(s)}</small></div>
+                <p>{s.employeeIds.length ? s.employeeIds.map((id) => `${staffNames.get(id) ?? "?"}${inNow.has(`${s.id}|${id}`) ? " ✓ inde" : ""}`).join(", ") : s.is_open ? "Ledig – ikke taget endnu" : "Ingen tildelt"}</p>
+                <span className={`admin-badge status-${s.status}`}>{s.status === "completed" ? "Udført" : s.status === "in_progress" ? "I gang" : s.status === "cancelled" ? "Aflyst" : "Planlagt"}</span>
+              </Link>
+            ))}
+          </div>
+        ) : <div className="admin-empty-state admin-empty-state-compact"><strong>0</strong><span>vagter i dag</span><p><Link href="/dashboard/admin/vagtplan?ny=1">Opret en vagt</Link></p></div>}
       </section>
 
       <section className="admin-inbox">

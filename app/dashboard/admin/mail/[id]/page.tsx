@@ -4,6 +4,7 @@ import { ArrowLeft, Mail, Phone, Send } from "lucide-react"
 import { requireRolePage } from "@/lib/auth-guard"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { sendMail, setRequestStatus } from "../actions"
+import { createQuote } from "../../tilbud/actions"
 
 export const dynamic = "force-dynamic"
 
@@ -42,6 +43,7 @@ export default async function MailThread({ params, searchParams }: { params: Pro
           </div>
           <div className="flex flex-wrap gap-2">
             {request.phone && <a className="admin-view-site" href={`tel:${String(request.phone).replace(/\s+/g, "")}`}><Phone className="size-4" /> Ring op</a>}
+            <form action={createQuote}><input type="hidden" name="contactRequestId" value={id} /><button type="submit" className="admin-view-site">Lav tilbud</button></form>
             <form action={setRequestStatus}>
               <input type="hidden" name="id" value={id} />
               <input type="hidden" name="status" value={request.status === "closed" ? "new" : "closed"} />

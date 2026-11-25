@@ -1,94 +1,138 @@
 import Link from "next/link"
-import { CheckCircle2, Clock, MapPin, Play } from "lucide-react"
+import { Clock, KeyRound, MapPin, Phone } from "lucide-react"
 import { requireRolePage } from "@/lib/auth-guard"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { privateMeta } from "@/lib/seo"
-import { copenhagenToIso, dayKey, formatDay, formatTime } from "@/lib/time"
-import { updateMyJob } from "./actions"
+import { loadShifts, shiftAddress, shiftName, type Shift } from "@/lib/backend/shifts"
+import { entryDurationMs, entryPlace, loadTimeEntries } from "@/lib/backend/time-entries"
+import { mapsLink } from "@/lib/geo"
+import { addDays, copenhagenToIso, dayKey, formatDay, formatDuration, formatTime, mondayOf, todayLocal } from "@/lib/time"
+import { CheckInButton, CheckOutForm, ClaimButton } from "@/components/employee-shift-actions"
 
 export const metadata = privateMeta
 export const dynamic = "force-dynamic"
 
-type Job = { id: string; title: string | null; customer_name: string | null; address: string | null; scheduled_start: string | null; scheduled_end: string | null; notes: string | null; status: string | null; employee_note: string | null }
-
 const statusLabels: Record<string, string> = { scheduled: "Planlagt", in_progress: "I gang", completed: "Udført", cancelled: "Aflyst" }
+const tabs = [["vagter", "Mine vagter"], ["ledige", "Ledige vagter"], ["timer", "Mine timer"]] as const
+
+function ShiftInfo({ shift }: { shift: Shift }) {
+  const address = shiftAddress(shift)
+  return (
+    <>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h3 className="text-lg font-semibold">{shiftName(shift)}</h3>
+          {shift.location?.name && shift.title && <p className="text-sm text-muted-foreground">{shift.location.name}</p>}
+        </div>
+        <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium">{statusLabels[shift.status] ?? shift.status}</span>
+      </div>
+      {shift.scheduled_start && <p className="flex items-center gap-2 text-sm"><Clock className="size-4" aria-hidden="true" /> {formatTime(shift.scheduled_start)}{shift.scheduled_end ? `–${formatTime(shift.scheduled_end)}` : ""}</p>}
+      {address && <a className="flex items-center gap-2 text-sm font-medium text-primary underline" href={mapsLink(address)} target="_blank" rel="noreferrer"><MapPin className="size-4" aria-hidden="true" /> {address}</a>}
+      {shift.location?.access_notes && <p className="flex items-start gap-2 whitespace-pre-wrap rounded-lg bg-secondary/60 p-3 text-sm"><KeyRound className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> {shift.location.access_notes}</p>}
+      {shift.location?.contact_phone && <a className="flex items-center gap-2 text-sm" href={`tel:${shift.location.contact_phone.replace(/\s+/g, "")}`}><Phone className="size-4" aria-hidden="true" /> {shift.location.contact_name ?? "Kontakt"}: {shift.location.contact_phone}</a>}
+      {shift.notes && <p className="whitespace-pre-wrap rounded-lg border border-border p-3 text-sm">{shift.notes}</p>}
+    </>
+  )
+}
 
 export default async function EmployeePage({ searchParams }: { searchParams: Promise<{ vis?: string }> }) {
   const { user, fullName } = await requireRolePage(["employee", "admin"], "/medarbejder")
-  const { vis = "kommende" } = await searchParams
+  const { vis = "vagter" } = await searchParams
   const db = createAdminClient()
+  const today = todayLocal()
+  const now = copenhagenToIso(today, "00:00")!
+  const in60 = copenhagenToIso(addDays(today, 60), "00:00")!
 
-  const { data: assignments, error } = await db.from("job_assignments").select("job_id").eq("employee_id", user.id)
-  const ids = (assignments ?? []).map((a) => String(a.job_id))
-  const todayKey = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" })
-  const startOfToday = copenhagenToIso(todayKey, "00:00") ?? new Date().toISOString()
+  const { data: openEntry } = await db.from("time_entries").select("id, job_id, check_in_at").eq("employee_id", user.id).is("check_out_at", null).maybeSingle()
+  const { data: assignments } = await db.from("job_assignments").select("job_id").eq("employee_id", user.id)
+  const myIds = (assignments ?? []).map((a) => String(a.job_id))
 
-  let jobs: Job[] = []
-  if (ids.length) {
-    let query = db.from("jobs").select("*").in("id", ids).neq("status", "cancelled")
-    query = vis === "udfoert" ? query.lt("scheduled_start", startOfToday).order("scheduled_start", { ascending: false }).limit(50) : query.gte("scheduled_start", startOfToday).order("scheduled_start", { ascending: true }).limit(100)
-    const { data } = await query
-    jobs = (data ?? []) as Job[]
-  }
-  const groups = new Map<string, Job[]>()
-  for (const job of jobs) {
-    const key = job.scheduled_start ? dayKey(job.scheduled_start) : "uden-dato"
-    groups.set(key, [...(groups.get(key) ?? []), job])
-  }
-  const todayCount = groups.get(todayKey)?.length ?? 0
+  const mine = vis === "vagter" ? (await loadShifts(now, in60, { onlyIds: myIds })).shifts.filter((s) => s.status !== "cancelled") : []
+  const open = vis === "ledige" ? (await loadShifts(new Date().toISOString(), in60, { onlyOpen: true })).shifts.filter((s) => !s.employeeIds.includes(user.id) && s.employeeIds.length < s.max_staff) : []
+  const monthStart = `${today.slice(0, 7)}-01`
+  const weekStart = mondayOf(today)
+  const hours = vis === "timer" ? (await loadTimeEntries(copenhagenToIso(addDays(monthStart, -31), "00:00")!, copenhagenToIso(addDays(today, 1), "00:00")!, user.id)).entries : []
+  const weekMs = hours.filter((e) => dayKey(e.check_in_at) >= weekStart).reduce((s, e) => s + entryDurationMs(e), 0)
+  const monthMs = hours.filter((e) => dayKey(e.check_in_at) >= monthStart).reduce((s, e) => s + entryDurationMs(e), 0)
+
+  const groups = new Map<string, Shift[]>()
+  for (const s of mine) if (s.scheduled_start) groups.set(dayKey(s.scheduled_start), [...(groups.get(dayKey(s.scheduled_start)) ?? []), s])
+  const openGroups = new Map<string, Shift[]>()
+  for (const s of open) if (s.scheduled_start) openGroups.set(dayKey(s.scheduled_start), [...(openGroups.get(dayKey(s.scheduled_start)) ?? []), s])
+  const todayCount = groups.get(today)?.length ?? 0
+  const dayTitle = (day: string, s: Shift) => (day === today ? "I dag" : day === addDays(today, 1) ? "I morgen" : formatDay(s.scheduled_start!))
 
   return (
-    <main className="min-h-screen bg-secondary/30 px-4 pb-16 pt-28">
-      <div className="mx-auto flex max-w-3xl flex-col gap-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <main className="min-h-screen bg-secondary/30 px-4 pb-16 pt-24">
+      <div className="mx-auto flex max-w-2xl flex-col gap-5">
+        <div className="flex items-end justify-between gap-3">
           <div>
             <p className="text-sm font-medium text-primary">Medarbejderportal</p>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight">Hej {(fullName || user.email || "").split(" ")[0]}</h1>
-            <p className="mt-2 text-muted-foreground">{todayCount ? `Du har ${todayCount} opgave${todayCount === 1 ? "" : "r"} i dag.` : "Du har ingen opgaver i dag."}</p>
+            <h1 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">Hej {(fullName || user.email || "").split(" ")[0]}</h1>
+            {vis === "vagter" && <p className="mt-1 text-muted-foreground">{todayCount ? `Du har ${todayCount} vagt${todayCount === 1 ? "" : "er"} i dag.` : "Ingen vagter i dag."}</p>}
           </div>
-          <form action="/auth/sign-out" method="post"><button type="submit" className="rounded-md border border-border bg-background px-4 py-2 text-sm">Log ud</button></form>
+          <form action="/auth/sign-out" method="post"><button type="submit" className="rounded-md border border-border bg-background px-3 py-2 text-sm">Log ud</button></form>
         </div>
 
-        <nav className="flex gap-2" aria-label="Filter">
-          {[["kommende", "Kommende"], ["udfoert", "Tidligere"]].map(([value, label]) => (
-            <Link key={value} href={`?vis=${value}`} aria-current={vis === value ? "page" : undefined} className={`rounded-full border px-4 py-2 text-sm ${vis === value ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"}`}>{label}</Link>
+        {openEntry && (
+          <section className="flex flex-col gap-3 rounded-xl border-2 border-primary bg-background p-5" aria-label="Du er tjekket ind">
+            <p className="font-semibold">Du er tjekket ind siden {formatTime(openEntry.check_in_at)} · {formatDuration(Date.now() - new Date(openEntry.check_in_at).getTime())}</p>
+            <CheckOutForm entryId={String(openEntry.id)} />
+          </section>
+        )}
+
+        <nav className="grid grid-cols-3 gap-2" aria-label="Menu">
+          {tabs.map(([value, label]) => (
+            <Link key={value} href={`?vis=${value}`} aria-current={vis === value ? "page" : undefined} className={`rounded-lg border px-2 py-3 text-center text-sm font-medium ${vis === value ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"}`}>{label}</Link>
           ))}
         </nav>
 
-        {error && <p className="rounded-lg border border-destructive/40 bg-background p-4 text-sm text-destructive">Opgaver kan ikke vises endnu. Kontakt kontoret.</p>}
-
-        {jobs.length ? [...groups.entries()].map(([day, dayJobs]) => (
+        {vis === "vagter" && (mine.length ? [...groups.entries()].map(([day, list]) => (
           <section key={day} className="flex flex-col gap-3">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{day === todayKey ? "I dag" : day === "uden-dato" ? "Uden dato" : formatDay(dayJobs[0].scheduled_start!)}</h2>
-            {dayJobs.map((job) => (
-              <article key={job.id} className={`flex flex-col gap-3 rounded-xl border bg-background p-5 ${job.status === "completed" ? "opacity-70" : ""}`}>
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-lg font-semibold">{job.title || "Opgave"}</h3>
-                    {job.customer_name && <p className="text-sm text-muted-foreground">{job.customer_name}</p>}
-                  </div>
-                  <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium">{statusLabels[job.status ?? "scheduled"]}</span>
-                </div>
-                {job.scheduled_start && <p className="flex items-center gap-2 text-sm"><Clock className="size-4" aria-hidden="true" /> {formatTime(job.scheduled_start)}{job.scheduled_end ? `–${formatTime(job.scheduled_end)}` : ""}</p>}
-                {job.address && <a className="flex items-center gap-2 text-sm font-medium text-primary underline" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(job.address)}`} target="_blank" rel="noreferrer"><MapPin className="size-4" aria-hidden="true" /> {job.address}</a>}
-                {job.notes && <p className="whitespace-pre-wrap rounded-lg bg-secondary/60 p-3 text-sm">{job.notes}</p>}
-                {job.status !== "completed" && (
-                  <form action={updateMyJob} className="flex flex-col gap-2">
-                    <input type="hidden" name="id" value={job.id} />
-                    <label className="text-sm">Note til kontoret (valgfri)
-                      <textarea name="note" rows={2} defaultValue={job.employee_note ?? ""} className="mt-1 w-full rounded-md border border-border bg-background p-2 text-sm" />
-                    </label>
-                    <div className="flex flex-wrap gap-2">
-                      {job.status !== "in_progress" && <button type="submit" name="status" value="in_progress" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-4 text-sm font-medium"><Play className="size-4" aria-hidden="true" /> Start opgave</button>}
-                      <button type="submit" name="status" value="completed" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"><CheckCircle2 className="size-4" aria-hidden="true" /> Markér som udført</button>
-                    </div>
-                  </form>
-                )}
-                {job.status === "completed" && job.employee_note && <p className="text-sm text-muted-foreground">Din note: {job.employee_note}</p>}
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{dayTitle(day, list[0])}</h2>
+            {list.map((s) => {
+              const isCurrent = openEntry?.job_id === s.id
+              const canCheckIn = !openEntry && s.status !== "completed" && day <= addDays(today, 0) && day >= addDays(today, -1)
+              return (
+                <article key={s.id} className={`flex flex-col gap-3 rounded-xl border bg-background p-5 ${isCurrent ? "border-primary" : ""} ${s.status === "completed" ? "opacity-70" : ""}`}>
+                  <ShiftInfo shift={s} />
+                  {canCheckIn && <CheckInButton jobId={s.id} />}
+                </article>
+              )
+            })}
+          </section>
+        )) : <div className="rounded-xl border bg-background p-8 text-center text-muted-foreground">Du har ingen vagter de næste 60 dage. <Link className="text-primary underline" href="?vis=ledige">Se ledige vagter</Link>.</div>)}
+
+        {vis === "ledige" && (open.length ? [...openGroups.entries()].map(([day, list]) => (
+          <section key={day} className="flex flex-col gap-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{dayTitle(day, list[0])}</h2>
+            {list.map((s) => (
+              <article key={s.id} className="flex flex-col gap-3 rounded-xl border bg-background p-5">
+                <ShiftInfo shift={s} />
+                <p className="text-sm text-muted-foreground">{s.max_staff - s.employeeIds.length} ledig{s.max_staff - s.employeeIds.length === 1 ? "" : "e"} plads{s.max_staff - s.employeeIds.length === 1 ? "" : "er"}</p>
+                <ClaimButton jobId={s.id} />
               </article>
             ))}
           </section>
-        )) : !error && <div className="rounded-xl border bg-background p-8 text-center text-muted-foreground">{vis === "udfoert" ? "Ingen tidligere opgaver." : "Du har ingen kommende opgaver. Nye opgaver vises her, når kontoret tildeler dem."}</div>}
+        )) : <div className="rounded-xl border bg-background p-8 text-center text-muted-foreground">Der er ingen ledige vagter lige nu.</div>)}
+
+        {vis === "timer" && (
+          <>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-xl border bg-background p-5"><p className="text-2xl font-semibold">{formatDuration(weekMs)}</p><p className="text-sm text-muted-foreground">Denne uge</p></div>
+              <div className="rounded-xl border bg-background p-5"><p className="text-2xl font-semibold">{formatDuration(monthMs)}</p><p className="text-sm text-muted-foreground">Denne måned</p></div>
+            </div>
+            <section className="flex flex-col gap-2">
+              {hours.map((e) => (
+                <div key={e.id} className="flex items-center justify-between gap-3 rounded-lg border bg-background p-4 text-sm">
+                  <div><p className="font-medium">{entryPlace(e)}</p><p className="text-muted-foreground">{new Date(e.check_in_at).toLocaleDateString("da-DK", { timeZone: "Europe/Copenhagen", weekday: "short", day: "numeric", month: "short" })} · {formatTime(e.check_in_at)}–{e.check_out_at ? formatTime(e.check_out_at) : "nu"}</p></div>
+                  <strong>{formatDuration(entryDurationMs(e))}</strong>
+                </div>
+              ))}
+              {!hours.length && <div className="rounded-xl border bg-background p-8 text-center text-muted-foreground">Ingen registrerede timer endnu.</div>}
+            </section>
+          </>
+        )}
       </div>
     </main>
   )

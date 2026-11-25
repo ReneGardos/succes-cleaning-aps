@@ -2,8 +2,8 @@ import Link from "next/link"
 import { ArrowLeft, Mail, PenLine } from "lucide-react"
 import { requireRolePage } from "@/lib/auth-guard"
 import { createAdminClient } from "@/lib/supabase/admin"
-import { inboundConfigured, mailConfigured } from "@/lib/backend/mail"
-import { sendMail } from "./actions"
+import { inboundConfigured, mailConfigured, senderFor, signatureHtml } from "@/lib/backend/mail"
+import { saveSignature, sendMail } from "./actions"
 
 export const dynamic = "force-dynamic"
 
@@ -16,9 +16,10 @@ const filters = [
 
 type RequestRow = { id: string; name: string; email: string; phone: string | null; message: string | null; created_at: string; status?: string | null }
 
-export default async function MailInbox({ searchParams }: { searchParams: Promise<{ vis?: string; sendt?: string; fejl?: string; ny?: string }> }) {
-  await requireRolePage(["admin"], "/dashboard/admin/mail")
-  const { vis = "aabne", sendt, fejl, ny } = await searchParams
+export default async function MailInbox({ searchParams }: { searchParams: Promise<{ vis?: string; sendt?: string; fejl?: string; ny?: string; signatur?: string }> }) {
+  const { user } = await requireRolePage(["admin"], "/dashboard/admin/mail")
+  const { vis = "aabne", sendt, fejl, ny, signatur } = await searchParams
+  const me = await senderFor(user.id, user.email ?? null)
   const db = createAdminClient()
 
   let query = db.from("contact_requests").select("*").order("created_at", { ascending: false }).limit(200)
@@ -51,6 +52,7 @@ export default async function MailInbox({ searchParams }: { searchParams: Promis
         </div>
 
         {sendt && <p className="admin-notice is-ok" role="status">Mailen er sendt.</p>}
+        {signatur && <p className="admin-notice is-ok" role="status">Din signatur er gemt.</p>}
         {fejl && <p className="admin-notice is-error" role="alert">{fejl}</p>}
         {!mailConfigured() && <p className="admin-notice is-error">Afsendelse af mail er ikke sat op i Vercel (RESEND_API_KEY / RESEND_EMAIL_DOMAIN).</p>}
         {mailConfigured() && !inboundConfigured() && <p className="admin-notice">Kundernes svar går lige nu til info@successcleaningaps.dk. Når modtagelse i Resend er sat op, lander de også her.</p>}
@@ -102,6 +104,18 @@ export default async function MailInbox({ searchParams }: { searchParams: Promis
             )
           }) : <div className="admin-empty-state admin-empty-state-compact"><strong>0</strong><span>henvendelser</span><p>{vis === "aabne" ? "Alt er besvaret." : "Ingen henvendelser endnu."}</p></div>}
         </section>
+
+        <details className="admin-form admin-signature">
+          <summary>Min mailsignatur</summary>
+          <form action={saveSignature} className="admin-form-grid">
+            <label>Navn<input name="full_name" defaultValue={me.name ?? ""} placeholder="René Gardos" /></label>
+            <label>Titel<input name="job_title" defaultValue={me.title ?? ""} placeholder="Indehaver" /></label>
+            <label>Direkte telefon<input name="phone" type="tel" defaultValue={me.phone ?? ""} placeholder="+45 50 90 79 07" /></label>
+            <div className="admin-form-actions"><button type="submit" className="admin-primary">Gem signatur</button></div>
+          </form>
+          <p className="admin-form-hint">Sådan ser den ud i dine mails:</p>
+          <div className="admin-signature-preview" dangerouslySetInnerHTML={{ __html: signatureHtml(me) }} />
+        </details>
       </div>
     </main>
   )
