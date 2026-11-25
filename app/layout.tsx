@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import Header from '@/components/header'
 import { Footer } from '@/components/footer'
 import CookieConsent from '@/components/cookie-consent'
+import PageTracker from '@/components/page-tracker'
 import { localBusinessSchema } from '@/lib/local-seo'
 import './globals.css'
 
@@ -58,6 +59,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <CookieConsent />
+        <PageTracker />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

@@ -1,17 +1,20 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
-import { ArrowUpRight, BriefcaseBusiness, CircleCheck, CircleAlert, FileText, LayoutDashboard, Mail, MessageSquare, Phone, Users } from "lucide-react"
+import { ArrowUpRight, BarChart3, BriefcaseBusiness, CircleCheck, CircleAlert, FileText, LayoutDashboard, Mail, MessageSquare, Phone, Users } from "lucide-react"
+import { inboundConfigured } from "@/lib/backend/mail"
+import { copenhagenToIso } from "@/lib/time"
 import { createClient } from "@/lib/supabase/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 
 export const dynamic = "force-dynamic"
 
 const sections = [
-  { label: "Forespørgsler", description: "Beskeder fra kontakt- og tilbudsformularer", href: "/dashboard/admin/foresporgsler", icon: MessageSquare },
+  { label: "Mail", description: "Indbakke: læs henvendelser, svar kunder og send mails", href: "/dashboard/admin/mail", icon: Mail },
+  { label: "Opgaver", description: "Opret opgaver og tildel dem til medarbejdere", href: "/dashboard/admin/opgaver", icon: BriefcaseBusiness },
+  { label: "Statistik", description: "Besøgende, populære sider og hvor de kommer fra", href: "/dashboard/admin/statistik", icon: BarChart3 },
+  { label: "Brugere", description: "Invitér medarbejdere og styr roller", href: "/dashboard/admin/brugere", icon: Users },
   { label: "Leads", description: "Følg potentielle kunder fra kontakt til aftale", href: "/dashboard/admin/leads", icon: FileText },
   { label: "Tilbud", description: "Følg op på priser og aftaler", href: "/dashboard/admin/tilbud", icon: FileText },
-  { label: "Opgaver", description: "Planlæg og følg rengøringsopgaver", href: "/dashboard/admin/opgaver", icon: BriefcaseBusiness },
-  { label: "Brugere", description: "Kunder og medarbejdere med login", href: "/dashboard/admin/kunder", icon: Users },
   { label: "Hjemmesiden", description: "Se den offentlige hjemmeside", href: "/", icon: LayoutDashboard },
 ]
 
@@ -38,9 +41,12 @@ export default async function AdminDashboard() {
   if (profile?.role?.toLowerCase() !== "admin") redirect("/dashboard")
 
   const db = createAdminClient()
-  const [requests, leads, quotes, jobs, profiles] = await Promise.all(
-    ["contact_requests", "leads", "quotes", "jobs", "profiles"].map((table) => countRows(db, table)),
+  const [requests, leads, quotes, jobs, profiles, mails, views] = await Promise.all(
+    ["contact_requests", "leads", "quotes", "jobs", "profiles", "email_messages", "page_views"].map((table) => countRows(db, table)),
   )
+  const todayStart = copenhagenToIso(new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" }), "00:00") ?? new Date().toISOString()
+  const { count: viewsToday } = await db.from("page_views").select("*", { count: "exact", head: true }).gte("created_at", todayStart)
+  const { count: unreadMails } = await db.from("email_messages").select("*", { count: "exact", head: true }).eq("direction", "inbound").is("read_at", null)
   const { data: recentRequests } = await db
     .from("contact_requests")
     .select("id, name, email, phone, message, created_at")
@@ -52,11 +58,11 @@ export default async function AdminDashboard() {
 
   const metrics = [
     { label: "Nye henvendelser (7 dage)", value: newThisWeek ?? 0, icon: MessageSquare },
-    { label: "Henvendelser i alt", value: requests.count, icon: Mail },
+    { label: "Ulæste svar fra kunder", value: unreadMails ?? 0, icon: Mail },
+    { label: "Sidevisninger i dag", value: viewsToday ?? 0, icon: BarChart3 },
     { label: "Leads", value: leads.count, icon: FileText },
     { label: "Tilbud", value: quotes.count, icon: FileText },
     { label: "Opgaver", value: jobs.count, icon: BriefcaseBusiness },
-    { label: "Brugere", value: profiles.count, icon: Users },
   ]
 
   const emailReady = Boolean(process.env.RESEND_API_KEY && process.env.RESEND_EMAIL_DOMAIN)
@@ -64,7 +70,10 @@ export default async function AdminDashboard() {
     { label: "Kontaktformularen gemmer i databasen", ok: !requests.error, detail: requests.error ? `Tabellen contact_requests: ${requests.error}` : "Tabellen contact_requests svarer" },
     { label: "Leads gemmes", ok: !leads.error, detail: leads.error ? `Tabellen leads: ${leads.error}` : "Tabellen leads svarer" },
     { label: "Email-besked ved ny henvendelse", ok: emailReady, detail: emailReady ? "Resend er sat op – mails sendes til info@successcleaningaps.dk" : "RESEND_API_KEY eller RESEND_EMAIL_DOMAIN mangler i Vercel" },
-    { label: "Tilbud og opgaver", ok: !quotes.error && !jobs.error, detail: quotes.error || jobs.error ? `${quotes.error ?? ""} ${jobs.error ?? ""}`.trim() : "Tabellerne quotes og jobs svarer" },
+    { label: "Opgaver og medarbejdere", ok: !jobs.error, detail: jobs.error ? `Tabellen jobs: ${jobs.error}` : `${jobs.count} opgaver · ${profiles.count} brugere` },
+    { label: "Mailhistorik", ok: !mails.error, detail: mails.error ? "Kør database-opdateringen (tabellen email_messages mangler)" : `${mails.count} mails gemt` },
+    { label: "Kunders svar lander i admin", ok: inboundConfigured(), detail: inboundConfigured() ? "Resend-modtagelse er sat op" : "Sæt RESEND_INBOUND_DOMAIN og RESEND_WEBHOOK_SECRET i Vercel. Indtil da går svar til info@" },
+    { label: "Besøgsstatistik", ok: !views.error, detail: views.error ? "Kør database-opdateringen (tabellen page_views mangler)" : `${views.count} sidevisninger målt i alt` },
   ]
 
   return (
@@ -90,13 +99,13 @@ export default async function AdminDashboard() {
       <section className="admin-inbox">
         <div className="admin-section-heading">
           <div><p className="admin-eyebrow">Seneste henvendelser</p><h2>Kontaktindbakke</h2></div>
-          <Link href="/dashboard/admin/foresporgsler" className="admin-view-site">Se alle</Link>
+          <Link href="/dashboard/admin/mail" className="admin-view-site">Åbn indbakke</Link>
         </div>
         {recentRequests?.length ? (
           <div className="admin-request-list">
             {recentRequests.map((request) => (
               <article className="admin-request" key={request.id}>
-                <div><strong>{request.name}</strong><small>{request.email}</small></div>
+                <div><Link href={`/dashboard/admin/mail/${request.id}`}><strong>{request.name}</strong></Link><small>{request.email}</small></div>
                 <p>{request.message || "Ingen besked"}</p>
                 <div className="admin-request-actions">
                   <time dateTime={request.created_at}>{new Date(request.created_at).toLocaleDateString("da-DK", { timeZone: "Europe/Copenhagen" })}</time>
