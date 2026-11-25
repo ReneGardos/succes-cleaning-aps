@@ -95,10 +95,6 @@ export default async function AdminDashboard() {
           <h1>{greeting()}{profile?.full_name ? `, ${profile.full_name.split(" ")[0]}` : ""}</h1>
           <p>Her får du et samlet overblik over henvendelser, leads, tilbud og opgaver.</p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Link href="/" className="admin-view-site">Se hjemmeside <ArrowUpRight className="size-4" /></Link>
-          <form action="/auth/sign-out" method="post"><button type="submit" className="admin-view-site">Log ud</button></form>
-        </div>
       </header>
 
       <section className="admin-metrics" aria-label="Nøgletal">

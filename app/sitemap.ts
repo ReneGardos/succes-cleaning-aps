@@ -6,6 +6,7 @@ import { cities, siteUrl } from "@/lib/local-seo"
 // /medarbejdere) and noindex pages (/nyheder, private areas) are left out on purpose.
 const staticRoutes: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
+  { path: "/rengoering-midtjylland", priority: 0.9 },
   { path: "/services", priority: 0.9 },
   { path: "/tilbud", priority: 0.9 },
   { path: "/kontakt", priority: 0.9 },

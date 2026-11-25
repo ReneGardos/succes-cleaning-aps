@@ -4,6 +4,7 @@ import { ArrowRight, Mail, MapPin, Phone } from "lucide-react"
 import { siteContact } from "@/lib/site-data"
 
 const serviceLinks = [
+  { label: "Rengøring i Midtjylland", href: "/rengoering-midtjylland" },
   { label: "Erhvervsrengøring", href: "/services/erhvervsrengoering" },
   { label: "Kontorrengøring", href: "/services/kontorrengoering" },
   { label: "Industrirengøring", href: "/services/industrirengoering" },

@@ -78,7 +78,7 @@ export default async function CityPage({ params }: { params: Promise<{ by: strin
         <div className="hx-hero-wash" aria-hidden="true" />
         <div className="hx-wrap hx-hero-inner">
           <nav aria-label="Brødkrumme" className="hx-hero-phone" style={{ marginTop: 0, marginBottom: 20 }}>
-            <Link href="/">Forside</Link><span aria-hidden="true">/</span><Link href="/services/erhvervsrengoering">Erhvervsrengøring</Link><span aria-hidden="true">/</span><span>{city.name}</span>
+            <Link href="/">Forside</Link><span aria-hidden="true">/</span><Link href="/rengoering-midtjylland">Rengøring i Midtjylland</Link><span aria-hidden="true">/</span><span>{city.name}</span>
           </nav>
           <p className="hx-eyebrow hx-eyebrow-light"><MapPin className="size-4" aria-hidden="true" /> {city.name} og omegn</p>
           <h1 className="text-balance">Erhvervsrengøring i {city.name}</h1>

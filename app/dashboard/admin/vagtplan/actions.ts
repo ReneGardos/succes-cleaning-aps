@@ -5,10 +5,17 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { requireRoleAction } from "@/lib/auth-guard"
 import { createAdminClient } from "@/lib/supabase/admin"
-import { addDays, copenhagenToIso, mondayOf } from "@/lib/time"
+import { addDays, copenhagenToIso } from "@/lib/time"
+import { expandDates, MAX_OCCURRENCES, repeatOptions, type RepeatRule } from "@/lib/recurrence"
 
 const text = (formData: FormData, key: string) => String(formData.get(key) ?? "").trim()
 const statuses = ["scheduled", "in_progress", "completed", "cancelled"]
+
+/** Only allow returning to the shift plan itself (no open redirects). */
+function safeBack(formData: FormData) {
+  const back = text(formData, "back")
+  return back.startsWith("/dashboard/admin/vagtplan") && !back.includes("//") ? back : "/dashboard/admin/vagtplan"
+}
 
 function refresh() {
   revalidatePath("/dashboard/admin", "layout")
@@ -17,35 +24,28 @@ function refresh() {
 
 export async function createShifts(formData: FormData) {
   await requireRoleAction(["admin"])
-  const week = text(formData, "uge")
-  const back = `/dashboard/admin/vagtplan${week ? `?uge=${week}` : ""}`
-  const fail = (message: string) => redirect(`${back}${week ? "&" : "?"}fejl=${encodeURIComponent(message)}`)
+  const back = safeBack(formData)
+  const fail = (message: string): never => redirect(`${back}${back.includes("?") ? "&" : "?"}fejl=${encodeURIComponent(message)}`)
 
-  const date = text(formData, "date")
+  const selected = formData.getAll("dates").map(String).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
   const start = text(formData, "start")
   const end = text(formData, "end")
   const locationId = text(formData, "location_id")
   const address = text(formData, "address")
-  if (!date || !start) fail("Vælg dato og starttidspunkt.")
+  if (!selected.length) fail("Vælg mindst én dag i kalenderen.")
+  if (!start) fail("Vælg starttidspunkt.")
   if (!locationId && !address) fail("Vælg et sted eller skriv en adresse.")
 
-  const weekdays = formData.getAll("weekdays").map(Number).filter((n) => n >= 0 && n <= 6)
-  const repeatWeeks = Math.min(52, Math.max(1, Number(text(formData, "weeks")) || 1))
-  const monday = mondayOf(date)
-  const days: string[] = []
-  for (let w = 0; w < repeatWeeks; w++) {
-    if (weekdays.length) for (const wd of weekdays) days.push(addDays(monday, w * 7 + wd))
-    else days.push(addDays(date, w * 7))
-  }
-  const firstDay = date
-  const dates = [...new Set(days)].filter((d) => d >= firstDay).sort()
-  if (!dates.length) fail("Ingen datoer at oprette – tjek ugedage og dato.")
-  if (dates.length > 400) fail("For mange vagter på én gang (maks 400).")
+  const rule = (repeatOptions.some((o) => o.value === text(formData, "repeat")) ? text(formData, "repeat") : "none") as RepeatRule
+  const until = text(formData, "until")
+  if (rule !== "none" && !/^\d{4}-\d{2}-\d{2}$/.test(until)) fail("Vælg hvor længe vagterne skal gentages.")
+  const dates = expandDates(selected, rule, until)
+  if (dates.length >= MAX_OCCURRENCES) fail(`For mange vagter på én gang (maks ${MAX_OCCURRENCES}). Vælg en kortere periode.`)
 
   const db = createAdminClient()
   let locationName: string | null = null
   if (locationId) {
-    const { data: loc } = await db.from("locations").select("name, address").eq("id", locationId).maybeSingle()
+    const { data: loc } = await db.from("locations").select("name").eq("id", locationId).maybeSingle()
     locationName = loc?.name ?? null
   }
   const seriesId = dates.length > 1 ? randomUUID() : null
@@ -56,7 +56,7 @@ export async function createShifts(formData: FormData) {
   const rows = dates.map((d) => {
     const startIso = copenhagenToIso(d, start)
     let endIso = end ? copenhagenToIso(d, end) : null
-    if (startIso && endIso && endIso <= startIso) endIso = copenhagenToIso(addDays(d, 1), end) // night shift over midnight
+    if (startIso && endIso && endIso <= startIso) endIso = copenhagenToIso(addDays(d, 1), end) // over midnight
     return {
       title: text(formData, "title") || locationName,
       location_id: locationId || null,
@@ -78,7 +78,7 @@ export async function createShifts(formData: FormData) {
     if (assignError) fail(`Vagterne er oprettet, men tildeling fejlede: ${assignError.message}`)
   }
   refresh()
-  redirect(`/dashboard/admin/vagtplan?uge=${mondayOf(date)}&oprettet=${created!.length}`)
+  redirect(`${back}${back.includes("?") ? "&" : "?"}oprettet=${created!.length}`)
 }
 
 export async function updateShift(formData: FormData) {
@@ -112,11 +112,11 @@ export async function updateShift(formData: FormData) {
     update.scheduled_end = endIso
   }
   const { error } = await db.from("jobs").update(update).eq("id", id)
-  if (error) redirect(`/dashboard/admin/vagtplan?uge=${week}&vagt=${id}&fejl=${encodeURIComponent(error.message)}`)
+  if (error) redirect(`${safeBack(formData)}${safeBack(formData).includes("?") ? "&" : "?"}fejl=${encodeURIComponent(error.message)}`)
   await db.from("job_assignments").delete().eq("job_id", id)
   if (employees.length) await db.from("job_assignments").insert(employees.map((employee_id) => ({ job_id: id, employee_id })))
   refresh()
-  redirect(`/dashboard/admin/vagtplan?uge=${week}&gemt=1`)
+  redirect(`${safeBack(formData)}${safeBack(formData).includes("?") ? "&" : "?"}gemt=1`)
 }
 
 export async function deleteShift(formData: FormData) {
@@ -136,5 +136,5 @@ export async function deleteShift(formData: FormData) {
   await db.from("time_entries").update({ job_id: null }).in("job_id", ids)
   await db.from("jobs").delete().in("id", ids)
   refresh()
-  redirect(`/dashboard/admin/vagtplan?uge=${week}&slettet=${ids.length}`)
+  redirect(`${safeBack(formData)}${safeBack(formData).includes("?") ? "&" : "?"}slettet=${ids.length}`)
 }
