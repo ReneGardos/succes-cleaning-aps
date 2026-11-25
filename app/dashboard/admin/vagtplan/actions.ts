@@ -138,3 +138,59 @@ export async function deleteShift(formData: FormData) {
   refresh()
   redirect(`${safeBack(formData)}${safeBack(formData).includes("?") ? "&" : "?"}slettet=${ids.length}`)
 }
+
+/** Assign (or remove) one employee on the existing shifts of the selected days. */
+export async function assignEmployeeToDays(formData: FormData) {
+  await requireRoleAction(["admin"])
+  const back = safeBack(formData)
+  const sep = back.includes("?") ? "&" : "?"
+  const employeeId = text(formData, "employee_id")
+  const mode = text(formData, "mode") === "remove" ? "remove" : "add"
+  const scope = text(formData, "scope")
+  const locationId = text(formData, "location_id")
+  const dates = formData.getAll("dates").map(String).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort()
+  if (!employeeId) redirect(`${back}${sep}fejl=${encodeURIComponent("Vælg en medarbejder.")}`)
+  if (!dates.length) redirect(`${back}${sep}fejl=${encodeURIComponent("Vælg mindst én dag.")}`)
+
+  const db = createAdminClient()
+  // Fetch shifts in the outer date range, then keep only those on the selected local days.
+  const from = copenhagenToIso(dates[0], "00:00")!
+  const to = copenhagenToIso(addDays(dates[dates.length - 1], 1), "00:00")!
+  let query = db.from("jobs").select("id, scheduled_start, max_staff, status").gte("scheduled_start", from).lt("scheduled_start", to).neq("status", "cancelled")
+  if (locationId) query = query.eq("location_id", locationId)
+  const { data: jobs, error } = await query
+  if (error) redirect(`${back}${sep}fejl=${encodeURIComponent(error.message)}`)
+  const daySet = new Set(dates)
+  const local = (iso: string) => new Date(iso).toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" })
+  let targets = (jobs ?? []).filter((j) => j.scheduled_start && daySet.has(local(j.scheduled_start)))
+  const ids = targets.map((j) => String(j.id))
+  const { data: existing } = ids.length ? await db.from("job_assignments").select("job_id, employee_id").in("job_id", ids) : { data: [] }
+  const countByJob = new Map<string, number>()
+  const mine = new Set<string>()
+  for (const a of existing ?? []) {
+    countByJob.set(String(a.job_id), (countByJob.get(String(a.job_id)) ?? 0) + 1)
+    if (a.employee_id === employeeId) mine.add(String(a.job_id))
+  }
+
+  if (mode === "remove") {
+    const remove = targets.filter((j) => mine.has(String(j.id))).map((j) => String(j.id))
+    if (remove.length) {
+      await db.from("job_assignments").delete().eq("employee_id", employeeId).in("job_id", remove)
+      await db.from("jobs").update({ is_open: true }).in("id", remove)
+    }
+    refresh()
+    redirect(`${back}${sep}tildelt=${encodeURIComponent(`Fjernet fra ${remove.length} vagt${remove.length === 1 ? "" : "er"}`)}`)
+  }
+
+  if (scope === "open") targets = targets.filter((j) => (countByJob.get(String(j.id)) ?? 0) < Number(j.max_staff ?? 1))
+  const add = targets.filter((j) => !mine.has(String(j.id)))
+  if (add.length) {
+    const { error: insertError } = await db.from("job_assignments").insert(add.map((j) => ({ job_id: j.id, employee_id: employeeId })))
+    if (insertError) redirect(`${back}${sep}fejl=${encodeURIComponent(insertError.message)}`)
+    const full = add.filter((j) => (countByJob.get(String(j.id)) ?? 0) + 1 >= Number(j.max_staff ?? 1)).map((j) => String(j.id))
+    if (full.length) await db.from("jobs").update({ is_open: false }).in("id", full)
+  }
+  refresh()
+  const none = targets.length === 0 ? " – der var ingen vagter på de valgte dage. Brug 'Opret nye vagter' i stedet." : ""
+  redirect(`${back}${sep}tildelt=${encodeURIComponent(`Tildelt ${add.length} vagt${add.length === 1 ? "" : "er"}${none}`)}`)
+}

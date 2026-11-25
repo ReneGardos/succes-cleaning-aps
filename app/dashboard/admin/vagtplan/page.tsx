@@ -7,6 +7,9 @@ import { createAdminClient } from "@/lib/supabase/admin"
 import { mapsLink } from "@/lib/geo"
 import { addDays, copenhagenToIso, dayKey, formatTime, mondayOf, todayLocal, weekNumber } from "@/lib/time"
 import ShiftCalendar, { type CalendarDay, type CalendarShift } from "@/components/shift-calendar"
+
+// Brand-friendly colours, one per employee (navy, gold, sage, …).
+const staffColors = ["#102D46", "#C6A467", "#718879", "#244963", "#927039", "#A33A32", "#5B7C99", "#7A6A8E", "#3E7C74", "#B5835A"]
 import { deleteShift, updateShift } from "./actions"
 
 export const dynamic = "force-dynamic"
@@ -21,7 +24,7 @@ function shiftMonth(day: string, n: number) {
   return d.toISOString().slice(0, 10)
 }
 
-type SP = { visning?: string; dato?: string; vagt?: string; ny?: string; fejl?: string; oprettet?: string; gemt?: string; slettet?: string }
+type SP = { visning?: string; dato?: string; vagt?: string; ny?: string; fejl?: string; oprettet?: string; gemt?: string; slettet?: string; tildelt?: string; medarbejder?: string }
 
 export default async function ShiftPlanPage({ searchParams }: { searchParams: Promise<SP> }) {
   await requireRolePage(["admin"], "/dashboard/admin/vagtplan")
@@ -43,19 +46,22 @@ export default async function ShiftPlanPage({ searchParams }: { searchParams: Pr
 
   const [{ shifts, error }, { staff }, { locations }] = await Promise.all([loadShifts(from, to), listStaff(), loadLocations()])
   const names = new Map(staff.map((s) => [s.id, s.name]))
+  const colorOf = new Map(staff.map((s, i) => [s.id, staffColors[i % staffColors.length]]))
+  const focus = sp.medarbejder && names.has(sp.medarbejder) ? sp.medarbejder : ""
   const { data: openEntries } = await createAdminClient().from("time_entries").select("job_id, employee_id").is("check_out_at", null)
   const checkedIn = new Set((openEntries ?? []).map((e) => `${e.job_id}|${e.employee_id}`))
 
   const byDay: Record<string, CalendarShift[]> = {}
   for (const s of shifts) {
     if (!s.scheduled_start) continue
+    if (focus && !s.employeeIds.includes(focus) && !(s.is_open && s.employeeIds.length < s.max_staff)) continue
     const key = dayKey(s.scheduled_start)
     ;(byDay[key] ??= []).push({
       id: s.id,
       time: `${localTime(s.scheduled_start)}${s.scheduled_end ? `–${localTime(s.scheduled_end)}` : ""}`,
       name: shiftName(s),
       status: s.status,
-      people: s.employeeIds.map((id) => ({ name: (names.get(id) ?? "?").split(" ")[0], in: checkedIn.has(`${s.id}|${id}`) })),
+      people: s.employeeIds.map((id) => ({ id, name: (names.get(id) ?? "?").split(" ")[0], color: colorOf.get(id) ?? "#697987", in: checkedIn.has(`${s.id}|${id}`) })),
       missing: s.status === "cancelled" ? 0 : Math.max(0, s.max_staff - s.employeeIds.length),
       isOpen: s.is_open,
     })
@@ -65,7 +71,8 @@ export default async function ShiftPlanPage({ searchParams }: { searchParams: Pr
   const totalHours = visibleShifts.reduce((sum, s) => sum + (s.scheduled_start && s.scheduled_end ? ((new Date(s.scheduled_end).getTime() - new Date(s.scheduled_start).getTime()) / 3600000) * Math.max(1, s.employeeIds.length) : 0), 0)
   const understaffed = visibleShifts.filter((s) => s.status !== "cancelled" && s.employeeIds.length < s.max_staff).length
 
-  const base = `/dashboard/admin/vagtplan?visning=${view === "week" ? "uge" : "maaned"}&dato=${anchor}`
+  const base = `/dashboard/admin/vagtplan?visning=${view === "week" ? "uge" : "maaned"}&dato=${anchor}${focus ? `&medarbejder=${focus}` : ""}`
+  const keep = focus ? `&medarbejder=${focus}` : ""
   const prev = view === "month" ? shiftMonth(anchor, -1) : addDays(anchor, -7)
   const next = view === "month" ? shiftMonth(anchor, 1) : addDays(anchor, 7)
   const title = view === "month" ? monthLabel(anchor) : `Uge ${weekNumber(gridStart)} · ${monthLabel(gridStart)}`
@@ -81,17 +88,18 @@ export default async function ShiftPlanPage({ searchParams }: { searchParams: Pr
           </div>
           <div className="admin-week-nav">
             <div className="cal-switch" role="group" aria-label="Visning">
-              <Link href={`?visning=maaned&dato=${anchor}`} aria-current={view === "month" ? "page" : undefined}>Måned</Link>
-              <Link href={`?visning=uge&dato=${anchor}`} aria-current={view === "week" ? "page" : undefined}>Uge</Link>
+              <Link href={`?visning=maaned&dato=${anchor}${keep}`} aria-current={view === "month" ? "page" : undefined}>Måned</Link>
+              <Link href={`?visning=uge&dato=${anchor}${keep}`} aria-current={view === "week" ? "page" : undefined}>Uge</Link>
             </div>
-            <Link href={`?visning=${view === "week" ? "uge" : "maaned"}&dato=${prev}`} aria-label="Forrige"><ChevronLeft className="size-4" /></Link>
-            <Link href={`?visning=${view === "week" ? "uge" : "maaned"}&dato=${today}`}>I dag</Link>
-            <Link href={`?visning=${view === "week" ? "uge" : "maaned"}&dato=${next}`} aria-label="Næste"><ChevronRight className="size-4" /></Link>
+            <Link href={`?visning=${view === "week" ? "uge" : "maaned"}&dato=${prev}${keep}`} aria-label="Forrige"><ChevronLeft className="size-4" /></Link>
+            <Link href={`?visning=${view === "week" ? "uge" : "maaned"}&dato=${today}${keep}`}>I dag</Link>
+            <Link href={`?visning=${view === "week" ? "uge" : "maaned"}&dato=${next}${keep}`} aria-label="Næste"><ChevronRight className="size-4" /></Link>
           </div>
         </div>
 
         {sp.oprettet && <p className="admin-notice is-ok" role="status">{sp.oprettet} vagt{sp.oprettet === "1" ? "" : "er"} oprettet.</p>}
         {sp.gemt && <p className="admin-notice is-ok" role="status">Vagten er gemt.</p>}
+        {sp.tildelt && <p className="admin-notice is-ok" role="status">{sp.tildelt}.</p>}
         {sp.slettet && <p className="admin-notice is-ok" role="status">{sp.slettet} vagt{sp.slettet === "1" ? "" : "er"} slettet.</p>}
         {sp.fejl && <p className="admin-notice is-error" role="alert">{sp.fejl}</p>}
         {error && <p className="admin-notice is-error" role="alert">{error}</p>}
@@ -127,18 +135,32 @@ export default async function ShiftPlanPage({ searchParams }: { searchParams: Pr
           </form>
         )}
 
+        {staff.length > 0 && (
+          <nav className="cal-filter" aria-label="Vis medarbejder">
+            <span>Vis:</span>
+            <Link href={`?visning=${view === "week" ? "uge" : "maaned"}&dato=${anchor}`} aria-current={!focus ? "page" : undefined}>Alle</Link>
+            {staff.map((p) => (
+              <Link key={p.id} href={`?visning=${view === "week" ? "uge" : "maaned"}&dato=${anchor}&medarbejder=${p.id}`} aria-current={focus === p.id ? "page" : undefined}>
+                <i className="cal-swatch" style={{ background: colorOf.get(p.id) }} /> {p.name.split(" ")[0]}
+              </Link>
+            ))}
+          </nav>
+        )}
+
         <ShiftCalendar
           days={days}
           shifts={byDay}
           view={view}
+          key={`${anchor}-${view}-${focus}`}
           editHref={`${base}&vagt=`}
           back={base}
           locations={locations.map((l) => ({ id: l.id, name: l.name }))}
-          staff={staff.map((s) => ({ id: s.id, name: s.name }))}
+          staff={staff.map((s) => ({ id: s.id, name: s.name, color: colorOf.get(s.id) ?? "#697987" }))}
+          focusEmployee={focus}
           initialSelected={sp.ny && isDay(sp.dato) ? [sp.dato!] : sp.ny ? [today] : []}
           today={today}
         />
-        <p className="admin-legend"><span className="is-in">Navn</span> = tjekket ind nu · <span className="is-open">ledig</span> = kan tages af medarbejdere · <span className="is-missing">mangler</span> = ikke slået op</p>
+        <p className="admin-legend">Prikker = medarbejdere (farve pr. person) · <span className="is-in">grøn kant</span> = tjekket ind nu · <span className="is-open">guld</span> = ledig vagt · <span className="is-missing">rød</span> = mangler folk</p>
       </div>
     </main>
   )
