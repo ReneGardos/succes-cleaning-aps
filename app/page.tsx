@@ -7,8 +7,8 @@ import { cities, localBusinessSchema, siteUrl } from "@/lib/local-seo"
 import "./home-v2.css"
 
 export const metadata: Metadata = {
-  title: "Erhvervsrengøring i Midtjylland | Success Cleaning – Silkeborg, Aarhus, Herning",
-  description: "Professionel erhvervsrengøring, kontorrengøring og industrirengøring i Midtjylland. Fast kontaktperson, fleksible aftaler og opfølgning. Få et uforpligtende tilbud.",
+  title: { absolute: "Erhvervsrengøring i Midtjylland | Success Cleaning" },
+  description: "Erhvervsrengøring og rengøring i hele Midtjylland: kontor-, butiks- og industrirengøring fra Silkeborg til Aarhus, Herning og Viborg. Fast kontaktperson. Få et gratis tilbud.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Success Cleaning – Professionel erhvervsrengøring i Midtjylland",
@@ -58,6 +58,7 @@ const faqs = [
   { q: "Hvad koster erhvervsrengøring?", a: "Prisen afhænger af areal, type af lokaler, frekvens og tidspunkt. Efter en gratis gennemgang får I et fast, uforpligtende tilbud, så I kender prisen på forhånd." },
   { q: "Kan rengøringen foregå uden for åbningstid?", a: "Ja. Vi planlægger efter jeres drift og kan gøre rent tidligt om morgenen, om aftenen eller i weekender, hvis det passer bedst." },
   { q: "Hvor hurtigt kan I starte?", a: "Når tilbuddet er accepteret, aftaler vi en opstartsdato. Ofte kan vi starte inden for kort tid, afhængigt af opgavens omfang." },
+  { q: "Hvad er erhvervsrengøring?", a: "Erhvervsrengøring er fast, professionel rengøring af virksomhedens lokaler – fx kontorer, mødelokaler, køkken, toiletter, reception, lager og produktion – efter en aftalt plan og standard." },
   { q: "Er jeg bundet af en lang kontrakt?", a: "Vi laver tydelige og fleksible rengøringsaftaler. Vilkår og opsigelse fremgår klart af tilbuddet, inden I siger ja." },
 ]
 
@@ -193,7 +194,8 @@ export default function HomePage() {
           <div>
             <p className="hx-eyebrow">Lokalt i Midtjylland</p>
             <h2 id="local-title" className="text-balance">Erhvervsrengøring tæt på jer</h2>
-            <p className="text-pretty">Fra vores base i Silkeborg dækker vi hele Midtjylland. Find jeres by og se, hvordan vi hjælper lokale virksomheder.</p>
+            <p className="text-pretty">Fra vores base i Silkeborg leverer vi erhvervsrengøring i hele Midtjylland – til kontorer, butikker, institutioner, lagre og produktion. Kort afstand betyder hurtig opstart, stabile teams og nem opfølgning. Find jeres by og se, hvordan vi hjælper lokale virksomheder.</p>
+            <p className="text-pretty"><Link href="/rengoering-midtjylland" className="hx-link">Se al rengøring i Midtjylland <ArrowRight className="size-4" aria-hidden="true" /></Link></p>
           </div>
           <ul className="hx-cities">
             {cities.map((c) => (<li key={c.slug}><Link href={`/erhvervsrengoering/${c.slug}`}><MapPin className="size-4" aria-hidden="true" /> Rengøring {c.name}</Link></li>))}

@@ -23,12 +23,12 @@ export const serviceContent: Record<string, ServiceContent> = {
     slug: "erhvervsrengoering",
     title: "Erhvervsrengøring",
     group: "Kerneydelse",
-    h1: "Erhvervsrengøring i Midtjylland, der følger jeres arbejdsdag",
+    h1: "Erhvervsrengøring med fast plan og én kontaktperson",
     intro:
       "Én samlet rengøringsaftale til virksomheder med flere typer lokaler – fra reception og kontorer til personalefaciliteter og fællesarealer.",
-    seoTitle: "Erhvervsrengøring i Midtjylland | Success Cleaning",
+    seoTitle: "Erhvervsrengøring – fast rengøringsaftale til virksomheder | Success Cleaning",
     metaDescription:
-      "Erhvervsrengøring til virksomheder i Midtjylland. Fast plan, aftalt kvalitet og én kontaktperson for alle jeres lokaler. Få et uforpligtende tilbud.",
+      "Erhvervsrengøring for virksomheder: hvad indgår, hvor ofte, og hvad påvirker prisen. Fast plan, aftalt kvalitet og én kontaktperson. Få et uforpligtende tilbud.",
     image: "/images/svc-office.png",
     imageAlt: "Rengøringsmedarbejder i marineblåt arbejdstøj gør rent i en lys erhvervsreception",
     explanationHeading: "Én aftale for hele virksomheden",
