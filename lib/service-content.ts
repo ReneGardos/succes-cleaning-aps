@@ -26,7 +26,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     h1: "Erhvervsrengøring med fast plan og én kontaktperson",
     intro:
       "Én samlet rengøringsaftale til virksomheder med flere typer lokaler – fra reception og kontorer til personalefaciliteter og fællesarealer.",
-    seoTitle: "Erhvervsrengøring – fast rengøringsaftale til virksomheder | Success Cleaning",
+    seoTitle: "Erhvervsrengøring i Midtjylland | Success Cleaning",
     metaDescription:
       "Erhvervsrengøring for virksomheder: hvad indgår, hvor ofte, og hvad påvirker prisen. Fast plan, aftalt kvalitet og én kontaktperson. Få et uforpligtende tilbud.",
     image: "/images/svc-office.png",
@@ -59,6 +59,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { question: "Kan vi få rengøring uden for arbejdstid?", answer: "Ja. Vi planlægger tidspunktet efter jeres åbningstider og adgangsforhold." },
       { question: "Hvordan fastsættes prisen?", answer: "Prisen afhænger af areal, lokaletyper, frekvens og tidspunkt. Efter en gennemgang får I et konkret tilbud." },
       { question: "Kan aftalen justeres undervejs?", answer: "Ja. Hvis I får flere medarbejdere, nye lokaler eller ændrede behov, tilpasser vi planen." },
+      { question: "Får vi en fast kontaktperson?", answer: "Ja. I har én fast kontaktperson, der kender jeres aftale, følger op på kvaliteten og er den, I henvender jer til ved ændringer." },
     ],
     related: ["kontorrengoering", "vinduespolering", "hovedrengoering"],
   },
@@ -69,7 +70,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     h1: "Kontorrengøring, der giver en bedre arbejdsdag",
     intro:
       "Rene skriveborde, mødelokaler og køkkener, så medarbejdere møder ind til et kontor, der fungerer – og gæster møder et ordentligt indtryk.",
-    seoTitle: "Kontorrengøring for virksomheder | Success Cleaning",
+    seoTitle: "Kontorrengøring i Silkeborg & Midtjylland | Success Cleaning",
     metaDescription:
       "Kontorrengøring tilpasset jeres arbejdstider. Arbejdspladser, mødelokaler, køkken og toiletter med fast plan. Success Cleaning dækker Midtjylland.",
     image: "/images/svc-office.png",
@@ -102,6 +103,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { question: "Hvor ofte bør et kontor rengøres?", answer: "Det afhænger af antal medarbejdere og brug. Mange kontorer har rengøring 2–5 gange om ugen, men vi anbefaler en frekvens efter gennemgangen." },
       { question: "Kan I også sørge for forbrugsvarer?", answer: "Det kan aftales som en del af løsningen, så toiletpapir, sæbe og håndklæder fyldes op." },
       { question: "Hvad hvis vi flytter kontor?", answer: "Vi kan hjælpe med flytterengøring af det gamle lejemål og opstart i de nye lokaler." },
+      { question: "Hvilke områder i Midtjylland dækker I?", answer: "Vi har base i Silkeborg og gør rent for kontorer i bl.a. Herning, Ikast, Aarhus, Viborg og resten af Midtjylland." },
     ],
     related: ["erhvervsrengoering", "vinduespolering", "flytterengoering"],
   },
@@ -154,7 +156,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     h1: "Institutionsrengøring med fokus på hygiejne og tryghed",
     intro:
       "Grundig rengøring af institutioner, hvor børn, borgere og medarbejdere færdes hele dagen, og hvor kontaktpunkter og sanitet kræver faste rutiner.",
-    seoTitle: "Institutionsrengøring | Success Cleaning Midtjylland",
+    seoTitle: "Institutionsrengøring i Midtjylland | Success Cleaning",
     metaDescription:
       "Institutionsrengøring med faste hygiejnerutiner for kontaktpunkter, toiletter og fællesrum. Planlagt omkring institutionens dagsrytme i Midtjylland.",
     image: "/images/svc-institution.png",
@@ -187,6 +189,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { question: "Kan I øge rengøringen i sygdomsperioder?", answer: "Vi kan aftale ekstra fokus på kontaktpunkter og sanitet i perioder med meget sygdom." },
       { question: "Hvilke rengøringsmidler bruger I?", answer: "Vi vælger midler efter materialer og brugere og afstemmer valget med institutionen." },
       { question: "Gør I rent på legetøj?", answer: "Det kan aftales som en del af løsningen. Vi afklarer omfang og metode ved gennemgangen." },
+      { question: "Kan opgaverne dokumenteres?", answer: "Ja. Opgaver og frekvenser beskrives i aftalen, så institutionen kan følge op på, hvad der gøres hvor og hvor ofte." },
     ],
     related: ["erhvervsrengoering", "hovedrengoering", "specialrengoering"],
   },
@@ -197,7 +200,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     h1: "Industrirengøring med respekt for sikkerhed og produktion",
     intro:
       "Systematisk rengøring af produktionshaller, lagre og personalefaciliteter, planlagt omkring vagtskift, maskiner og sikkerhedsregler.",
-    seoTitle: "Industrirengøring og lagerrengøring | Success Cleaning",
+    seoTitle: "Industri- og lagerrengøring i Midtjylland | Success Cleaning",
     metaDescription:
       "Industrirengøring af produktion, lager og personalefaciliteter. Planlagt efter vagtskift og sikkerhedskrav. Professionel rengøring i Midtjylland.",
     image: "/images/svc-industrial.png",
@@ -230,6 +233,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { question: "Kan I arbejde i weekender eller om natten?", answer: "Ja, hvis det passer bedst med jeres produktion, kan rengøringen lægges uden for normal driftstid." },
       { question: "Følger I vores sikkerhedsregler?", answer: "Ja. Vi gennemgår jeres instrukser før opstart og bruger de påkrævede værnemidler." },
       { question: "Kan kontorer og produktion samles i én aftale?", answer: "Ja. Administration, produktion og personalefaciliteter kan samles i samme plan." },
+      { question: "Gør I også rent på lageret og ved læsseramper?", answer: "Ja. Lagerområder, gange og områder ved porte kan indgå i aftalen. Vi aftaler zoner og tidspunkter, så det passer med trafik og drift." },
     ],
     related: ["erhvervsrengoering", "specialrengoering", "hovedrengoering"],
   },
@@ -240,7 +244,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     h1: "Ejendomsservice til boligforeninger, udlejere og erhvervsejendomme",
     intro:
       "Rene opgange, velholdte fællesarealer og styr på de praktiske opgaver, så beboere og lejere oplever en ejendom, der bliver passet.",
-    seoTitle: "Ejendomsservice og fællesarealer | Success Cleaning",
+    seoTitle: "Ejendomsservice og trappevask i Midtjylland | Success Cleaning",
     metaDescription:
       "Ejendomsservice til boligforeninger, udlejere og erhvervsejendomme i Midtjylland. Trappevask, fællesarealer, affaldsrum og løbende tilsyn.",
     image: "/images/svc-property.png",
@@ -272,6 +276,8 @@ export const serviceContent: Record<string, ServiceContent> = {
       { question: "Kan vi kun få trappevask?", answer: "Ja. Trappevask kan bestilles alene eller som en del af en samlet ejendomsservice." },
       { question: "Hvem kontakter beboerne, hvis der er problemer?", answer: "Vi aftaler en kontaktvej med bestyrelse eller administrator, så henvendelser samles ét sted." },
       { question: "Hjælper I også ved fraflytning af lejemål?", answer: "Ja. Flytterengøring af lejligheder kan bestilles separat." },
+      { question: "Kan ejendomsservice og trappevask samles i én aftale?", answer: "Ja. Trappevask, fællesarealer og vinduespolering kan samles i én aftale med én kontaktperson for bestyrelse eller administrator." },
+      { question: "Dækker I erhvervsejendomme og boligforeninger?", answer: "Ja. Vi tilbyder ejendomsservice til både boligforeninger, andelsforeninger og erhvervsejendomme med flere lejere." },
     ],
     related: ["trappevask", "vinduespolering", "flytterengoering"],
   },
@@ -314,6 +320,8 @@ export const serviceContent: Record<string, ServiceContent> = {
       { question: "Hvor ofte bør der vaskes trapper?", answer: "Mange ejendomme har trappevask hver eller hver anden uge. Det afhænger af antal beboere og trafik." },
       { question: "Skal beboerne fjerne sko og ting fra trappen?", answer: "Det gør arbejdet bedre. Vi kan levere en kort besked til opslag i opgangen." },
       { question: "Kan trappevask kombineres med vinduespolering?", answer: "Ja. Opgangsvinduer kan poleres efter en separat plan." },
+      { question: "Hvad koster trappevask?", answer: "Prisen afhænger af antal opgange, etager og frekvens. Efter en gennemgang får I en fast pris pr. besøg eller pr. måned." },
+      { question: "Kan vi få trappevask i hele Midtjylland?", answer: "Vi har base i Silkeborg og tager imod forespørgsler fra boligforeninger og ejendomme i hele Midtjylland." },
     ],
     related: ["ejendomsservice", "vinduespolering", "hovedrengoering"],
   },
