@@ -274,6 +274,8 @@ export const localBusinessSchema = {
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:00", closes: "17:00" },
   ],
   knowsLanguage: "da",
+  contactPoint: [{ "@type": "ContactPoint", contactType: "customer service", telephone: siteContact.phoneHref.replace("tel:", ""), email: siteContact.email, areaServed: "DK", availableLanguage: "Danish" }],
+  knowsAbout: ["Erhvervsrengøring", "Kontorrengøring", "Industrirengøring", "Lagerrengøring", "Institutionsrengøring", "Ejendomsservice", "Trappevask", "Vinduespolering", "Hovedrengøring"],
   makesOffer: activeServicesForSchema(),
 }
 
