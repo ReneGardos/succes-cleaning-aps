@@ -3,7 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, CalendarCheck, Handshake, MapPin, Phone, ShieldCheck, UserRound } from "lucide-react"
 import { activeServices, siteContact } from "@/lib/site-data"
-import { cities, localBusinessSchema, siteUrl } from "@/lib/local-seo"
+import { cities, siteUrl } from "@/lib/local-seo"
 import "./home-v2.css"
 
 export const metadata: Metadata = {
@@ -71,7 +71,6 @@ const faqSchema = {
 export default function HomePage() {
   return (
     <main className="hx">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <section className="hx-hero">

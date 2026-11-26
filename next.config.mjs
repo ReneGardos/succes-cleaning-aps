@@ -15,6 +15,17 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  async redirects() {
+    return [
+      // Midtjylland is covered by the hub page
+      { source: "/erhvervsrengoering/midtjylland", destination: "/rengoering-midtjylland", permanent: true },
+      { source: "/erhvervsrengoring/midtjylland", destination: "/rengoering-midtjylland", permanent: true },
+      // Common misspelling (single "e") and the bare city-folder
+      { source: "/erhvervsrengoring/:by", destination: "/erhvervsrengoering/:by", permanent: true },
+      { source: "/erhvervsrengoering", destination: "/services/erhvervsrengoering", permanent: true },
+      { source: "/erhvervsrengoring", destination: "/services/erhvervsrengoering", permanent: true },
+    ]
+  },
   images: {
     // Serve resized AVIF/WebP instead of the original multi-MB PNGs
     formats: ["image/avif", "image/webp"],

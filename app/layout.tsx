@@ -5,7 +5,7 @@ import Header from '@/components/header'
 import { Footer } from '@/components/footer'
 import CookieConsent from '@/components/cookie-consent'
 import PageTracker from '@/components/page-tracker'
-import { localBusinessSchema } from '@/lib/local-seo'
+import { localBusinessSchema, websiteSchema, organizationSchema } from '@/lib/local-seo'
 import './globals.css'
 
 const inter = Inter({ 
@@ -54,7 +54,7 @@ export default function RootLayout({
   return (
     <html lang="da" data-scroll-behavior="smooth" className={`${inter.variable} ${manrope.variable} bg-background`}>
       <body className="font-sans antialiased">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([localBusinessSchema, organizationSchema, websiteSchema]) }} />
         <Header />
         {children}
         <Footer />

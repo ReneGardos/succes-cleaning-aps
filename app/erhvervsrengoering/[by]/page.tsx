@@ -16,8 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ by: strin
   const city = cityBySlug(by)
   if (!city) return {}
   return {
-    title: `Erhvervsrengøring i ${city.name} | Kontor- og industrirengøring – Success Cleaning`,
-    description: `Professionel erhvervsrengøring i ${city.name}: kontorrengøring, butiksrengøring, industrirengøring og trappevask med fast kontaktperson. Få et gratis tilbud.`,
+    title: city.kind === "region"
+      ? `Erhvervsrengøring i ${city.name} | Success Cleaning`
+      : `Erhvervsrengøring i ${city.name} | Kontor- og industrirengøring – Success Cleaning`,
+    description: city.kind === "region"
+      ? `Erhvervsrengøring i ${city.name}: faste aftaler til kontorer, virksomheder og ejendomme med fast kontaktperson. Se byerne vi dækker og få et gratis tilbud.`
+      : `Professionel erhvervsrengøring i ${city.name}: kontorrengøring, butiksrengøring, industrirengøring og trappevask med fast kontaktperson. Få et gratis tilbud.`,
     alternates: { canonical: `/erhvervsrengoering/${city.slug}` },
     openGraph: {
       title: `Erhvervsrengøring i ${city.name} – Success Cleaning`,
@@ -37,7 +41,11 @@ export default async function CityPage({ params }: { params: Promise<{ by: strin
   const focusServices = city.focus.map((slug) => activeServices.find((s) => s.slug === slug)).filter((s) => s !== undefined)
   const nearby = city.nearby.map(cityBySlug).filter((c) => c !== undefined)
 
+  const towns = (city.towns ?? []).map(cityBySlug).filter((c) => c !== undefined)
+  const isRegion = city.kind === "region"
+
   const faqs = [
+    ...(city.faqs ?? []),
     { q: `Leverer I rengøring i hele ${city.name}?`, a: `Ja. Vi dækker ${city.name} og omegn og planlægger besøgene, så de passer til jeres åbningstider og drift.` },
     { q: `Hvad koster erhvervsrengøring i ${city.name}?`, a: "Prisen afhænger af areal, lokaletype og frekvens. Efter en gratis gennemgang får I et fast og uforpligtende tilbud." },
     { q: "Får vi en fast kontaktperson?", a: "Ja. I har én kontaktperson, der kender jeres aftale og følger op på kvaliteten." },
@@ -50,7 +58,7 @@ export default async function CityPage({ params }: { params: Promise<{ by: strin
       serviceType: "Erhvervsrengøring",
       name: `Erhvervsrengøring i ${city.name}`,
       provider: { "@id": localBusinessSchema["@id"] },
-      areaServed: { "@type": "City", name: city.name },
+      areaServed: { "@type": isRegion ? "AdministrativeArea" : "City", name: city.name },
       url: `${siteUrl}/erhvervsrengoering/${city.slug}`,
     },
     {
@@ -103,6 +111,14 @@ export default async function CityPage({ params }: { params: Promise<{ by: strin
             </Link>
           ))}
         </div>
+        {isRegion && towns.length > 0 && (
+          <div style={{ marginTop: 32 }}>
+            <h3>Byer i {city.name}, vi dækker</h3>
+            <ul className="hx-cities">
+              {towns.map((c) => (<li key={c.slug}><Link href={`/erhvervsrengoering/${c.slug}`}><MapPin className="size-4" aria-hidden="true" /> Erhvervsrengøring {c.name}</Link></li>))}
+            </ul>
+          </div>
+        )}
         <Link href="/services" className="hx-link">Se alle services <ArrowRight className="size-4" aria-hidden="true" /></Link>
       </section>
 
