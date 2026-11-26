@@ -101,7 +101,7 @@ export default function ContactPage() {
                     <div>
                       <div className="font-medium text-foreground">Adresse</div>
                       <div className="text-muted-foreground">
-                        Tingvejen 14<br />
+                        Tingvejen 14N<br />
                         8600 Silkeborg
                       </div>
                     </div>
@@ -309,7 +309,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-xl overflow-hidden border border-border h-[400px]">
             <iframe
-              src="https://www.google.com/maps?q=Tingvejen+14,+8600+Silkeborg&hl=da&z=14&output=embed"
+              src="https://www.google.com/maps?q=Tingvejen+14N,+8600+Silkeborg&hl=da&z=14&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}

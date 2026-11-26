@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { activeServices } from "@/lib/site-data"
 import { cities, siteUrl } from "@/lib/local-seo"
+import { articles } from "@/lib/articles"
 
 // Public, indexable pages. Duplicates (/om-os/kvalitet, /kvalitet/miljo-og-ansvar,
 // /medarbejdere) and noindex pages (/nyheder, private areas) are left out on purpose.
@@ -56,6 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...activeServices.map((s) => ({ path: `/services/${s.slug}`, priority: 0.9 })),
     ...cities.map((c) => ({ path: `/erhvervsrengoering/${c.slug}`, priority: 0.8 })),
     ...industrySlugs.map((s) => ({ path: `/brancher/${s}`, priority: 0.7 })),
+    ...articles.map((a) => ({ path: `/viden/${a.slug}`, priority: 0.6 })),
   ]
   return entries.map(({ path, priority }) => ({
     url: path === "/" ? siteUrl : `${siteUrl}${path}`,

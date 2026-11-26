@@ -124,7 +124,11 @@ export const localBusinessSchema = {
     addressCountry: "DK",
   },
   areaServed: cities.map((city) => ({ "@type": "City", name: city.name })),
-  hasMap: "https://www.google.com/maps?q=Tingvejen+14,+8600+Silkeborg",
+  hasMap: "https://www.google.com/maps?q=Tingvejen+14N,+8600+Silkeborg",
+  legalName: siteContact.legalName,
+  vatID: `DK${siteContact.cvr}`,
+  taxID: siteContact.cvr,
+  foundingDate: "2024-11-05",
   openingHoursSpecification: [
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:00", closes: "17:00" },
   ],
