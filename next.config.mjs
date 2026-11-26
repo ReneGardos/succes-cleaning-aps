@@ -3,28 +3,6 @@ import { fileURLToPath } from "node:url"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
-// Known/likely paths on the old site 1-2-3-rent.dk → closest page here.
-// Extend this list with the real URLs from the old site (Search Console / old sitemap).
-const oldSitePaths = [
-  ["/erhvervsrengoering", "/services/erhvervsrengoering"],
-  ["/erhvervsrengoring", "/services/erhvervsrengoering"],
-  ["/kontorrengoering", "/services/kontorrengoering"],
-  ["/kontorrengoring", "/services/kontorrengoering"],
-  ["/trappevask", "/services/trappevask"],
-  ["/vinduespolering", "/services/vinduespolering"],
-  ["/vinduespudsning", "/services/vinduespolering"],
-  ["/hovedrengoering", "/services/hovedrengoering"],
-  ["/hovedrengoring", "/services/hovedrengoering"],
-  ["/flytterengoering", "/services/flytterengoering"],
-  ["/flytterengoring", "/services/flytterengoering"],
-  ["/ejendomsservice", "/services/ejendomsservice"],
-  ["/industrirengoering", "/services/industrirengoering"],
-  ["/priser", "/priser"],
-  ["/kontakt", "/kontakt"],
-  ["/om-os", "/om-os"],
-  ["/faq", "/faq"],
-]
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {
@@ -47,11 +25,6 @@ const nextConfig = {
       // Hyphenated city URLs (e.g. /erhvervsrengoering-silkeborg) → canonical city pages
       { source: "/erhvervsrengoering-:by", destination: "/erhvervsrengoering/:by", permanent: true },
       { source: "/erhvervsrengoring-:by", destination: "/erhvervsrengoering/:by", permanent: true },
-      // Old domain 1-2-3-rent.dk (works once the domain is added to this Vercel project)
-      ...["1-2-3-rent.dk", "www.1-2-3-rent.dk"].flatMap((host) => [
-        ...oldSitePaths.map(([source, destination]) => ({ source, has: [{ type: "host", value: host }], destination: `https://www.successcleaningaps.dk${destination}`, permanent: true })),
-        { source: "/:path*", has: [{ type: "host", value: host }], destination: "https://www.successcleaningaps.dk/", permanent: true },
-      ]),
       { source: "/erhvervsrengoering", destination: "/services/erhvervsrengoering", permanent: true },
       { source: "/erhvervsrengoring", destination: "/services/erhvervsrengoering", permanent: true },
     ]
