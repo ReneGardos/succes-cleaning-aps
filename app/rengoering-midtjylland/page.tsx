@@ -13,7 +13,7 @@ export const metadata = pageMeta({
 })
 
 const faqs = [
-  { q: "Hvor i Midtjylland gør I rent?", a: `Vi har base i Silkeborg og gør rent i hele Midtjylland, bl.a. ${cities.map((c) => c.name).join(", ")}. Ligger I uden for listen, så spørg – vi finder ofte en løsning.` },
+  { q: "Hvor i Midtjylland gør I rent?", a: `Vi har base i Silkeborg og gør rent i hele Midtjylland, bl.a. ${cities.filter((c) => c.kind !== "region").map((c) => c.name).join(", ")}. Ligger I uden for listen, så spørg – vi finder ofte en løsning.` },
   { q: "Hvilke typer rengøring tilbyder I?", a: "Fast erhvervsrengøring og kontorrengøring, butiks-, institutions- og industrirengøring, trappevask og ejendomsservice, vinduespolering samt hovedrengøring, flytterengøring og specialrengøring som enkeltopgaver." },
   { q: "Hvad koster rengøring i Midtjylland?", a: "Prisen afhænger af areal, typen af lokaler, hvor ofte der skal gøres rent og på hvilket tidspunkt. Efter en gratis gennemgang får I en fast pris. Brug prisberegneren for et første overslag." },
   { q: "Kan I gøre rent uden for åbningstid?", a: "Ja. Vi planlægger rengøringen, så den forstyrrer mindst muligt – tidligt om morgenen, om aftenen eller i weekenden." },
@@ -28,7 +28,7 @@ const schema = [
     serviceType: "Rengøring",
     name: "Rengøring i Midtjylland",
     provider: { "@type": "LocalBusiness", name: "Success Cleaning ApS", telephone: siteContact.phoneDisplay, url: siteUrl },
-    areaServed: cities.map((c) => ({ "@type": "City", name: c.name })),
+    areaServed: cities.filter((c) => c.kind !== "region").map((c) => ({ "@type": "City", name: c.name })),
     hasOfferCatalog: { "@type": "OfferCatalog", name: "Rengøringsydelser", itemListElement: activeServices.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, url: `${siteUrl}/services/${s.slug}` } })) },
   },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
