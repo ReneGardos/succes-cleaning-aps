@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import { articles } from "@/lib/articles"
 import { serviceContent, type ServiceContent } from "@/lib/service-content"
 import "./rich-service-page.css"
 
@@ -194,6 +195,19 @@ export function RichServicePage({ service }: { service: ServiceContent }) {
               </Link>
             ))}
           </div>
+        </section>
+      )}
+      {articles.some((a) => a.services.includes(service.slug)) && (
+        <section className="bootstrap-container bootstrap-section">
+          <div className="bootstrap-section-heading">
+            <span className="bootstrap-eyebrow">Viden</span>
+            <h2>Læs mere om {service.title.toLowerCase()}</h2>
+          </div>
+          <ul className="flex flex-col gap-2">
+            {articles.filter((a) => a.services.includes(service.slug)).map((a) => (
+              <li key={a.slug}><Link href={`/viden/${a.slug}`} className="font-medium text-[#927039] underline">{a.title}</Link></li>
+            ))}
+          </ul>
         </section>
       )}
     </main>

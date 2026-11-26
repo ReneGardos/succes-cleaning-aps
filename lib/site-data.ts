@@ -2,10 +2,12 @@ export const siteContact = {
   phoneDisplay: "+45 50 90 79 07",
   phoneHref: "tel:+4550907907",
   email: "info@successcleaningaps.dk",
-  address: "Tingvejen 14",
+  address: "Tingvejen 14N",
   postalCode: "8600",
   city: "Silkeborg",
   region: "Hele Midtjylland",
+  legalName: "Success Cleaning ApS",
+  cvr: "45187608",
 } as const
 
 export type ServiceStatus = "confirmed" | "pending" | "not-offered"

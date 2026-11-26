@@ -13,7 +13,7 @@ export default function QuoteDocument({ quote }: { quote: Quote }) {
         <Image src="/images/email-logo.png" alt="Success Cleaning ApS" width={220} height={72} priority />
         <div className="quote-doc-company">
           <strong>Success Cleaning ApS</strong>
-          <span>Tingvejen 14, 8600 Silkeborg</span>
+          <span>Tingvejen 14N, 8600 Silkeborg</span>
           <span>+45 50 90 79 07 · info@successcleaningaps.dk</span>
           <span>successcleaningaps.dk</span>
         </div>

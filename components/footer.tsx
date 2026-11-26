@@ -123,7 +123,7 @@ export function Footer() {
 
       <div className="sc-footer-bottom">
         <div className="sc-footer-container sc-footer-bottom-inner">
-          <p>&copy; {new Date().getFullYear()} Success Cleaning ApS. Alle rettigheder forbeholdes.</p>
+          <p>&copy; {new Date().getFullYear()} Success Cleaning ApS · CVR 45187608 · Tingvejen 14N, 8600 Silkeborg. Alle rettigheder forbeholdes.</p>
           <ul>
             {legalLinks.map((link) => (
               <li key={link.href}>

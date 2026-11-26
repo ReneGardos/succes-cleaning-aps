@@ -92,7 +92,7 @@ export function Contact() {
                   <div>
                     <div className="font-medium text-foreground">Adresse</div>
                     <div className="text-muted-foreground">
-                      Tingvejen 14<br />
+                      Tingvejen 14N<br />
                       8600 Silkeborg
                     </div>
                   </div>

@@ -6,7 +6,7 @@ create table if not exists public.email_settings (
   company_phone text default '+45 50 90 79 07',
   company_email text default 'info@successcleaningaps.dk',
   website text default 'successcleaningaps.dk',
-  address text default 'Tingvejen 14, 8600 Silkeborg',
+  address text default 'Tingvejen 14N, 8600 Silkeborg',
   cvr text,
   facebook_url text,
   instagram_url text,
