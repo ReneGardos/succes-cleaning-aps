@@ -233,6 +233,98 @@ export const articles: Article[] = [
     published: "2026-11-26",
     readMinutes: 3,
   },
+  {
+    slug: "vinduespolering-erhverv",
+    title: "Vinduespolering for erhverv – hvor ofte og hvad skal aftalen dække?",
+    metaTitle: "Vinduespolering for erhverv: interval, omfang og aftale",
+    description: "Guide til vinduespolering for virksomheder: hvor ofte vinduerne bør poleres, ind- og udvendigt, adgang og sikkerhed, og hvordan det samles med den faste rengøring.",
+    intro: "Rene vinduer giver mere lys og et bedre førstehåndsindtryk for kunder og medarbejdere. For de fleste virksomheder er det nemmest at lægge vinduespoleringen ind i en fast plan i stedet for at bestille den, når det er blevet tydeligt, at den mangler.",
+    sections: [
+      {
+        heading: "Hvor ofte skal vinduerne poleres?",
+        paragraphs: ["Der er ikke ét rigtigt interval. Butikker, showrooms og indgangspartier, hvor kunderne kommer, får ofte poleret udvendigt hyppigere end kontorvinduer på øverste etage. Vinduer ud mod trafikerede veje eller byggeri bliver hurtigere snavsede end vinduer ud mod en gård."],
+        list: ["Indgangsparti og facade mod kunder: ofte hyppigst.", "Kontorvinduer udvendigt: typisk efter en fast plan hen over året.", "Indvendige vinduer og glasvægge: efter behov eller sammen med hovedrengøringen."],
+      },
+      {
+        heading: "Det skal aftalen beskrive",
+        paragraphs: ["En god aftale om vinduespolering gør det let at se, hvad I betaler for."],
+        list: ["Hvilke vinduer, glasdøre og glasvægge der er med.", "Om der poleres udvendigt, indvendigt eller begge dele.", "Interval og ca. tidspunkt på året.", "Rammer og karme – om de tørres af.", "Adgang: lift, stige eller vinduer, der kan vippes."],
+      },
+      {
+        heading: "Saml det med den faste rengøring",
+        paragraphs: ["Når vinduespoleringen ligger i samme aftale som den daglige eller ugentlige rengøring, har I én kontaktperson og én plan. Det er også lettere at koordinere besøg, så det passer med jeres åbningstider."],
+      },
+    ],
+    faq: [
+      { q: "Skal vi være til stede, når vinduerne poleres?", a: "Ikke nødvendigvis. Udvendig polering kræver normalt kun adgang til facaden. Indvendig polering aftales, så den forstyrrer mindst muligt." },
+      { q: "Kan vinduespolering bestilles som enkeltopgave?", a: "Ja. Den kan bestilles som enkeltopgave eller som fast del af rengøringsaftalen." },
+    ],
+    services: ["vinduespolering", "erhvervsrengoering", "butiksrengoring"],
+    published: "2026-11-26",
+    readMinutes: 3,
+  },
+  {
+    slug: "daglig-erhvervsrengoering-fast-aftale",
+    title: "Daglig erhvervsrengøring eller ugentlig? Sådan vælger I den rigtige faste aftale",
+    metaTitle: "Daglig erhvervsrengøring eller ugentlig? Vælg den rette aftale",
+    description: "Skal virksomheden have daglig rengøring, flere gange om ugen eller hver uge? Se hvad der afgør frekvensen, og hvordan en fast rengøringsaftale kan bygges op.",
+    intro: "En fast rengøringsaftale handler om at få den rigtige frekvens de rigtige steder. Det er sjældent nødvendigt at gøre alle rum rent lige ofte. Køkken og toiletter kræver oftere rengøring end mødelokaler og arkiv.",
+    sections: [
+      {
+        heading: "Hvad afgør, hvor ofte der skal gøres rent?",
+        paragraphs: [],
+        list: ["Antal medarbejdere og gæster pr. dag.", "Om der er kunder i lokalerne, fx butik, klinik eller showroom.", "Køkken, kantine og toiletter, der bruges af mange.", "Krav fra branchen, fx fødevarer eller sundhed.", "Årstid – i vinterhalvåret slæbes mere snavs ind."],
+      },
+      {
+        heading: "Del lokalerne op i zoner",
+        paragraphs: ["En praktisk model er at dele lokalerne op i zoner med hver sin frekvens. Toiletter, køkken og indgang kan fx gøres rent dagligt, mens kontorpladser og mødelokaler gøres rent et par gange om ugen. Det giver et rent indtryk uden at betale for rengøring, der ikke er brug for."],
+      },
+      {
+        heading: "Hvad skal en fast aftale indeholde?",
+        paragraphs: ["Aftalen skal beskrive opgaverne pr. zone, frekvens, tidspunkter, kontaktperson og hvordan der følges op. Ekstra opgaver som hovedrengøring og vinduespolering kan lægges ind med faste intervaller."],
+      },
+      {
+        heading: "Justér efter de første måneder",
+        paragraphs: ["Det er normalt at justere aftalen, når den har kørt et stykke tid. Er der rum, der bliver for snavsede mellem besøgene, eller rum, der er rene allerede, kan frekvensen tilpasses."],
+      },
+    ],
+    faq: [
+      { q: "Er daglig rengøring nødvendig for et lille kontor?", a: "Ofte ikke. Mange mindre kontorer klarer sig med rengøring en eller to gange om ugen, eventuelt med hyppigere rengøring af køkken og toilet." },
+      { q: "Kan rengøringen foregå uden for arbejdstiden?", a: "Ja. Rengøringen kan planlægges tidligt om morgenen, om aftenen eller i weekenden." },
+    ],
+    services: ["erhvervsrengoering", "kontorrengoering", "hovedrengoering"],
+    published: "2026-11-26",
+    readMinutes: 4,
+  },
+  {
+    slug: "rengoering-af-erhvervsejendomme",
+    title: "Rengøring af erhvervsejendomme – fællesarealer, trapper og udearealer",
+    metaTitle: "Rengøring af erhvervsejendomme og ejendomsservice: guide",
+    description: "Hvad indgår i rengøring af erhvervsejendomme? Guide til ejere og administratorer om fællesarealer, trappevask, vinduer og samling af opgaverne i én aftale.",
+    intro: "I erhvervsejendomme med flere lejere er det ofte ejer eller administrator, der har ansvaret for fællesarealerne. Når rengøringen af fællesarealer er planlagt og beskrevet, er det lettere at holde ejendommen præsentabel og undgå klager fra lejerne.",
+    sections: [
+      {
+        heading: "Typiske områder i en erhvervsejendom",
+        paragraphs: [],
+        list: ["Indgangspartier, foyer og elevatorer.", "Trapper og gange.", "Fælles toiletter, køkkener og mødelokaler.", "Glasdøre, glaspartier og vinduer i fællesarealer.", "Affaldsrum og områder ved indgangen."],
+      },
+      {
+        heading: "Hvem gør hvad?",
+        paragraphs: ["Det skal være tydeligt, hvad ejendommen står for, og hvad den enkelte lejer selv har ansvaret for. En klar opdeling undgår, at opgaver falder mellem to stole, og gør det let at besvare spørgsmål fra lejerne."],
+      },
+      {
+        heading: "Én aftale for hele ejendommen",
+        paragraphs: ["Rengøring af fællesarealer, trappevask, vinduespolering og ejendomsservice kan samles i én aftale. Lejere, der ønsker rengøring af egne lokaler, kan eventuelt få en separat aftale med samme leverandør, så der er færre forskellige firmaer i huset."],
+      },
+    ],
+    faq: [
+      { q: "Kan lejerne få rengøring af egne lokaler gennem samme firma?", a: "Ja, det kan aftales separat med den enkelte lejer, så ejendom og lejere har hver deres aftale." },
+      { q: "Hvem kontakter lejerne ved fejl i fællesarealerne?", a: "Det aftales typisk, at henvendelser går via ejer eller administrator til rengøringsfirmaets faste kontaktperson." },
+    ],
+    services: ["ejendomsservice", "trappevask", "vinduespolering"],
+    published: "2026-11-26",
+    readMinutes: 3,
+  },
 ]
 
 export const articleBySlug = (slug: string) => articles.find((a) => a.slug === slug)
