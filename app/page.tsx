@@ -74,7 +74,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <section className="hx-hero">
-        <Image src="/images/brand/marine-gold-background.png" alt="" fill priority sizes="100vw" className="hx-hero-bg" aria-hidden="true" />
+        <Image src="/images/brand/marine-gold-background.png" alt="" fill sizes="100vw" className="hx-hero-bg" aria-hidden="true" />
         <div className="hx-hero-wash" aria-hidden="true" />
         <div className="hx-hero-copy">
           <p className="hx-eyebrow hx-eyebrow-light">Erhvervsrengøring i Midtjylland</p>
@@ -87,7 +87,7 @@ export default function HomePage() {
           <a href={siteContact.phoneHref} className="hx-hero-phone"><Phone className="size-4" aria-hidden="true" /> Ring {siteContact.phoneDisplay}</a>
         </div>
         <div className="hx-hero-media">
-          <Image src="/images/gen/hero-office-team-logo.png" alt="To medarbejdere fra Success Cleaning i marineblåt arbejdstøj med guld-dråbelogo gør rent i et moderne kontor" fill priority sizes="(max-width: 900px) 100vw, 48vw" className="hx-hero-photo" />
+          <Image src="/images/gen/hero-office-team-logo.png" alt="To medarbejdere fra Success Cleaning i marineblåt arbejdstøj med guld-dråbelogo gør rent i et moderne kontor" fill priority fetchPriority="high" sizes="100vw" className="hx-hero-photo" />
         </div>
       </section>
 

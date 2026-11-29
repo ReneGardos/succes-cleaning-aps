@@ -8,6 +8,8 @@ const nextConfig = {
   experimental: {
     // Banner uploads in admin (max 2 MB image)
     serverActions: { bodySizeLimit: "3mb" },
+    // Inline CSS in the HTML so stylesheets don't block first render (PageSpeed: render-blocking requests)
+    inlineCss: true,
   },
   turbopack: {
     root: __dirname,
