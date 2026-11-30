@@ -26,7 +26,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     h1: "Erhvervsrengøring med fast plan og én kontaktperson",
     intro:
       "Én samlet rengøringsaftale til virksomheder med flere typer lokaler – fra reception og kontorer til personalefaciliteter og fællesarealer.",
-    seoTitle: "Erhvervsrengøring i Midtjylland | Success Cleaning",
+    seoTitle: "Erhvervsrengøring: kontor, butik og industri | Success Cleaning",
     metaDescription:
       "Erhvervsrengøring for virksomheder: hvad indgår, hvor ofte, og hvad påvirker prisen. Fast plan, aftalt kvalitet og én kontaktperson. Få et uforpligtende tilbud.",
     image: "/images/svc-office.png",

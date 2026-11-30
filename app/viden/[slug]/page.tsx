@@ -93,7 +93,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <Link href="/tilbud" className="inline-flex items-center gap-2 rounded-md bg-[#102D46] px-5 py-3 font-semibold text-white">Få et gratis tilbud <ArrowRight className="size-4" aria-hidden="true" /></Link>
               <a href={siteContact.phoneHref} className="inline-flex items-center gap-2 rounded-md border border-[#102D46]/30 px-5 py-3 font-semibold text-[#102D46]"><Phone className="size-4" aria-hidden="true" /> {siteContact.phoneDisplay}</a>
             </div>
-            {related.length > 0 && <p className="mt-5 text-sm text-muted-foreground">Læs mere: {related.map((s, i) => <span key={s!.slug}>{i > 0 && " · "}<Link href={`/services/${s!.slug}`} className="font-medium text-[#927039] underline">{s!.title}</Link></span>)} · <Link href="/rengoering-midtjylland" className="font-medium text-[#927039] underline">Rengøring i Midtjylland</Link></p>}
+            {related.length > 0 && <p className="mt-5 text-sm text-muted-foreground">Læs mere: {related.map((s, i) => <span key={s!.slug}>{i > 0 && " · "}<Link href={`/services/${s!.slug}`} className="font-medium text-[#927039] underline">{s!.title}</Link></span>)} · <Link href="/rengoering-midtjylland" className="font-medium text-[#927039] underline">Erhvervsrengøring i Midtjylland</Link></p>}
           </aside>
         </div>
       </article>
