@@ -173,6 +173,7 @@ export function RichServicePage({ service }: { service: ServiceContent }) {
             </details>
           ))}
         </div>
+        <p className="mt-6 text-pretty text-muted-foreground">Vi leverer {service.title.toLowerCase()} fra Silkeborg i hele Midtjylland. Se <Link href="/rengoering-midtjylland" className="font-medium text-[#927039] underline">erhvervsrengøring i Midtjylland</Link> eller vælg by: <Link href="/erhvervsrengoering/silkeborg" className="underline">Silkeborg</Link>, <Link href="/erhvervsrengoering/herning" className="underline">Herning</Link>, <Link href="/erhvervsrengoering/aarhus" className="underline">Aarhus</Link>, <Link href="/erhvervsrengoering/viborg" className="underline">Viborg</Link>.</p>
       </section>
 
       {related.length > 0 && (

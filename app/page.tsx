@@ -194,7 +194,7 @@ export default function HomePage() {
             <p className="hx-eyebrow">Lokalt i Midtjylland</p>
             <h2 id="local-title" className="text-balance">Erhvervsrengøring tæt på jer</h2>
             <p className="text-pretty">Fra vores base i Silkeborg leverer vi erhvervsrengøring i hele Midtjylland – til kontorer, butikker, institutioner, lagre og produktion. Kort afstand betyder hurtig opstart, stabile teams og nem opfølgning. Find jeres by og se, hvordan vi hjælper lokale virksomheder.</p>
-            <p className="text-pretty"><Link href="/rengoering-midtjylland" className="hx-link">Se al rengøring i Midtjylland <ArrowRight className="size-4" aria-hidden="true" /></Link></p>
+            <p className="text-pretty"><Link href="/rengoering-midtjylland" className="hx-link">Se erhvervsrengøring i hele Midtjylland <ArrowRight className="size-4" aria-hidden="true" /></Link></p>
           </div>
           <ul className="hx-cities">
             {cities.map((c) => (<li key={c.slug}><Link href={`/erhvervsrengoering/${c.slug}`}><MapPin className="size-4" aria-hidden="true" /> Rengøring {c.name}</Link></li>))}
