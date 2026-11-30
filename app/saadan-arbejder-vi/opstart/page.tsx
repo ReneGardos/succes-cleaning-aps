@@ -1,15 +1,15 @@
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { ProcessNext } from "@/components/process-next"
 
-export const metadata: Metadata = {
-  title: "Opstart af rengøringsaftale | Success Cleaning Midtjylland",
-  description:
-    "Sådan starter vi op: adgang, nøgler, alarm og de første 30 dage med ny erhvervsrengøring. Success Cleaning i Silkeborg, Herning, Ikast og Midtjylland.",
-  alternates: { canonical: "/saadan-arbejder-vi/opstart" },
-}
+export const metadata: Metadata = pageMeta({
+  title: "Opstart af rengøringsaftale | Success Cleaning",
+  description: "Sådan starter vi op: adgang, nøgler, alarm og de første 30 dage med ny erhvervsrengøring. Success Cleaning i Silkeborg, Herning, Ikast og Midtjylland.",
+  path: "/saadan-arbejder-vi/opstart",
+})
 
 const steps = [
   { when: "Før start", title: "Adgang og praktik", text: "Vi aftaler nøgler eller kode, alarm, parkering og hvem vi kontakter, hvis noget uventet opstår." },

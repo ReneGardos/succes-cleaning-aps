@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/seo"
 import { RichServicePage } from "@/components/rich-service-page"
 import { getServiceContent, serviceAliases, serviceContent } from "@/lib/service-content"
 
@@ -46,12 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const rich = getServiceContent(slug)
   if (rich) {
-    return {
-      title: { absolute: rich.seoTitle },
-      description: rich.metaDescription,
-      alternates: { canonical: `/services/${rich.slug}` },
-      openGraph: { title: rich.seoTitle, description: rich.metaDescription, images: [rich.image] },
-    }
+    return pageMeta({ title: rich.seoTitle, description: rich.metaDescription, path: `/services/${rich.slug}`, image: rich.image })
   }
   const service = services[slug as keyof typeof services]
   return service

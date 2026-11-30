@@ -1,16 +1,16 @@
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, CalendarCheck, Check, ClipboardCheck, PhoneCall } from "lucide-react"
 import { ProcessNext } from "@/components/process-next"
 import { siteContact } from "@/lib/site-data"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Opfølgning og kvalitetskontrol | Success Cleaning Midtjylland",
-  description:
-    "Faste kvalitetstjek, en fast kontaktperson og hurtig afhjælpning. Sådan følger Success Cleaning op på erhvervsrengøring i Silkeborg, Herning, Ikast og Midtjylland.",
-  alternates: { canonical: "/saadan-arbejder-vi/opfoelgning" },
-}
+  description: "Faste kvalitetstjek, en fast kontaktperson og hurtig afhjælpning. Sådan følger Success Cleaning op på erhvervsrengøring i Silkeborg, Herning, Ikast og Midtjylland.",
+  path: "/saadan-arbejder-vi/opfoelgning",
+})
 
 const channels = [
   { icon: ClipboardCheck, title: "Kvalitetstjek", text: "Teamlederen gennemgår lokalerne efter en fast tjekliste og dokumenterer resultatet." },

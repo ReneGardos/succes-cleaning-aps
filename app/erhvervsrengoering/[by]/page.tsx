@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -15,22 +16,20 @@ export async function generateMetadata({ params }: { params: Promise<{ by: strin
   const { by } = await params
   const city = cityBySlug(by)
   if (!city) return {}
-  return {
-    title: city.kind === "region"
-      ? `Erhvervsrengøring i ${city.name} | Success Cleaning`
-      : `Erhvervsrengøring i ${city.name} | Kontor- og industrirengøring – Success Cleaning`,
-    description: city.kind === "region"
-      ? `Erhvervsrengøring i ${city.name}: faste aftaler til kontorer, virksomheder og ejendomme med fast kontaktperson. Se byerne vi dækker og få et gratis tilbud.`
-      : `Professionel erhvervsrengøring i ${city.name}: kontorrengøring, butiksrengøring, industrirengøring og trappevask med fast kontaktperson. Få et gratis tilbud.`,
-    alternates: { canonical: `/erhvervsrengoering/${city.slug}` },
-    openGraph: {
-      title: `Erhvervsrengøring i ${city.name} – Success Cleaning`,
-      description: city.intro,
-      url: `${siteUrl}/erhvervsrengoering/${city.slug}`,
-      images: ["/images/svc-business.png"],
-      locale: "da_DK",
-    },
-  }
+  const focusNames = city.focus
+    .map((slug) => activeServices.find((s) => s.slug === slug)?.title.toLowerCase())
+    .filter(Boolean)
+    .slice(0, 3)
+    .join(", ")
+  const title = city.kind === "region"
+    ? `Erhvervsrengøring i ${city.name}`
+    : city.slug === "silkeborg"
+      ? "Erhvervsrengøring i Silkeborg – lokalt rengøringsfirma"
+      : `Erhvervsrengøring i ${city.name} – fast aftale`
+  const description = city.kind === "region"
+    ? `Erhvervsrengøring i ${city.name} med fast kontaktperson og fast pris: ${focusNames}. Se byerne vi dækker, og få et gratis tilbud.`
+    : `Erhvervsrengøring i ${city.name} med fast kontaktperson: ${focusNames}. Gratis gennemgang og fast pris – kontakt Success Cleaning.`
+  return pageMeta({ title, description, path: `/erhvervsrengoering/${city.slug}`, image: "/images/svc-business.png" })
 }
 
 export default async function CityPage({ params }: { params: Promise<{ by: string }> }) {

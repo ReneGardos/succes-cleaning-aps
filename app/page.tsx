@@ -1,24 +1,18 @@
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, CalendarCheck, Handshake, MapPin, Phone, ShieldCheck, UserRound } from "lucide-react"
 import { activeServices, siteContact } from "@/lib/site-data"
-import { cities, siteUrl } from "@/lib/local-seo"
+import { cities } from "@/lib/local-seo"
 import "./home-v2.css"
 
-export const metadata: Metadata = {
-  title: { absolute: "Erhvervsrengøring i Midtjylland | Success Cleaning" },
-  description: "Erhvervsrengøring i hele Midtjylland: kontor-, butiks- og industrirengøring fra Silkeborg til Aarhus, Herning og Viborg. Fast kontaktperson. Gratis tilbud.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Success Cleaning – Professionel erhvervsrengøring i Midtjylland",
-    description: "Rene rammer for en bedre arbejdsdag. Erhvervs-, kontor- og industrirengøring fra Silkeborg til Aarhus, Herning og Viborg.",
-    url: siteUrl,
-    images: ["/images/hero-team-blue.png"],
-    locale: "da_DK",
-    type: "website",
-  },
-}
+export const metadata: Metadata = pageMeta({
+  title: "Success Cleaning – rengøringsfirma og erhvervsrengøring i Silkeborg",
+  description: "Rengøringsfirma fra Silkeborg med erhvervsrengøring i hele Midtjylland: kontor-, butiks- og industrirengøring med fast kontaktperson. Få et gratis tilbud.",
+  path: "/",
+  image: "/images/hero-team-blue.png",
+})
 
 const featuredSlugs = ["erhvervsrengoering", "kontorrengoering", "industrirengoering", "butiksrengoring", "institutionsrengoring", "ejendomsservice"]
 const featured = featuredSlugs.map((slug) => activeServices.find((s) => s.slug === slug)).filter((s) => s !== undefined)

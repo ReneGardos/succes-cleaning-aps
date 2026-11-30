@@ -1,15 +1,15 @@
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { siteContact } from "@/lib/site-data"
 
-export const metadata: Metadata = {
-  title: "Sådan arbejder vi | Erhvervsrengøring i Midtjylland | Success Cleaning",
-  description:
-    "Fra første samtale til fast rengøring: Se hvordan Success Cleaning planlægger, aftaler, starter op og følger op på erhvervsrengøring i Silkeborg, Herning, Ikast og Midtjylland.",
-  alternates: { canonical: "/saadan-arbejder-vi" },
-}
+export const metadata: Metadata = pageMeta({
+  title: "Sådan arbejder vi med erhvervsrengøring | Success Cleaning",
+  description: "Fra første samtale til fast rengøring: Se hvordan Success Cleaning planlægger, aftaler, starter op og følger op på erhvervsrengøring i Silkeborg, Herning, Ikast og Midtjylland.",
+  path: "/saadan-arbejder-vi",
+})
 
 const chapters = [
   {
