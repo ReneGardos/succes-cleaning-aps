@@ -1,15 +1,15 @@
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Building2, DoorOpen, Droplets, Layers, ShieldCheck, Sparkles } from "lucide-react"
 import { ProcessNext } from "@/components/process-next"
 
-export const metadata: Metadata = {
-  title: "Planlægning af erhvervsrengøring | Success Cleaning Midtjylland",
-  description:
-    "Sådan planlægger vi erhvervsrengøring: besigtigelse, zoneopdeling og en rengøringsplan skræddersyet til jeres lokaler i Silkeborg, Herning, Ikast og Midtjylland.",
-  alternates: { canonical: "/saadan-arbejder-vi/planlaegning" },
-}
+export const metadata: Metadata = pageMeta({
+  title: "Planlægning af erhvervsrengøring | Success Cleaning",
+  description: "Sådan planlægger vi erhvervsrengøring: besigtigelse, zoneopdeling og en rengøringsplan skræddersyet til jeres lokaler i Silkeborg, Herning, Ikast og Midtjylland.",
+  path: "/saadan-arbejder-vi/planlaegning",
+})
 
 const areas = [
   { icon: DoorOpen, title: "Adgang og åbningstider", text: "Vi kortlægger, hvornår lokalerne er tomme, og hvordan vi kommer ind." },

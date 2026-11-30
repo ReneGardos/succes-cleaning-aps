@@ -1,15 +1,15 @@
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { ProcessNext } from "@/components/process-next"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Rengøringsaftaler til erhverv | Success Cleaning Midtjylland",
-  description:
-    "Tydelige rengøringsaftaler uden skjulte priser: omfang, frekvens, pris, opsigelse og kvalitetskrav. Erhvervsrengøring i Silkeborg, Herning, Ikast og Midtjylland.",
-  alternates: { canonical: "/saadan-arbejder-vi/rengoeringsaftaler" },
-}
+  description: "Tydelige rengøringsaftaler uden skjulte priser: omfang, frekvens, pris, opsigelse og kvalitetskrav. Erhvervsrengøring i Silkeborg, Herning, Ikast og Midtjylland.",
+  path: "/saadan-arbejder-vi/rengoeringsaftaler",
+})
 
 const clauses = [
   { title: "Omfang", text: "Præcis hvilke opgaver der udføres i hvilke zoner, så der aldrig er tvivl om, hvad der er inkluderet." },
