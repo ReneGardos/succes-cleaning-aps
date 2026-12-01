@@ -150,9 +150,9 @@ export default function HomePage() {
             </ul>
           </div>
           <div className="hx-gear-visual">
-            <div className="hx-gear-product"><Image src="/images/home/home-quality-control.jpg" alt="Medarbejder udfører kvalitetskontrol med tablet ved glasvægge i kontor" fill sizes="(max-width: 900px) 60vw, 22vw" /></div>
+            <div className="hx-gear-product"><Image src="/images/team-group-blue.png" alt="Success Cleaning-teamet gør rent sammen" fill sizes="(max-width: 900px) 60vw, 22vw" /></div>
             <div className="hx-gear-photo"><Image src="/images/home/home-services-windows.jpg" alt="Rengøringsspecialist pudser store glaspartier på erhvervsbygning" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
-            <div className="hx-gear-photo"><Image src="/images/home/home-cta-background.jpg" alt="Medarbejder i sort uniform tørrer bord af i mørkt skandinavisk erhvervsmiljø" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
+            <div className="hx-gear-photo"><Image src="/images/home/home-quality-control.jpg" alt="Medarbejder udfører kvalitetskontrol med tablet ved glasvægge i kontor" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
           </div>
         </div>
       </section>
