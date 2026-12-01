@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { pageMeta } from "@/lib/seo"
-import Image from "next/image"
+import Image, { getImageProps } from "next/image"
 import Link from "next/link"
 import { ArrowRight, CalendarCheck, Handshake, MapPin, Phone, ShieldCheck, UserRound } from "lucide-react"
 import { activeServices, siteContact } from "@/lib/site-data"
@@ -15,6 +15,12 @@ export const metadata: Metadata = pageMeta({
 })
 
 const featuredSlugs = ["erhvervsrengoering", "kontorrengoering", "industrirengoering", "butiksrengoring", "institutionsrengoring", "ejendomsservice"]
+// Photos from Google Drive (success-cleaning-assets/homepage) for the homepage service cards
+const homeServiceImages: Record<string, { src: string; alt: string }> = {
+  kontorrengoering: { src: "/images/home/home-services-office.jpg", alt: "Professionelt rengøringsarbejde i moderne dansk erhvervskontor" },
+  industrirengoering: { src: "/images/home/home-services-industrial.jpg", alt: "Rengøringsteam udfører industriel rengøring i lager- og produktionshal" },
+}
+
 const featured = featuredSlugs.map((slug) => activeServices.find((s) => s.slug === slug)).filter((s) => s !== undefined)
 
 const trust = [
@@ -63,6 +69,10 @@ const faqSchema = {
 }
 
 export default function HomePage() {
+  const heroAltDesktop = "Professionel rengøringsmedarbejder i sort uniform tørrer skrivebord af i moderne skandinavisk kontor"
+  const heroCommon = { fill: true, sizes: "100vw", quality: 80 } as const
+  const { props: { srcSet: heroMobileSrcSet } } = getImageProps({ ...heroCommon, alt: "", src: "/images/home/home-hero-mobile.jpg" })
+  const { props: heroDesktopProps } = getImageProps({ ...heroCommon, alt: heroAltDesktop, src: "/images/home/home-hero-desktop.jpg" })
   return (
     <main className="hx">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -81,7 +91,11 @@ export default function HomePage() {
           <a href={siteContact.phoneHref} className="hx-hero-phone"><Phone className="size-4" aria-hidden="true" /> Ring {siteContact.phoneDisplay}</a>
         </div>
         <div className="hx-hero-media">
-          <Image src="/images/gen/hero-office-team-logo.png" alt="To medarbejdere fra Success Cleaning i marineblåt arbejdstøj med guld-dråbelogo gør rent i et moderne kontor" fill priority fetchPriority="high" sizes="100vw" className="hx-hero-photo" />
+          <picture>
+            <source media="(max-width: 699px)" srcSet={heroMobileSrcSet} sizes="100vw" />
+            {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+            <img {...heroDesktopProps} className="hx-hero-photo" fetchPriority="high" loading="eager" />
+          </picture>
         </div>
       </section>
 
@@ -101,7 +115,7 @@ export default function HomePage() {
         <div className="hx-service-grid">
           {featured.map((service) => (
             <Link href={`/services/${service.slug}`} className="hx-service" key={service.slug}>
-              <div className="hx-service-img"><Image src={service.image} alt={`${service.title} udført af Success Cleaning`} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /></div>
+              <div className="hx-service-img"><Image src={homeServiceImages[service.slug]?.src ?? service.image} alt={homeServiceImages[service.slug]?.alt ?? `${service.title} udført af Success Cleaning`} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /></div>
               <div className="hx-service-body"><h3>{service.title}</h3><p>{service.description}</p><span>Læs om {service.title.toLowerCase()} <ArrowRight className="size-4" aria-hidden="true" /></span></div>
             </Link>
           ))}
@@ -111,7 +125,7 @@ export default function HomePage() {
 
       <section className="hx-why" aria-labelledby="why-title">
         <div className="hx-wrap hx-why-inner">
-          <div className="hx-why-img"><Image src="/images/staff-mopping.png" alt="Medarbejder fra Success Cleaning vasker gulv med fladmoppe" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
+          <div className="hx-why-img"><Image src="/images/home/home-intro-cleaning.jpg" alt="Medarbejder fra Success Cleaning ApS udfører kontorrengøring på skrivebord" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
           <div>
             <p className="hx-eyebrow">Hvorfor Success Cleaning</p>
             <h2 id="why-title" className="text-balance">En rengøringspartner, I ikke behøver tænke over</h2>
@@ -136,9 +150,9 @@ export default function HomePage() {
             </ul>
           </div>
           <div className="hx-gear-visual">
-            <div className="hx-gear-product"><Image src="/images/team-group-blue.png" alt="Success Cleaning-teamet gør rent sammen" fill sizes="(max-width: 900px) 60vw, 22vw" /></div>
-            <div className="hx-gear-photo"><Image src="/images/staff-mopping.png" alt="Medarbejder med Success Cleaning-logo på ryggen vasker gulv med fladmoppe" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
-            <div className="hx-gear-photo"><Image src="/images/team-group-blue.png" alt="Success Cleaning-teamet samlet i marineblåt arbejdstøj" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
+            <div className="hx-gear-product"><Image src="/images/home/home-quality-control.jpg" alt="Medarbejder udfører kvalitetskontrol med tablet ved glasvægge i kontor" fill sizes="(max-width: 900px) 60vw, 22vw" /></div>
+            <div className="hx-gear-photo"><Image src="/images/home/home-services-windows.jpg" alt="Rengøringsspecialist pudser store glaspartier på erhvervsbygning" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
+            <div className="hx-gear-photo"><Image src="/images/home/home-cta-background.jpg" alt="Medarbejder i sort uniform tørrer bord af i mørkt skandinavisk erhvervsmiljø" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
           </div>
         </div>
       </section>
@@ -179,7 +193,7 @@ export default function HomePage() {
           <ul className="hx-values"><li>Ordentlighed</li><li>Ansvar</li><li>Samarbejde</li></ul>
           <Link href="/om-os" className="hx-link">Mød Success Cleaning <ArrowRight className="size-4" aria-hidden="true" /></Link>
         </div>
-        <div className="hx-about-img"><Image src="/images/team-group-blue.png" alt="Success Cleaning-teamet i marineblåt arbejdstøj" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
+        <div className="hx-about-img"><Image src="/images/home/home-team.jpg" alt="Team af kvindelige og mandlige medarbejdere fra Success Cleaning ApS i sort arbejdstøj" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
       </section>
 
       <section className="hx-local" aria-labelledby="local-title">
